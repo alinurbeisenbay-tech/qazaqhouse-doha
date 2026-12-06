@@ -80,28 +80,7 @@ const SITE = {
      title:{en:"Independence Day celebration", kk:"Тәуелсіздік күні мерекесі", ru:"Празднование Дня Независимости"},
      description:{en:"Let’s celebrate 35 years of Kazakhstan’s independence together. Time and place will be announced on Instagram. Register now to save your spot.",
        kk:"Қазақстан Тәуелсіздігінің 35 жылдығын бірге тойлайық. Уақыты мен орны Instagram-да жарияланады. Орныңызды қазір брондаңыз.",
-       ru:"Отметим вместе 35 лет Независимости Казахстана. Время и место объявим в Instagram. Запишитесь сейчас, чтобы забронировать место."}},
-
-    // ---- Year plan ----
-    {cat:"sport", date:"2027-01-08", price:null, title:{en:"Football tournament", kk:"Футбол турнирі", ru:"Футбольный турнир"}, team:true},
-    {cat:"sport", date:"2027-01-22", price:null, title:{en:"Volleyball tournament", kk:"Волейбол турнирі", ru:"Волейбольный турнир"}, team:true},
-    {cat:"family", date:"2027-02-05", price:null, title:{en:"Winter picnic", kk:"Қысқы пикник", ru:"Зимний пикник"}},
-    {cat:"culture", date:"2027-02-19", price:null, title:{en:"Iftar", kk:"Ауызашар", ru:"Ифтар (ауызашар)"}},
-    {cat:"sport", date:"2027-03-05", price:null, title:{en:"Padel night (Ramadan)", kk:"Падел кеші (Рамазан)", ru:"Вечер падела (Рамадан)"}},
-    {cat:"culture", date:"2027-03-19", price:null, title:{en:"Nauryz and Oraza Ait", kk:"Наурыз және Ораза айт", ru:"Наурыз и Ораза айт"}},
-    {cat:"sport", date:"2027-04-02", price:null, title:{en:"Chess tournament", kk:"Шахмат турнирі", ru:"Шахматный турнир"}},
-    {cat:"learn", date:"2027-04-16", price:null, title:{en:"Unect Talks #2", kk:"Unect Talks #2", ru:"Unect Talks #2"}},
-    {cat:"sport", date:"2027-04-30", price:null, title:{en:"Table tennis tournament (2×2)", kk:"Үстел теннисі турнирі (2×2)", ru:"Турнир по настольному теннису (2×2)"}, team:true},
-    {cat:"culture", date:"2027-05-14", price:null, title:{en:"Kazakh cinema night", kk:"Қазақ киносы кеші", ru:"Вечер казахского кино"}},
-    {cat:"culture", date:"2027-05-28", price:null, title:{en:"Kurban Ait and beshbarmak night", kk:"Құрбан айт және бешбармақ кеші", ru:"Курбан айт и вечер бешбармака"}},
-    {cat:"games", date:"2027-06-11", price:null, title:{en:"CS2 tournament", kk:"CS2 турнирі", ru:"Турнир по CS2"}, team:true},
-    {cat:"games", date:"2027-06-25", price:null, title:{en:"Mafia night", kk:"Мафия кеші", ru:"Вечер мафии"}},
-    {cat:"sport", date:"2027-07-09", price:null, title:{en:"Bowling night", kk:"Боулинг кеші", ru:"Вечер боулинга"}},
-    {cat:"games", date:"2027-07-23", price:null, title:{en:"Billiards night", kk:"Бильярд кеші", ru:"Вечер бильярда"}},
-    {cat:"games", date:"2027-08-06", price:null, title:{en:"FIFA tournament (PS5)", kk:"FIFA турнирі (PS5)", ru:"Турнир по FIFA (PS5)"}},
-    {cat:"learn", date:"2027-08-20", price:null, title:{en:"Psychology master class", kk:"Психология шеберлік сабағы", ru:"Мастер-класс по психологии"}},
-    {cat:"culture", date:"2027-09-03", price:null, title:{en:"Welcome party for new students", kk:"Жаңа студенттерді қарсы алу кеші", ru:"Вечер знакомства для новых студентов"}},
-    {cat:"learn", date:"2027-09-17", price:null, title:{en:"Unect Talks #3", kk:"Unect Talks #3", ru:"Unect Talks #3"}}
+       ru:"Отметим вместе 35 лет Независимости Казахстана. Время и место объявим в Instagram. Запишитесь сейчас, чтобы забронировать место."}}
   ],
 
   /* ---------------------------------------------------------------
@@ -110,7 +89,9 @@ const SITE = {
               (weekday: Sunday=0, Monday=1 … Saturday=6;
                nth:[2,4] means 2nd and 4th)
        dates: ["2026-12-10","2026-12-24"]  → exact dates
-     Leave both empty and the site says dates are announced on Instagram.
+       every: {weeks:2, from:"2026-12-14"}  → every 2 weeks from that date
+     Leave all empty and the site says dates are announced on Instagram.
+     freq (the label on the card): weekly | biweekly | twice | monthly
      --------------------------------------------------------------- */
   clubs: [
     {id:"shanyraq", freq:"monthly", rule:{nth:[1], weekday:0}, start:"", end:"", price:null, color:"#12449A",
@@ -125,20 +106,22 @@ const SITE = {
        kk:"Әйелдерге арналған ай сайынғы кітап үйірмесі. Бір кітапты шай үстінде талқылаймыз.",
        ru:"Ежемесячный книжный круг для женщин. Выбираем одну книгу и обсуждаем её за чаем."}},
 
-    {id:"quiz-latte", freq:"twice", dates:[], start:"", end:"", price:null, color:"#B45309",
+    {id:"quiz-latte", freq:"biweekly", every:{weeks:2, from:"2026-12-14"}, start:"", end:"", price:null, color:"#B45309",
      title:{en:"Quiz Latte", kk:"Quiz Latte", ru:"Quiz Latte"},
-     description:{en:"A team quiz over coffee, twice a month. Bring friends or join a team on the spot.",
-       kk:"Ай сайын екі рет кофе үстінде командалық квиз. Достарыңызбен келіңіз немесе орнында командаға қосылыңыз.",
-       ru:"Командный квиз за чашкой кофе два раза в месяц. Приходите с друзьями или присоединяйтесь к команде на месте."}}
+     description:{en:"A team quiz over coffee, every other Monday. Bring friends or join a team on the spot.",
+       kk:"Екі апта сайын дүйсенбі күні кофе үстінде командалық квиз. Достарыңызбен келіңіз немесе орнында командаға қосылыңыз.",
+       ru:"Командный квиз за чашкой кофе раз в две недели по понедельникам. Приходите с друзьями или присоединяйтесь к команде на месте."}}
   ],
 
   /* ---------------------------------------------------------------
      CLASSES. sessions: day (Sunday=0 … Saturday=6), start, end.
      Use groups:[{name, sessions}] when a class has several groups.
-     per: month | term | lesson | course
+     prices: [{amount, per, label}]  per: month | term | lesson | course
+       With more than one price, the sign-up form asks which one.
+     priceNote: discounts and other conditions, shown under the price.
      --------------------------------------------------------------- */
   courses: [
-    {id:"arabic", price:null, per:"month",
+    {id:"arabic", prices:[{amount:500, per:"month"}],
      title:{en:"Arabic", kk:"Араб тілі", ru:"Арабский язык"},
      audience:null,
      description:{en:"Arabic lessons every Sunday evening: reading, writing and everyday conversation in a friendly group.",
@@ -146,7 +129,7 @@ const SITE = {
        ru:"Уроки арабского каждое воскресенье вечером: чтение, письмо и разговорная речь в дружной группе."},
      sessions:[{day:0,start:"18:00",end:"20:00"}]},
 
-    {id:"kazakh", price:null, per:"month",
+    {id:"kazakh", prices:[{amount:300, per:"month", label:{en:"Twice a week", kk:"Аптасына екі рет", ru:"Два раза в неделю"}}],
      title:{en:"Kazakh language", kk:"Қазақ тілі", ru:"Казахский язык"},
      audience:{en:"Children", kk:"Балалар", ru:"Дети"},
      description:{en:"Speaking, reading and writing in Kazakh, taught through games, songs and stories. Group lessons on Friday and Saturday mornings, plus small groups during the week.",
@@ -154,7 +137,14 @@ const SITE = {
        ru:"Учим говорить, читать и писать по-казахски через игры, песни и сказки. Групповые занятия в пятницу и субботу утром, а также мини-группы в течение недели."},
      sessions:[{day:5,start:"09:00",end:"11:00"},{day:6,start:"09:00",end:"11:00"},{day:0,start:"17:00",end:"18:00"},{day:3,start:"16:00",end:"17:00"}]},
 
-    {id:"math", price:null, per:"month",
+    {id:"math",
+     prices:[
+       {amount:600, per:"month", label:{en:"Twice a week", kk:"Аптасына екі рет", ru:"Два раза в неделю"}},
+       {amount:300, per:"month", label:{en:"Once a week", kk:"Аптасына бір рет", ru:"Один раз в неделю"}}
+     ],
+     priceNote:{en:"Two or more children from one family: 100 QAR off for the second child when both children come twice a week.",
+       kk:"Бір отбасынан екі не одан көп бала: екеуі де аптасына екі рет келсе, екінші балаға 100 QAR жеңілдік.",
+       ru:"Двое и более детей из одной семьи: скидка 100 QAR на второго ребёнка, если оба занимаются два раза в неделю."},
      title:{en:"Maths", kk:"Математика", ru:"Математика"},
      audience:{en:"School children, Year 2 to Year 9", kk:"Мектеп оқушылары, Year 2 – Year 9", ru:"Школьники, Year 2 – Year 9"},
      description:{en:"Maths lessons in small groups by school year. Choose your child’s year to see the lesson times.",
@@ -170,6 +160,23 @@ const SITE = {
        {name:"Year 7",sessions:[{day:5,start:"13:00",end:"14:00"}]},
        {name:"Year 8",sessions:[{day:0,start:"18:00",end:"19:00"}]},
        {name:"Year 9",sessions:[{day:5,start:"14:00",end:"15:00"},{day:6,start:"12:00",end:"13:00"}]}
+     ]}
+  ],
+
+  /* ---------------------------------------------------------------
+     VACANCIES. Shown in the "Join our team" section and in a strip at
+     the top of the site. Delete an entry when the role is filled.
+     --------------------------------------------------------------- */
+  vacancies: [
+    {id:"dombyra-teacher",
+     title:{en:"Dombyra teacher", kk:"Домбыра мұғалімі", ru:"Преподаватель домбры"},
+     description:{en:"We’re looking for a dombyra teacher to run group lessons for children and adults at Qazaq House in Doha. Part-time, with a schedule we agree together.",
+       kk:"Дохадағы Qazaq House-та балалар мен ересектерге топтық сабақ беретін домбыра мұғалімін іздейміз. Толық емес жұмыс күні, кестені бірге келісеміз.",
+       ru:"Ищем преподавателя домбры для групповых занятий с детьми и взрослыми в Qazaq House в Дохе. Частичная занятость, расписание согласуем вместе."},
+     points:[
+       {en:"You play the dombyra well and enjoy teaching", kk:"Домбыраны жақсы тартасыз және үйреткенді ұнатасыз", ru:"Хорошо играете на домбре и любите учить"},
+       {en:"You live in Qatar or are moving here", kk:"Қатарда тұрасыз немесе көшіп келе жатырсыз", ru:"Живёте в Катаре или переезжаете сюда"},
+       {en:"Teaching experience is a plus", kk:"Сабақ беру тәжірибесі артықшылық болады", ru:"Опыт преподавания будет плюсом"}
      ]}
   ],
 

@@ -12,9 +12,9 @@
 const NOTIFY_EMAIL = "";
 
 const MAIN_TAB = "All registrations";
-const COLUMNS = ["Received", "Type", "Event / class", "Group", "Date", "Time",
+const COLUMNS = ["Received", "Type", "Event / class", "Group", "Plan", "Date", "Time",
                  "Name", "WhatsApp", "Email", "People", "Team", "Attending", "Note", "Language"];
-const KEYS    = [null, "type", "item", "group", "date", "time",
+const KEYS    = [null, "type", "item", "group", "plan", "date", "time",
                  "name", "phone", "email", "people", "team", "attendee", "note", "lang"];
 
 function doPost(e) {
@@ -62,6 +62,7 @@ function append(ss, name, row) {
 function tabName(p) {
   let n = String(p.item || "").trim();
   if (!n) return "";
+  if (p.type === "vacancy") return ("Job · " + n).replace(/[\[\]\*\?\/\\:]/g, " ").slice(0, 90);
   if (p.group) n += " · " + p.group;
   else if (p.type !== "course" && p.date) n += " · " + p.date;
   return n.replace(/[\[\]\*\?\/\\:]/g, " ").slice(0, 90);

@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<a class="hiring" id="hiringBar" href="#jobs" hidden></a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" data-i18n-aria="home">
@@ -26,6 +27,7 @@
       <a href="#upcoming" data-i18n="navEvents"></a>
       <a href="#courses" data-i18n="navCourses"></a>
       <a href="#clubs" data-i18n="navClubs"></a>
+      <a href="#jobs" id="navJobs" data-i18n="navJobs" hidden></a>
       <a href="#about" data-i18n="navAbout"></a>
       <a href="#gallery" id="navGallery" data-i18n="navPhotos" hidden></a>
       <a href="#visit" data-i18n="navVisit"></a>
@@ -83,7 +85,14 @@
     </div>
   </section>
 
-  <section class="block alt" id="events">
+  <section class="block alt" id="jobs" hidden>
+    <div class="wrap">
+      <div class="head"><h2 class="sw" data-i18n="jobsTitle"></h2><p class="muted" data-i18n="jobsIntro"></p></div>
+      <div class="jobs" id="jobList"></div>
+    </div>
+  </section>
+
+  <section class="block" id="events">
     <div class="wrap">
       <div class="head"><h2 class="sw" data-i18n="calTitle"></h2><p class="muted" data-i18n="calIntro"></p></div>
       <div class="cats" id="cats" role="group"></div>
@@ -142,8 +151,9 @@
       </div>
       <label id="teamField"><span data-i18n="fTeam"></span><input name="team" maxlength="80"></label>
       <label id="peopleField"><span id="peopleLabel" data-i18n="fPeople"></span><input name="people" type="number" min="1" max="20" value="1"></label>
+      <fieldset id="planField" class="plan"><legend data-i18n="fPlan"></legend><div id="planOpts"></div></fieldset>
       <label id="attendeeField"><span data-i18n="fAttendee"></span><input name="attendee" maxlength="200"></label>
-      <label><span data-i18n="fNote"></span><textarea name="note" rows="2" maxlength="500" data-i18n-ph="fNotePh"></textarea></label>
+      <label><span id="noteLabel" data-i18n="fNote"></span><textarea name="note" rows="2" maxlength="500" data-i18n-ph="fNotePh"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <p class="err" id="mErr" role="alert"></p>
       <button class="btn" type="submit" id="submitBtn"></button>

@@ -9,66 +9,66 @@ const UI = {
     upTitle:"Coming up",upIntro:"Our next events. Register online in under a minute, and we’ll confirm your place on WhatsApp.",
     coursesTitle:"Classes",coursesIntro:"Weekly classes at Qazaq House. Choose a subject to see its timetable and sign up.",
     clubsTitle:"Clubs",clubsIntro:"Regular get-togethers to practise Kazakh, read together and have fun.",
-    freq:{weekly:"Every week",monthly:"Monthly",twice:"Twice a month"},nextSession:"Next meeting",datesTba:"Dates are announced on Instagram",datesTbaJoin:"Join and we’ll message you before each meeting.",
-    calTitle:"Event calendar",calIntro:"Everything we have planned this year. Tap an event to register.",
+    freq:{weekly:"Every week",biweekly:"Every two weeks",monthly:"Monthly",twice:"Twice a month"},nextSession:"Next meeting",datesTba:"Dates are announced on Instagram",datesTbaJoin:"Join and we’ll message you before each meeting.",
+    calTitle:"Event calendar",calIntro:"Upcoming events and club meetings. Tap one to register.",
     eventsEmpty:"New events are announced on Instagram. Check back soon.",
-    chooseCourse:"Choose a class",chooseYear:"Choose school year",showAll:"See the full year plan",showLess:"Show fewer events",
+    chooseCourse:"Choose a class",chooseYear:"Choose school year",showAll:"Show more",showLess:"Show fewer events",
     schedule:"Weekly timetable",today:"Today",aboutTitle:"About Qazaq House",dirTitle:"What we do",galleryTitle:"From our events",
     visitTitle:"Visit us",visitText:"Come to a class or an event, or message us with any question.",maps:"Open in Google Maps",
     address:"Address",hours:"Opening hours",defaultAddress:"Doha, Qatar",venue:"Venue",timeTba:"Time to be announced",
     free:"Free",onRequest:"Price on request",per:{month:"per month",term:"per term",lesson:"per lesson",course:"per course"},
     close:"Close",fName:"Full name",fPhone:"WhatsApp number",fEmail:"Email (optional)",fPeople:"Number of people",fPlayers:"Number of players",fTeam:"Team name (optional)",
-    fAttendee:"Who is attending? (name and age or school year)",
+    fAttendee:"Who is attending? (each child’s name and school year)",
     fNote:"Note (optional)",fNotePh:"Preferred times, or any question",fSubmit:"Send registration",fSending:"Sending…",fWa:"Send registration on WhatsApp",
     fHelp:"We’ll confirm your place on WhatsApp.",fHelpWa:"WhatsApp opens with your details filled in. Tap send, and we’ll confirm your place.",
     fErr:"Add your name and a WhatsApp number we can reach.",fNetErr:"We couldn’t send your registration. Check your connection and try again, or send it on WhatsApp.",
     okTitle:"You’re registered!",okText:n=>`Thanks! We’ve got your registration for ${n}. We’ll message you on WhatsApp to confirm.`,okClose:"Done",okWa:"Message us on WhatsApp",
-    waHello:(t,d)=>`Hello Qazaq House! I’d like to register for ${t}${d?" on "+d:""}.`,waName:"Name",waPhone:"Phone",waEmail:"Email",waPeople:"People",waTeam:"Team",waAttending:"Attending",waNote:"Note",
-    partnersTitle:"Our partners",quoteTr:"“If there is no people to call you their own, where would the hero come from who calls the people his own?”",title:"Qazaq House Doha — Kazakh cultural center"},
+    waJob:n=>`Hello Qazaq House! I’d like to apply for the ${n} position.`,waHello:(t,d)=>`Hello Qazaq House! I’d like to register for ${t}${d?" on "+d:""}.`,waName:"Name",waPhone:"Phone",waEmail:"Email",waPeople:"People",waTeam:"Team",waAttending:"Attending",waNote:"Note",
+    partnersTitle:"Our partners",navJobs:"Careers",jobsTitle:"Join our team",jobsIntro:"We’re growing and looking for people who love Kazakh culture.",apply:"Apply",hiring:"We’re hiring",fAbout:"About you and your experience",fAboutPh:"Your experience, and when you could teach",fPlan:"Lessons per week",okTextJob:n=>`Thanks for applying for ${n}! We’ll contact you on WhatsApp.`,quoteTr:"“If there is no people to call you their own, where would the hero come from who calls the people his own?”",title:"Qazaq House Doha — Kazakh cultural center"},
   kk:{home:"Qazaq House, басты бет",mainNav:"Мәзір",navEvents:"Іс-шаралар",navCourses:"Сабақтар",navClubs:"Клубтар",navAbout:"Біз туралы",navPhotos:"Фотолар",navVisit:"Байланыс",
     heroTitle:"Дохадағы қазақ үйі",heroLede:"Қатардағы отбасыларға арналған араб, қазақ тілі және математика сабақтары, сөйлесу және кітап клубтары, квиздер мен қауымдастық кештері.",
     ctaEvents:"Алдағы іс-шаралар",ctaCourses:"Сабақ кестесі",register:"Тіркелу",join:"Клубқа қосылу",
     upTitle:"Алдағы іс-шаралар",upIntro:"Жақын арадағы іс-шаралар. Бір минутта онлайн тіркеліңіз, орныңызды WhatsApp арқылы растаймыз.",
     coursesTitle:"Сабақтар",coursesIntro:"Qazaq House-тағы апта сайынғы сабақтар. Кестесін көріп, жазылу үшін пәнді таңдаңыз.",
     clubsTitle:"Клубтар",clubsIntro:"Қазақша сөйлесуге, бірге кітап оқуға және көңілді уақыт өткізуге арналған тұрақты кездесулер.",
-    freq:{weekly:"Апта сайын",monthly:"Ай сайын",twice:"Айына екі рет"},nextSession:"Келесі кездесу",datesTba:"Күндері Instagram-да жарияланады",datesTbaJoin:"Қосылыңыз, әр кездесу алдында хабарлаймыз.",
-    calTitle:"Іс-шаралар күнтізбесі",calIntro:"Биылғы барлық жоспарымыз. Тіркелу үшін іс-шараны басыңыз.",
+    freq:{weekly:"Апта сайын",biweekly:"Екі апта сайын",monthly:"Ай сайын",twice:"Айына екі рет"},nextSession:"Келесі кездесу",datesTba:"Күндері Instagram-да жарияланады",datesTbaJoin:"Қосылыңыз, әр кездесу алдында хабарлаймыз.",
+    calTitle:"Іс-шаралар күнтізбесі",calIntro:"Алдағы іс-шаралар мен клуб кездесулері. Тіркелу үшін біреуін басыңыз.",
     eventsEmpty:"Жаңа іс-шаралар Instagram-да жарияланады. Жақында қайта кіріп көріңіз.",
-    chooseCourse:"Сабақты таңдаңыз",chooseYear:"Оқу жылын таңдаңыз",showAll:"Жылдық жоспарды толық көру",showLess:"Азырақ көрсету",
+    chooseCourse:"Сабақты таңдаңыз",chooseYear:"Оқу жылын таңдаңыз",showAll:"Тағы көрсету",showLess:"Азырақ көрсету",
     schedule:"Апталық кесте",today:"Бүгін",aboutTitle:"Qazaq House туралы",dirTitle:"Даму бағыттары",galleryTitle:"Іс-шараларымыздан",
     visitTitle:"Бізге келіңіз",visitText:"Сабаққа не іс-шараға келіңіз немесе кез келген сұрағыңызды жазыңыз.",maps:"Google Maps-та ашу",
     address:"Мекенжай",hours:"Жұмыс уақыты",defaultAddress:"Доха, Қатар",venue:"Өтетін орны",timeTba:"Уақыты кейін хабарланады",
     free:"Тегін",onRequest:"Бағасын сұраңыз",per:{month:"айына",term:"тоқсанына",lesson:"сабағына",course:"курсқа"},
     close:"Жабу",fName:"Аты-жөніңіз",fPhone:"WhatsApp нөміріңіз",fEmail:"Email (міндетті емес)",fPeople:"Адам саны",fPlayers:"Ойыншылар саны",fTeam:"Команда атауы (міндетті емес)",
-    fAttendee:"Кім қатысады? (аты және жасы не сыныбы)",
+    fAttendee:"Кім қатысады? (әр баланың аты және сыныбы)",
     fNote:"Ескертпе (міндетті емес)",fNotePh:"Ыңғайлы уақыт немесе сұрағыңыз",fSubmit:"Тіркелу",fSending:"Жіберіліп жатыр…",fWa:"WhatsApp арқылы жіберу",
     fHelp:"Орныңызды WhatsApp арқылы растаймыз.",fHelpWa:"WhatsApp деректеріңізбен ашылады. «Жіберу» батырмасын басыңыз, біз орныңызды растаймыз.",
     fErr:"Атыңыз бен WhatsApp нөміріңізді жазыңыз.",fNetErr:"Өтінішіңізді жібере алмадық. Интернетті тексеріп, қайталап көріңіз немесе WhatsApp арқылы жіберіңіз.",
     okTitle:"Сіз тіркелдіңіз!",okText:n=>`Рақмет! «${n}» бойынша өтінішіңізді алдық. Растау үшін WhatsApp арқылы жазамыз.`,okClose:"Дайын",okWa:"WhatsApp-қа жазу",
-    waHello:(t,d)=>`Сәлеметсіз бе, Qazaq House! Тіркелгім келеді: ${t}${d?", "+d:""}.`,waName:"Аты-жөні",waPhone:"Телефон",waEmail:"Email",waPeople:"Адам саны",waTeam:"Команда",waAttending:"Қатысушы",waNote:"Ескертпе",
-    partnersTitle:"Демеушілеріміз",quoteTr:"",title:"Qazaq House Doha — қазақ мәдени орталығы"},
+    waJob:n=>`Сәлеметсіз бе, Qazaq House! «${n}» қызметіне өтініш бергім келеді.`,waHello:(t,d)=>`Сәлеметсіз бе, Qazaq House! Тіркелгім келеді: ${t}${d?", "+d:""}.`,waName:"Аты-жөні",waPhone:"Телефон",waEmail:"Email",waPeople:"Адам саны",waTeam:"Команда",waAttending:"Қатысушы",waNote:"Ескертпе",
+    partnersTitle:"Демеушілеріміз",navJobs:"Жұмыс",jobsTitle:"Бізге қосылыңыз",jobsIntro:"Біз өсіп келеміз және қазақ мәдениетін сүйетін адамдарды іздейміз.",apply:"Өтініш беру",hiring:"Жұмысқа шақырамыз",fAbout:"Өзіңіз және тәжірибеңіз туралы",fAboutPh:"Тәжірибеңіз және қашан сабақ бере аласыз",fPlan:"Аптасына неше сабақ",okTextJob:n=>`«${n}» бойынша өтінішіңізге рақмет! WhatsApp арқылы хабарласамыз.`,quoteTr:"",title:"Qazaq House Doha — қазақ мәдени орталығы"},
   ru:{home:"Qazaq House, главная",mainNav:"Меню",navEvents:"Мероприятия",navCourses:"Занятия",navClubs:"Клубы",navAbout:"О нас",navPhotos:"Фото",navVisit:"Контакты",
     heroTitle:"Казахский дом в Дохе",heroLede:"Занятия по арабскому, казахскому и математике, разговорный и книжный клубы, квизы и вечера для казахских семей в Катаре.",
     ctaEvents:"Ближайшие мероприятия",ctaCourses:"Расписание занятий",register:"Записаться",join:"Вступить в клуб",
     upTitle:"Скоро",upIntro:"Ближайшие мероприятия. Запишитесь онлайн за минуту — мы подтвердим место в WhatsApp.",
     coursesTitle:"Занятия",coursesIntro:"Еженедельные занятия в Qazaq House. Выберите предмет, чтобы увидеть расписание и записаться.",
     clubsTitle:"Клубы",clubsIntro:"Регулярные встречи, чтобы практиковать казахский, читать вместе и весело проводить время.",
-    freq:{weekly:"Каждую неделю",monthly:"Раз в месяц",twice:"Два раза в месяц"},nextSession:"Следующая встреча",datesTba:"Даты объявляем в Instagram",datesTbaJoin:"Вступайте — напомним перед каждой встречей.",
-    calTitle:"Календарь мероприятий",calIntro:"Всё, что мы запланировали на этот год. Нажмите на мероприятие, чтобы записаться.",
+    freq:{weekly:"Каждую неделю",biweekly:"Раз в две недели",monthly:"Раз в месяц",twice:"Два раза в месяц"},nextSession:"Следующая встреча",datesTba:"Даты объявляем в Instagram",datesTbaJoin:"Вступайте — напомним перед каждой встречей.",
+    calTitle:"Календарь мероприятий",calIntro:"Ближайшие мероприятия и встречи клубов. Нажмите, чтобы записаться.",
     eventsEmpty:"Новые мероприятия мы анонсируем в Instagram. Загляните позже.",
-    chooseCourse:"Выберите занятие",chooseYear:"Выберите год обучения",showAll:"Весь план на год",showLess:"Свернуть",
+    chooseCourse:"Выберите занятие",chooseYear:"Выберите год обучения",showAll:"Показать ещё",showLess:"Свернуть",
     schedule:"Расписание на неделю",today:"Сегодня",aboutTitle:"О Qazaq House",dirTitle:"Направления",galleryTitle:"С наших мероприятий",
     visitTitle:"Как нас найти",visitText:"Приходите на занятие или мероприятие или напишите нам с любым вопросом.",maps:"Открыть в Google Maps",
     address:"Адрес",hours:"Часы работы",defaultAddress:"Доха, Катар",venue:"Место",timeTba:"Время сообщим позже",
     free:"Бесплатно",onRequest:"Цена по запросу",per:{month:"в месяц",term:"за четверть",lesson:"за урок",course:"за курс"},
     close:"Закрыть",fName:"Имя и фамилия",fPhone:"Номер WhatsApp",fEmail:"Email (необязательно)",fPeople:"Количество человек",fPlayers:"Количество игроков",fTeam:"Название команды (необязательно)",
-    fAttendee:"Кто будет заниматься? (имя и возраст или класс)",
+    fAttendee:"Кто будет заниматься? (имя и класс каждого ребёнка)",
     fNote:"Комментарий (необязательно)",fNotePh:"Удобное время или ваш вопрос",fSubmit:"Отправить заявку",fSending:"Отправляем…",fWa:"Отправить заявку в WhatsApp",
     fHelp:"Мы подтвердим ваше место в WhatsApp.",fHelpWa:"Откроется WhatsApp с вашими данными. Нажмите «Отправить», и мы подтвердим ваше место.",
     fErr:"Укажите имя и номер WhatsApp.",fNetErr:"Не удалось отправить заявку. Проверьте интернет и попробуйте снова или отправьте её в WhatsApp.",
     okTitle:"Вы записаны!",okText:n=>`Спасибо! Мы получили вашу заявку: «${n}». Напишем вам в WhatsApp для подтверждения.`,okClose:"Готово",okWa:"Написать в WhatsApp",
-    waHello:(t,d)=>`Здравствуйте, Qazaq House! Хочу записаться: ${t}${d?", "+d:""}.`,waName:"Имя",waPhone:"Телефон",waEmail:"Email",waPeople:"Количество",waTeam:"Команда",waAttending:"Кто",waNote:"Комментарий",
-    partnersTitle:"Наши партнёры",quoteTr:"«Если нет народа, который назовёт тебя своим, откуда взяться герою, который назовёт народ своим?»",title:"Qazaq House Doha — казахский культурный центр"}
+    waJob:n=>`Здравствуйте, Qazaq House! Хочу откликнуться на вакансию «${n}».`,waHello:(t,d)=>`Здравствуйте, Qazaq House! Хочу записаться: ${t}${d?", "+d:""}.`,waName:"Имя",waPhone:"Телефон",waEmail:"Email",waPeople:"Количество",waTeam:"Команда",waAttending:"Кто",waNote:"Комментарий",
+    partnersTitle:"Наши партнёры",navJobs:"Вакансии",jobsTitle:"Присоединяйтесь к команде",jobsIntro:"Мы растём и ищем людей, которые любят казахскую культуру.",apply:"Откликнуться",hiring:"Мы ищем",fAbout:"О себе и вашем опыте",fAboutPh:"Ваш опыт и когда вы можете вести занятия",fPlan:"Занятий в неделю",okTextJob:n=>`Спасибо за отклик на вакансию «${n}»! Мы свяжемся с вами в WhatsApp.`,quoteTr:"«Если нет народа, который назовёт тебя своим, откуда взяться герою, который назовёт народ своим?»",title:"Qazaq House Doha — казахский культурный центр"}
 };
 const ICONS={
   culture:'<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="18" cy="33" rx="10" ry="11"/><circle cx="18" cy="33" r="2.5"/><path d="M24 25 L40 7"/><path d="M37 5 l5 5"/></svg>',
@@ -119,6 +119,8 @@ function range(a,b){
   const x=t12(a);if(!b)return x.n+" "+x.ap;const y=t12(b);
   return x.ap===y.ap?`${x.n}–${y.n} ${y.ap}`:`${x.n} ${x.ap}–${y.n} ${y.ap}`;
 }
+const plans=c=>c.prices&&c.prices.length?c.prices:[{amount:c.price,per:c.per}];
+const planText=x=>(L(x.label)?L(x.label)+": ":"")+price(x.amount,x.per);
 function price(p,per){
   if(p===0)return t("free");if(p==null)return t("onRequest");
   const amt=p.toLocaleString("en-US")+" QAR",u=per?(t("per")[per]||""):"";
@@ -135,12 +137,14 @@ function clubDates(c,months){
   const today=todayD(),out=[];
   if(c.rule&&c.rule.nth){for(let k=0;k<months;k++){const b=new Date(today.getFullYear(),today.getMonth()+k,1);
     [].concat(c.rule.nth).forEach(n=>{const d=nthWeekday(b.getFullYear(),b.getMonth(),n,c.rule.weekday);if(d&&d>=today)out.push(ymd(d));});}}
+  if(c.every&&c.every.from){const end=new Date(today.getFullYear(),today.getMonth()+months,1);
+    for(let d=parse(c.every.from);d<end;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7*(c.every.weeks||1)))if(d>=today)out.push(ymd(d));}
   (c.dates||[]).forEach(s=>{if(parse(s)>=today)out.push(s);});
   return [...new Set(out)].sort();
 }
 function allItems(){
   const today=todayD(),list=[];
-  SITE.clubs.forEach(c=>clubDates(c,12).forEach(d=>list.push(Object.assign({},c,{date:d,cat:"clubs",club:true}))));
+  SITE.clubs.forEach(c=>clubDates(c,3).forEach(d=>list.push(Object.assign({},c,{date:d,cat:"clubs",club:true}))));
   SITE.events.forEach(e=>{if(parse(e.date)>=today)list.push(Object.assign({},e));});
   return list.sort((a,b)=>(a.date+(a.start||"")).localeCompare(b.date+(b.start||"")));
 }
@@ -156,7 +160,7 @@ function applyStatic(){
 }
 function render(){
   applyStatic();
-  renderUpcoming();renderCourses();renderClubs();renderEvents();
+  renderUpcoming();renderCourses();renderClubs();renderEvents();renderJobs();
   $("#tagline").innerHTML=esc(L(SITE.tagline)).replace("&lt;b&gt;","<b>").replace("&lt;/b&gt;","</b>");
   $("#mv").innerHTML=SITE.about.map(([a,b])=>`<div class="mv-item"><h3>${esc(L(a))}</h3><p>${esc(L(b))}</p></div>`).join("");
   $("#dirs").innerHTML=SITE.directions.map(d=>`<div class="dir">${ICONS[d.icon]||""}<h3>${esc(L(d.title))}</h3><p>${esc(L(d.text))}</p></div>`).join("");
@@ -213,6 +217,18 @@ function renderClubs(){
       <button class="btn" data-club="${i}">${esc(t(next?"register":"join"))}</button></article>`;}).join("");
 }
 
+/* Vacancies */
+function renderJobs(){
+  const v=SITE.vacancies||[];
+  $("#jobs").hidden=!v.length;$("#navJobs").hidden=!v.length;$("#hiringBar").hidden=!v.length;
+  if(!v.length)return;
+  $("#hiringBar").innerHTML=`<span class="hb-k">${esc(t("hiring"))}:</span> ${v.map(x=>esc(L(x.title))).join(", ")} <span aria-hidden="true">→</span>`;
+  $("#jobList").innerHTML=v.map((x,i)=>`<article class="job"><div class="job-ic" aria-hidden="true">${ICONS.culture}</div><div class="job-b">
+    <span class="freq">${esc(t("hiring"))}</span><h3>${esc(L(x.title))}</h3><p>${esc(L(x.description))}</p>
+    ${x.points&&x.points.length?`<ul>${x.points.map(p=>`<li>${esc(L(p))}</li>`).join("")}</ul>`:""}
+    <button class="btn" data-job="${i}">${esc(t("apply"))}</button></div></article>`).join("");
+}
+
 /* Calendar */
 let EVENTS=[],SHOWALL=false,CAT="all";
 const catOf=e=>e.cat||"culture";
@@ -255,7 +271,9 @@ function renderCourses(){
   $("#coursePanel").innerHTML=`<div class="cpanel" role="tabpanel"><div class="cinfo"><h3>${esc(L(c.title))}</h3>
     ${L(c.audience)?`<div class="who">${esc(L(c.audience))}</div>`:""}
     <p>${esc(L(c.description))}</p>
-    <div class="row"><span class="price">${esc(price(c.price,c.per))}</span><button class="btn" data-course="${ci}">${esc(t("register"))}</button></div></div>
+    <div class="prices">${plans(c).map(x=>`<div class="pr">${L(x.label)?`<span>${esc(L(x.label))}</span>`:""}<b>${esc(price(x.amount,x.per))}</b></div>`).join("")}</div>
+    ${L(c.priceNote)?`<p class="pnote">${esc(L(c.priceNote))}</p>`:""}
+    <div class="row"><button class="btn" data-course="${ci}">${esc(t("register"))}</button></div></div>
     <div class="sched">${hasG?`<h4 class="sh">${esc(t("chooseYear"))}</h4><div class="ychips" role="group" aria-label="${esc(t("chooseYear"))}">${c.groups.map((g,i)=>`<button class="ychip" aria-pressed="${i===gi}" data-group="${i}">${esc(L(g.name))}</button>`).join("")}</div><h4 class="sh">${esc(t("schedule"))} · ${esc(L(c.groups[gi].name))}</h4>${sched(c.groups[gi].sessions)}`:`<h4 class="sh">${esc(t("schedule"))}</h4>${sched(c.sessions)}`}</div></div>`;
 }
 
@@ -267,8 +285,9 @@ function whenText(){
   if(current.type==="course"){
     const ss=(current.group?current.group.sessions:it.sessions)||[];
     const s=[...new Set(ss.map(x=>DSHORT[LANG][x.day]+" "+range(x.start,x.end)))].join(", ");
-    return [L(it.audience),s,price(it.price,it.per)].filter(Boolean).join(" · ");
+    return [L(it.audience),s].filter(Boolean).join(" · ");
   }
+  if(current.type==="vacancy")return t("hiring");
   if(current.type==="club"&&!it.date)return [t("freq")[it.freq],t("datesTba")].join(" · ");
   return [fmt(it.date)+(it.start?", "+range(it.start,it.end):""),L(it.venue),it.price!=null?price(it.price):""].filter(Boolean).join(" · ");
 }
@@ -276,8 +295,13 @@ function openReg(item,type){
   current={item,type,group:type==="course"&&item.groups&&item.groups.length?item.groups[Math.min(groupIdx,item.groups.length-1)]:null};
   const f=$("#regForm");f.reset();f.hidden=false;$("#done").hidden=true;
   $("#mTitle").textContent=regTitle();$("#mWhen").textContent=whenText();
-  $("#mDesc").textContent=L(item.description)||"";$("#mDesc").hidden=!L(item.description)||type==="course";
-  $("#peopleField").hidden=type==="course";$("#attendeeField").hidden=type!=="course";$("#teamField").hidden=!item.team;
+  $("#mDesc").textContent=L(item.description)||"";$("#mDesc").hidden=!L(item.description)||type==="course"||type==="vacancy";
+  $("#peopleField").hidden=type==="course"||type==="vacancy";$("#attendeeField").hidden=type!=="course";$("#teamField").hidden=!item.team;
+  const ps=type==="course"?plans(item):[];
+  $("#planField").hidden=ps.length<2;
+  $("#planOpts").innerHTML=ps.length<2?"":ps.map((x,i)=>`<label class="opt"><input type="radio" name="plan" value="${i}"${i?"":" checked"}><span>${esc(planText(x))}</span></label>`).join("");
+  $("#noteLabel").textContent=t(type==="vacancy"?"fAbout":"fNote");
+  f.elements.note.placeholder=t(type==="vacancy"?"fAboutPh":"fNotePh");
   $("#peopleLabel").textContent=t(item.team?"fPlayers":"fPeople");
   $("#mErr").textContent="";setBusy(false);
   $("#modal").classList.add("open");document.body.style.overflow="hidden";
@@ -291,15 +315,21 @@ function payload(){
   return {type:current.type,item:it.title.en||L(it.title),
     group:current.group?L(current.group.name):"",date:it.date||"",time:it.start?range(it.start,it.end):"",
     name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),
-    people:current.type==="course"?"":f.people.value,team:it.team?f.team.value.trim():"",
-    attendee:current.type==="course"?f.attendee.value.trim():"",note:f.note.value.trim(),lang:LANG,website:f.website.value};
+    people:current.type==="course"||current.type==="vacancy"?"":f.people.value,team:it.team?f.team.value.trim():"",
+    attendee:current.type==="course"?f.attendee.value.trim():"",plan:planChoice(),note:f.note.value.trim(),lang:LANG,website:f.website.value};
+}
+function planChoice(){
+  if(current.type!=="course")return "";const ps=plans(current.item);
+  const r=$("#regForm").querySelector("input[name=plan]:checked");const x=ps[r?Number(r.value):0];
+  return x&&x.amount!=null?planText(x):"";
 }
 function waMessage(){
-  const p=payload(),lines=[t("waHello")(regTitle(),p.date?fmt(p.date):"")];
+  const p=payload(),lines=[current.type==="vacancy"?t("waJob")(regTitle()):t("waHello")(regTitle(),p.date?fmt(p.date):"")];
   lines.push(`${t("waName")}: ${p.name}`,`${t("waPhone")}: ${p.phone}`);
   if(p.email)lines.push(`${t("waEmail")}: ${p.email}`);
   if(p.team)lines.push(`${t("waTeam")}: ${p.team}`);
   if(p.people&&Number(p.people)>1)lines.push(`${t("waPeople")}: ${p.people}`);
+  if(p.plan)lines.push(`${t("fPlan")}: ${p.plan}`);
   if(p.attendee)lines.push(`${t("waAttending")}: ${p.attendee}`);
   if(p.note)lines.push(`${t("waNote")}: ${p.note}`);
   return lines.join("\n");
@@ -314,7 +344,7 @@ $("#regForm").addEventListener("submit",async e=>{
   setBusy(true);
   try{
     await fetch(SITE.registrationUrl,{method:"POST",mode:"no-cors",body:new URLSearchParams(payload())});
-    $("#okText").textContent=t("okText")(regTitle());
+    $("#okText").textContent=t(current.type==="vacancy"?"okTextJob":"okText")(regTitle());
     $("#okWa").href=waLink();$("#okWa").hidden=!wa();
     $("#regForm").hidden=true;$("#done").hidden=false;
   }catch(err){
@@ -324,7 +354,7 @@ $("#regForm").addEventListener("submit",async e=>{
 
 /* ====== Events ====== */
 document.addEventListener("click",e=>{
-  const b=e.target.closest("[data-ev],[data-up],[data-club],[data-course],[data-close],[data-tab],[data-lang],[data-group],[data-more],[data-cat]");
+  const b=e.target.closest("[data-job],[data-ev],[data-up],[data-club],[data-course],[data-close],[data-tab],[data-lang],[data-group],[data-more],[data-cat]");
   if(!b){if(e.target.id==="modal")closeReg();return;}
   if(b.dataset.lang){LANG=b.dataset.lang;try{localStorage.setItem("qh-lang",LANG);}catch(err){}
     render();if(current&&$("#modal").classList.contains("open")){$("#mTitle").textContent=regTitle();$("#mWhen").textContent=whenText();setBusy(false);}return;}
@@ -333,6 +363,7 @@ document.addEventListener("click",e=>{
   if(b.hasAttribute("data-more")){SHOWALL=!SHOWALL;renderEvents();if(!SHOWALL)$("#events").scrollIntoView();return;}
   if(b.dataset.tab!=null){courseIdx=Number(b.dataset.tab);groupIdx=0;return renderCourses();}
   if(b.dataset.group!=null){groupIdx=Number(b.dataset.group);return renderCourses();}
+  if(b.dataset.job!=null)return openReg(SITE.vacancies[Number(b.dataset.job)],"vacancy");
   if(b.dataset.up!=null)return openReg(UP[Number(b.dataset.up)],"event");
   if(b.dataset.ev!=null){const it=EVENTS[Number(b.dataset.ev)];return openReg(it,it.club?"club":"event");}
   if(b.dataset.club!=null){const c=SITE.clubs[Number(b.dataset.club)];const d=clubDates(c,3)[0];return openReg(Object.assign({},c,{date:d||""}),"club");}

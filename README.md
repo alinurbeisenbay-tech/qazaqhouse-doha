@@ -5,8 +5,9 @@ A static website for Qazaq House Doha, hosted free on GitHub Pages. It works in 
 - **Coming up:** the next 3 events, shown as cards with their posters
 - **Classes:** Arabic, Kazakh and Maths, with weekly timetables
 - **Clubs:** Shanyraq Speaking Club, Women's Reading Club and Quiz Latte
-- **Event calendar:** the whole year plan, with category filters
-- **Online registration** for every event, class and club. Sign-ups go to a Google Sheet.
+- **Event calendar:** upcoming events and club meetings, with category filters
+- **Join our team:** open vacancies, also announced in a strip at the top of every page
+- **Online registration** for every event, class and club, and job applications too. Sign-ups go to a Google Sheet.
 
 ## Updating content
 
@@ -14,9 +15,11 @@ All content is in **`assets/js/data.js`**: events, clubs, classes, contacts and 
 
 - **Add an event:** copy an existing line in `events` and change the date, title and other fields.
 - **Add a poster:** upload the image to `assets/img/posters/`, then set `poster:"assets/img/posters/your-file.jpg"`. Portrait 4:5 images look best.
-- **Quiz Latte dates:** fill in `dates:["2026-12-10","2026-12-24"]`. You can also use a rule like `rule:{nth:[2,4], weekday:4}`, which means the 2nd and 4th Thursday.
+- **Club dates:** use `every:{weeks:2, from:"2026-12-14"}` for every two weeks, `rule:{nth:[1], weekday:0}` for the 1st Sunday of each month, or list exact dates with `dates:["2026-12-10"]`.
 - **Club times:** set `start:"19:00", end:"21:00"`.
-- **Prices:** `price: 50` shows "50 QAR", `price: 0` shows "Free", and `price: null` shows "Price on request" for classes and nothing for events.
+- **Class prices:** `prices:[{amount:600, per:"month", label:{…}}]`. If there's more than one, the sign-up form asks which one. Put discounts in `priceNote`.
+- **Event prices:** `price: 50` shows "50 QAR", `price: 0` shows "Free", and `price: null` shows nothing.
+- **Vacancies:** add or delete entries in `vacancies`. When the list is empty, the strip at the top and the section both disappear.
 
 ## Registrations → Google Sheet (one-time setup, ~5 minutes)
 
