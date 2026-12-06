@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Qazaq House Admin</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="adm">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Back to the website">
+      <img class="logo-l" src="assets/img/logo.png" alt="Qazaq House" width="582" height="281">
+      <img class="logo-d" src="assets/img/logo-dark.png" alt="Qazaq House" width="582" height="281">
+    </a>
+    <span class="adm-tag">Admin</span>
+    <div class="adm-actions" id="actions" hidden>
+      <button class="btn sm outline" id="refreshBtn" type="button">Refresh</button>
+      <button class="btn sm outline" id="csvBtn" type="button">Export CSV</button>
+      <button class="btn sm outline" id="logoutBtn" type="button">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap adm-main">
+  <!-- Sign in -->
+  <section class="login" id="login">
+    <h1>Registrations</h1>
+    <p class="muted">Enter the admin password to see who signed up.</p>
+    <form id="loginForm" class="form" autocomplete="on">
+      <label><span>Admin password</span><input name="key" type="password" autocomplete="current-password" required></label>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn" type="submit" id="loginBtn">Sign in</button>
+    </form>
+    <p class="note" id="setupNote" hidden>The registration backend isn’t connected yet. Follow “Registrations → Google Sheet” in README.md, then add the web-app URL to <code>assets/js/data.js</code>.</p>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dash" hidden>
+    <div class="adm-head">
+      <h1>Registrations</h1>
+      <p class="muted" id="updated"></p>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <h2 class="adm-h2">By event and class</h2>
+    <div class="groups" id="groups"></div>
+
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search name, phone, email or note" aria-label="Search">
+      <select id="statusF" aria-label="Status">
+        <option value="">All statuses</option><option>New</option><option>Confirmed</option><option>Cancelled</option>
+      </select>
+      <select id="typeF" aria-label="Type">
+        <option value="">All types</option><option value="event">Events</option><option value="course">Classes</option><option value="club">Clubs</option><option value="vacancy">Job applications</option>
+      </select>
+    </div>
+    <p class="muted count" id="count"></p>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

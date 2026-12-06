@@ -1,41 +1,61 @@
 /**
- * Qazaq House Doha — registration receiver.
- * Paste this into Extensions → Apps Script of a Google Sheet, then
- * Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone).
- * Copy the web-app URL into SITE.registrationUrl in assets/js/data.js.
+ * Qazaq House Doha — registrations backend.
  *
- * Every registration is added to the "All registrations" tab, and also
- * to a tab named after the event or class, so each organizer sees their list.
+ * ONE Google Sheet holds every registration (events, classes, clubs, jobs).
+ * You read and manage them on the website's admin page: /admin.html
+ *
+ * Setup (once):
+ *  1. In the Qazaq House Google account, create a Google Sheet.
+ *  2. Extensions → Apps Script → paste this whole file → set ADMIN_PASSWORD below → Save.
+ *  3. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone. → Deploy.
+ *  4. Copy the Web app URL into SITE.registrationUrl in assets/js/data.js.
  */
 
-// Optional: get an email for every new registration. Leave "" to turn off.
+// Password for the admin page. Use 8+ characters. Don't share it publicly.
+const ADMIN_PASSWORD = "";
+
+// Optional: also get an email for every new registration. Leave "" to turn off.
 const NOTIFY_EMAIL = "";
 
-const MAIN_TAB = "All registrations";
-const COLUMNS = ["Received", "Type", "Event / class", "Group", "Plan", "Date", "Time",
+const TAB = "Registrations";
+const COLUMNS = ["ID", "Received", "Status", "Type", "Event / class", "Group", "Plan", "Date", "Time",
                  "Name", "WhatsApp", "Email", "People", "Team", "Attending", "Note", "Language"];
-const KEYS    = [null, "type", "item", "group", "plan", "date", "time",
+const KEYS    = ["id", "received", "status", "type", "item", "group", "plan", "date", "time",
                  "name", "phone", "email", "people", "team", "attendee", "note", "lang"];
+const STATUSES = ["New", "Confirmed", "Cancelled"];
 
 function doPost(e) {
-  const p = (e && e.parameter) || {};
-  if (p.website) return json({ ok: true });              // spam trap
+  let body = null;
+  try {
+    if (e && e.postData && e.postData.type !== "application/x-www-form-urlencoded") body = JSON.parse(e.postData.contents);
+  } catch (err) { /* not JSON: a registration */ }
+  if (body && body.action) return admin(body);
+  return register((e && e.parameter) || {});
+}
+
+function doGet() {
+  return json({ ok: true, service: "Qazaq House registrations" });
+}
+
+/* ---------- Public: new registration from the website ---------- */
+function register(p) {
+  if (p.website) return json({ ok: true });                     // spam trap
   if (!p.name || !p.phone) return json({ ok: false, error: "missing" });
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const row = KEYS.map(k => k ? clean(p[k]) : new Date());
-
-    append(ss, MAIN_TAB, row);
-    const tab = tabName(p);
-    if (tab) append(ss, tab, row);
+    const sh = sheet();
+    const row = KEYS.map(k =>
+      k === "id" ? Utilities.getUuid().slice(0, 8) :
+      k === "received" ? new Date() :
+      k === "status" ? "New" : clean(p[k]));
+    sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setValues([row]);
 
     if (NOTIFY_EMAIL) {
       MailApp.sendEmail(NOTIFY_EMAIL,
-        "New registration: " + (p.item || "") + (p.date ? " (" + p.date + ")" : ""),
-        COLUMNS.slice(1).map((c, i) => c + ": " + (row[i + 1] || "—")).join("\n"));
+        "New registration: " + (p.item || "") + (p.group ? " · " + p.group : "") + (p.date ? " (" + p.date + ")" : ""),
+        COLUMNS.map((c, i) => c + ": " + (row[i] || "—")).join("\n"));
     }
     return json({ ok: true });
   } finally {
@@ -43,32 +63,57 @@ function doPost(e) {
   }
 }
 
-function doGet() {
-  return json({ ok: true, service: "Qazaq House registrations" });
-}
+/* ---------- Private: admin page ---------- */
+function admin(b) {
+  if (!ADMIN_PASSWORD || ADMIN_PASSWORD.length < 8) return json({ ok: false, error: "no-password" });
+  if (String(b.key || "") !== ADMIN_PASSWORD) { Utilities.sleep(1500); return json({ ok: false, error: "wrong-password" }); }
 
-function append(ss, name, row) {
-  let sh = ss.getSheetByName(name);
-  if (!sh) {
-    sh = ss.insertSheet(name);
-    sh.appendRow(COLUMNS);
-    sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, COLUMNS.length).setFontWeight("bold").setBackground("#12449A").setFontColor("#FFFFFF");
+  const sh = sheet();
+  if (b.action === "list") {
+    const last = sh.getLastRow();
+    if (last < 2) return json({ ok: true, rows: [] });
+    const tz = Session.getScriptTimeZone();
+    const rows = sh.getRange(2, 1, last - 1, KEYS.length).getValues().map(r => {
+      const o = {};
+      KEYS.forEach((k, i) => {
+        let v = r[i];
+        if (v instanceof Date) v = k === "received" ? v.toISOString() : Utilities.formatDate(v, tz, "yyyy-MM-dd");
+        o[k] = String(v == null ? "" : v).replace(/^'/, "");
+      });
+      return o;
+    });
+    return json({ ok: true, rows: rows });
   }
-  sh.appendRow(row);
+  if (b.action === "status") {
+    if (STATUSES.indexOf(b.status) < 0) return json({ ok: false, error: "bad-status" });
+    const ids = sh.getRange(1, 1, sh.getLastRow(), 1).getValues();
+    for (let i = 1; i < ids.length; i++) {
+      if (String(ids[i][0]) === String(b.id)) {
+        sh.getRange(i + 1, KEYS.indexOf("status") + 1).setValue(b.status);
+        return json({ ok: true });
+      }
+    }
+    return json({ ok: false, error: "not-found" });
+  }
+  return json({ ok: false, error: "unknown-action" });
 }
 
-// "CS2 tournament · 2026-12-12", "Maths · Year 5", "Arabic"
-function tabName(p) {
-  let n = String(p.item || "").trim();
-  if (!n) return "";
-  if (p.type === "vacancy") return ("Job · " + n).replace(/[\[\]\*\?\/\\:]/g, " ").slice(0, 90);
-  if (p.group) n += " · " + p.group;
-  else if (p.type !== "course" && p.date) n += " · " + p.date;
-  return n.replace(/[\[\]\*\?\/\\:]/g, " ").slice(0, 90);
+/* ---------- Helpers ---------- */
+function sheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(TAB);
+  if (!sh) {
+    sh = ss.insertSheet(TAB, 0);
+    sh.getRange(1, 1, 1, COLUMNS.length).setValues([COLUMNS])
+      .setFontWeight("bold").setBackground("#12449A").setFontColor("#FFFFFF");
+    sh.setFrozenRows(1);
+    sh.getRange("A:Q").setNumberFormat("@");                 // keep everything as plain text…
+    sh.getRange("B:B").setNumberFormat("yyyy-mm-dd hh:mm");  // …except the time received
+  }
+  return sh;
 }
 
-// Keep text as plain text (stops "=…" or "+974…" turning into formulas)
+// Plain text only (stops "=…" or "+974…" turning into formulas)
 function clean(v) {
   const s = String(v == null ? "" : v).slice(0, 500);
   return /^[=+\-@]/.test(s) ? "'" + s : s;
