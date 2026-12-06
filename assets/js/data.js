@@ -173,8 +173,9 @@ const SITE = {
        {name:"Year 2", slots:[
          {sessions:[{day:3,start:"16:00",end:"17:00"}], plan:1}]},
        {name:"Year 3", slots:[
-         {sessions:[{day:1,start:"18:00",end:"19:00"},{day:3,start:"18:00",end:"19:00"}], plan:0},
+         {sessions:[{day:1,start:"17:00",end:"18:00"},{day:3,start:"17:00",end:"18:00"}], plan:0},
          {sessions:[{day:3,start:"16:00",end:"17:00"},{day:6,start:"11:00",end:"12:00"}], plan:0},
+         {sessions:[{day:4,start:"15:00",end:"16:00"}], plan:1},
          {sessions:[{day:4,start:"16:00",end:"17:00"}], plan:1}]},
        {name:"Year 4", slots:[
          {sessions:[{day:4,start:"17:00",end:"18:00"}], plan:1}]},
@@ -188,7 +189,9 @@ const SITE = {
        {name:"Year 8", slots:[
          {sessions:[{day:0,start:"18:00",end:"19:00"}], plan:1}]},
        {name:"Year 9", slots:[
-         {sessions:[{day:5,start:"14:00",end:"15:00"},{day:6,start:"12:00",end:"13:00"}], plan:0}]}
+         {sessions:[{day:5,start:"14:00",end:"15:00"},{day:6,start:"12:00",end:"13:00"}], plan:0},
+         {sessions:[{day:5,start:"14:00",end:"15:00"}], plan:1},
+         {sessions:[{day:6,start:"12:00",end:"13:00"}], plan:1}]}
      ]}
   ],
 
