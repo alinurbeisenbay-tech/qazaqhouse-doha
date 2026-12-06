@@ -8,7 +8,7 @@
 const SITE = {
   /* Paste your Google Apps Script web-app URL here (see README.md).
      While it is empty, registrations are sent through WhatsApp instead. */
-  registrationUrl: "",
+  registrationUrl: "https://script.google.com/macros/s/AKfycbyXkOkPgQw1IvkpyaOLyII2stMWWjJvshv2QHBljhfkqQShLSSZdLC6441JGgOjrZRHyg/exec",
 
   whatsapp: "+97451318882",
   instagram: "qazaqhouse.doha",
