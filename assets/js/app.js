@@ -111,7 +111,7 @@ const ICONS={
   pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   tag:'<svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>'
 };
-const SHANYRAQ='<svg viewBox="-100 -100 200 200" aria-hidden="true"><defs><clipPath id="gi"><circle r="80"/></clipPath></defs><g clip-path="url(#gi)" fill="none" stroke="#D6B276" stroke-width="7"><circle cx="-150" cy="150" r="150"/><circle cx="-150" cy="150" r="178"/><circle cx="-150" cy="150" r="206"/><circle cx="150" cy="150" r="150"/><circle cx="150" cy="150" r="178"/><circle cx="150" cy="150" r="206"/></g><circle r="88" fill="none" stroke="#D6B276" stroke-width="16"/></svg>';
+let SQN=0;const shanyraq=()=>{const n=++SQN;return '<svg viewBox="-100 -100 200 200" aria-hidden="true"><defs><clipPath id="sqc'+n+'"><ellipse rx="75.2" ry="88.8"/></clipPath><mask id="sqm'+n+'" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><rect x="-100" y="-100" width="200" height="200" fill="#fff"/><g fill="none" stroke="#000" stroke-width="20"><circle cx="-115.4" cy="134.4" r="164.5"/><circle cx="-104.7" cy="149.5" r="199.4"/><circle cx="-92" cy="158.7" r="230.6"/></g></mask></defs><g fill="none" stroke="#D6B276" stroke-width="12" clip-path="url(#sqc'+n+')"><g mask="url(#sqm'+n+')"><circle cx="115.4" cy="134.4" r="164.5"/><circle cx="104.7" cy="149.5" r="199.4"/><circle cx="92" cy="158.7" r="230.6"/></g><circle cx="-115.4" cy="134.4" r="164.5"/><circle cx="-104.7" cy="149.5" r="199.4"/><circle cx="-92" cy="158.7" r="230.6"/></g><path fill="#D6B276" fill-rule="evenodd" d="M100 0A100 100 0 1 1-100 0A100 100 0 1 1 100 0ZM72.2 0A72.2 85.8 0 1 0-72.2 0A72.2 85.8 0 1 0 72.2 0Z"/></svg>';};
 const DAYS={en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
   kk:["Жексенбі","Дүйсенбі","Сейсенбі","Сәрсенбі","Бейсенбі","Жұма","Сенбі"],
   ru:["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]};
@@ -228,7 +228,7 @@ function renderUpcoming(){
     const d=parse(e.date),c=e.cat||"culture";
     const art=e.poster
       ?`<img src="${esc(e.poster)}" alt="${esc(L(e.title))}" loading="${i?"lazy":"eager"}">`
-      :`<div class="gen">${SHANYRAQ}<span class="gk">Qazaq House</span><span class="gt">${esc(L(e.title))}</span><span class="gd">${esc(fmt(e.date))}</span></div>`;
+      :`<div class="gen">${shanyraq()}<span class="gk">Qazaq House</span><span class="gt">${esc(L(e.title))}</span><span class="gd">${esc(fmt(e.date))}</span></div>`;
     const days=Math.round((d-today)/864e5);
     return `<article class="up" style="--c:${CATS[c]}">
       <div class="art">${art}<span class="badge"><b>${d.getDate()}</b><small>${esc(MON[LANG][d.getMonth()])}</small></span>${days<=7?`<span class="soon">${esc(soonText(days))}</span>`:""}</div>
