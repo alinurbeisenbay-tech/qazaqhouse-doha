@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qazaq House Doha</title>
+<meta name="description" content="Kazakh cultural center in Doha: Arabic, Kazakh and Maths classes, speaking and reading clubs, Quiz Latte and community events.">
+<meta property="og:title" content="Qazaq House Doha">
+<meta property="og:description" content="Classes, clubs and community events for Kazakhs in Qatar. Register online.">
+<meta property="og:image" content="assets/img/logo.png">
+<meta name="theme-color" content="#12449A">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" data-i18n-aria="home">
+      <img class="logo-l" src="assets/img/logo.png" alt="Qazaq House" width="582" height="281">
+      <img class="logo-d" src="assets/img/logo-dark.png" alt="Qazaq House" width="582" height="281">
+    </a>
+    <nav class="main" data-i18n-aria="mainNav">
+      <a href="#upcoming" data-i18n="navEvents"></a>
+      <a href="#courses" data-i18n="navCourses"></a>
+      <a href="#clubs" data-i18n="navClubs"></a>
+      <a href="#about" data-i18n="navAbout"></a>
+      <a href="#gallery" id="navGallery" data-i18n="navPhotos" hidden></a>
+      <a href="#visit" data-i18n="navVisit"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Тіл / Язык">
+      <button data-lang="kk" lang="kk">Қаз</button><button data-lang="ru" lang="ru">Рус</button><button data-lang="en" lang="en">Eng</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="hi" lang="kk">Қош келдіңіз</p>
+        <h1 data-i18n="heroTitle"></h1>
+        <p class="lede" data-i18n="heroLede"></p>
+        <div class="ctas">
+          <a class="btn gold" href="#upcoming" data-i18n="ctaEvents"></a>
+          <a class="btn line" href="#courses" data-i18n="ctaCourses"></a>
+        </div>
+      </div>
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs><clipPath id="inner"><circle r="80"/></clipPath></defs>
+          <g clip-path="url(#inner)" fill="none" stroke="#D6B276" stroke-width="7" opacity=".9">
+            <circle cx="-150" cy="150" r="150"/><circle cx="-150" cy="150" r="178"/><circle cx="-150" cy="150" r="206"/><circle cx="-150" cy="150" r="234"/>
+            <circle cx="150" cy="150" r="150"/><circle cx="150" cy="150" r="178"/><circle cx="150" cy="150" r="206"/><circle cx="150" cy="150" r="234"/>
+          </g>
+          <circle r="88" fill="none" stroke="#D6B276" stroke-width="16"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="upcoming">
+    <div class="wrap">
+      <div class="head"><h2 class="sw" data-i18n="upTitle"></h2><p class="muted" data-i18n="upIntro"></p></div>
+      <div class="up-grid" id="upGrid"></div>
+    </div>
+  </section>
+
+  <section class="block alt" id="courses">
+    <div class="wrap">
+      <div class="head"><h2 class="sw" data-i18n="coursesTitle"></h2><p class="muted" data-i18n="coursesIntro"></p></div>
+      <div class="tabs" id="courseTabs" role="tablist"></div>
+      <div id="coursePanel"></div>
+    </div>
+  </section>
+
+  <section class="block" id="clubs">
+    <div class="wrap">
+      <div class="head"><h2 class="sw" data-i18n="clubsTitle"></h2><p class="muted" data-i18n="clubsIntro"></p></div>
+      <div class="clubs" id="clubGrid"></div>
+    </div>
+  </section>
+
+  <section class="block alt" id="events">
+    <div class="wrap">
+      <div class="head"><h2 class="sw" data-i18n="calTitle"></h2><p class="muted" data-i18n="calIntro"></p></div>
+      <div class="cats" id="cats" role="group"></div>
+      <div id="eventList"></div>
+      <div class="center" style="margin-top:18px"><button class="btn outline" id="moreBtn" data-more></button></div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="head"><h2 class="sw" data-i18n="aboutTitle"></h2></div>
+      <p class="statement" id="tagline"></p>
+      <div class="mv" id="mv"></div>
+    </div>
+  </section>
+
+  <section class="block alt" id="directions">
+    <div class="wrap">
+      <div class="head"><h2 class="sw" data-i18n="dirTitle"></h2></div>
+      <div class="dirs" id="dirs"></div>
+    </div>
+  </section>
+
+  <section class="block" id="gallery" hidden>
+    <div class="wrap">
+      <div class="head"><h2 class="sw" data-i18n="galleryTitle"></h2></div>
+      <div class="gal" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="visit">
+    <div class="wrap"><div class="visit" id="visitCard"></div></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <blockquote><p lang="kk">Ерім дейтін ел болмаса, елім дейтін ер қайдан болсын!</p><cite lang="kk">Ахмет Байтұрсынұлы</cite></blockquote>
+    <p class="qtr" id="quoteTr"></p>
+    <div class="partners" id="partners"></div>
+    <div class="copy">© <span id="yr"></span> Qazaq House Doha</div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="mTitle"></h3><button class="x" type="button" data-close data-i18n-aria="close">×</button></div>
+    <p class="note" id="mWhen"></p>
+    <p class="mdesc" id="mDesc"></p>
+
+    <form class="form" id="regForm" novalidate>
+      <label><span data-i18n="fName"></span><input name="name" autocomplete="name" required maxlength="120"></label>
+      <div class="two">
+        <label><span data-i18n="fPhone"></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+974 5555 5555" required maxlength="30"></label>
+        <label><span data-i18n="fEmail"></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+      </div>
+      <label id="teamField"><span data-i18n="fTeam"></span><input name="team" maxlength="80"></label>
+      <label id="peopleField"><span id="peopleLabel" data-i18n="fPeople"></span><input name="people" type="number" min="1" max="20" value="1"></label>
+      <label id="attendeeField"><span data-i18n="fAttendee"></span><input name="attendee" maxlength="200"></label>
+      <label><span data-i18n="fNote"></span><textarea name="note" rows="2" maxlength="500" data-i18n-ph="fNotePh"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="err" id="mErr" role="alert"></p>
+      <button class="btn" type="submit" id="submitBtn"></button>
+      <p class="note" id="fHelp"></p>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 data-i18n="okTitle"></h3>
+      <p id="okText"></p>
+      <div class="ctas">
+        <button class="btn" type="button" data-close data-i18n="okClose"></button>
+        <a class="btn outline" id="okWa" href="#" target="_blank" rel="noopener" data-i18n="okWa"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
