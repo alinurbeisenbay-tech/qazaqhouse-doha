@@ -45,3 +45,19 @@
 .reg .note{margin-top:6px;font-size:.9rem;color:var(--ink);white-space:pre-wrap}
 .reg select{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;font-weight:700;padding:6px 10px}
 @media (max-width:760px){.reg{grid-template-columns:1fr}.reg select{justify-self:start}}
+
+/* View switch: registrations / messages */
+.views{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+.vtab{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.vtab:hover{border-color:var(--gold)}
+.vtab[aria-selected="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.vtab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Messages */
+.reg.msg{grid-template-columns:1.8fr 1fr auto}
+.reg.msg .note{margin-top:8px;font-size:1rem;line-height:1.5}
+.stars{color:var(--gold);letter-spacing:2px;margin-left:8px;font-size:1.05rem;vertical-align:middle}
+.ty.k-Question{background:#DBEAFE;color:#1E40AF}
+.ty.k-Suggestion{background:#EDE9FE;color:#5B21B6}
+.ty.k-Review{background:var(--gold-soft);color:var(--gold-ink)}
+@media (max-width:760px){.reg.msg{grid-template-columns:1fr}}

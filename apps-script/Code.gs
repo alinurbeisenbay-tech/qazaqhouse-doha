@@ -1,7 +1,8 @@
 /**
  * Qazaq House Doha — registrations backend.
  *
- * ONE Google Sheet holds every registration (events, classes, clubs, jobs).
+ * ONE Google Sheet holds every registration (events, classes, clubs, jobs)
+ * and every question, suggestion and review sent from the website.
  * You read and manage them on the website's admin page: /admin.html
  *
  * Setup (once):
@@ -19,10 +20,11 @@ const NOTIFY_EMAIL = "";
 
 const TAB = "Registrations";
 const COLUMNS = ["ID", "Received", "Status", "Type", "Event / class", "Group", "Plan", "Date", "Time",
-                 "Name", "WhatsApp", "Email", "People", "Team", "Attending", "Note", "Language"];
+                 "Name", "WhatsApp", "Email", "People", "Team", "Attending", "Note", "Language", "Rating"];
 const KEYS    = ["id", "received", "status", "type", "item", "group", "plan", "date", "time",
-                 "name", "phone", "email", "people", "team", "attendee", "note", "lang"];
-const STATUSES = ["New", "Confirmed", "Cancelled"];
+                 "name", "phone", "email", "people", "team", "attendee", "note", "lang", "rating"];
+// Registrations use New / Confirmed / Cancelled; messages use New / Answered / Archived.
+const STATUSES = ["New", "Confirmed", "Cancelled", "Answered", "Archived"];
 
 function doPost(e) {
   let body = null;
@@ -37,10 +39,11 @@ function doGet() {
   return json({ ok: true, service: "Qazaq House registrations" });
 }
 
-/* ---------- Public: new registration from the website ---------- */
+/* ---------- Public: new registration or message from the website ---------- */
 function register(p) {
   if (p.website) return json({ ok: true });                     // spam trap
-  if (!p.name || !p.phone) return json({ ok: false, error: "missing" });
+  const message = p.type === "feedback";                        // question, suggestion or review
+  if (message ? !p.note : (!p.name || !p.phone)) return json({ ok: false, error: "missing" });
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -49,12 +52,13 @@ function register(p) {
     const row = KEYS.map(k =>
       k === "id" ? Utilities.getUuid().slice(0, 8) :
       k === "received" ? new Date() :
-      k === "status" ? "New" : clean(p[k]));
+      k === "status" ? "New" : clean(p[k], k === "note" ? 2000 : 500));
     sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setValues([row]);
 
     if (NOTIFY_EMAIL) {
       MailApp.sendEmail(NOTIFY_EMAIL,
-        "New registration: " + (p.item || "") + (p.group ? " · " + p.group : "") + (p.date ? " (" + p.date + ")" : ""),
+        message ? "New " + String(p.item || "message").toLowerCase() + ": " + String(p.note).slice(0, 60)
+                : "New registration: " + (p.item || "") + (p.group ? " · " + p.group : "") + (p.date ? " (" + p.date + ")" : ""),
         COLUMNS.map((c, i) => c + ": " + (row[i] || "—")).join("\n"));
     }
     return json({ ok: true });
@@ -107,15 +111,20 @@ function sheet() {
     sh.getRange(1, 1, 1, COLUMNS.length).setValues([COLUMNS])
       .setFontWeight("bold").setBackground("#12449A").setFontColor("#FFFFFF");
     sh.setFrozenRows(1);
-    sh.getRange("A:Q").setNumberFormat("@");                 // keep everything as plain text…
+    sh.getRange("A:R").setNumberFormat("@");                 // keep everything as plain text…
     sh.getRange("B:B").setNumberFormat("yyyy-mm-dd hh:mm");  // …except the time received
+  } else if (sh.getLastColumn() < COLUMNS.length) {            // sheet made by an older version: add new columns
+    const from = sh.getLastColumn() + 1, n = COLUMNS.length - from + 1;
+    sh.getRange(1, from, 1, n).setValues([COLUMNS.slice(from - 1)])
+      .setFontWeight("bold").setBackground("#12449A").setFontColor("#FFFFFF");
+    sh.getRange(1, from, sh.getMaxRows(), n).setNumberFormat("@");
   }
   return sh;
 }
 
 // Plain text only (stops "=…" or "+974…" turning into formulas)
-function clean(v) {
-  const s = String(v == null ? "" : v).slice(0, 500);
+function clean(v, max) {
+  const s = String(v == null ? "" : v).slice(0, max || 500);
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 

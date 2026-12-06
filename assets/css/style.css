@@ -333,3 +333,36 @@ footer.foot{background:var(--hero);color:var(--hero-ink);padding:60px 0 40px;tex
 .job ul{margin:0;padding-left:20px;display:grid;gap:4px}
 @media (max-width:560px){.job{grid-template-columns:1fr;padding:22px}.job-ic svg{width:52px;height:52px}}
 @media (max-width:1000px) and (min-width:641px){nav.main a{padding:8px 8px;font-size:.9rem}.top .wrap{gap:10px}.brand img{height:36px}}
+
+/* Class groups and time options */
+.gnote{margin:-2px 0 8px;font-size:.92rem;color:var(--gold-ink);font-weight:600}
+.slots{display:grid;gap:12px}
+.slot{border:1px solid var(--line);border-radius:16px;padding:4px 16px 0;background:var(--bg)}
+.slot-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:10px 0;font-size:.92rem}
+.slot-h b{color:var(--navy)}
+.slot-h span{color:var(--muted)}
+.slot .srow:last-child{border-bottom:0}
+.opt span small{display:block;font-weight:500;color:var(--muted);font-size:.85rem;margin-top:2px}
+
+/* Questions and feedback */
+.fbcard{max-width:680px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:28px}
+.fbcard .form{margin-top:0}
+.kinds,.stars{border:0;margin:0;padding:0}
+.kinds legend,.stars legend{font-size:.9rem;font-weight:500;padding:0;margin-bottom:8px}
+.kopts{display:flex;flex-wrap:wrap;gap:8px}
+.kind{display:block!important;position:relative;cursor:pointer}
+.kind input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.kind span{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--soft);font-weight:700;font-size:.95rem}
+.kind:hover span{border-color:var(--gold)}
+.kind input:checked+span{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.kind input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.sopts{display:flex;gap:4px}
+.star{display:block!important;position:relative;cursor:pointer;padding:4px}
+.star input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.star svg{width:34px;height:34px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round;transition:transform .1s}
+.star.on svg{fill:var(--gold)}
+.star:hover svg{transform:scale(1.08)}
+.star input:focus-visible+svg{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.fbcard .btn[type=submit]{justify-self:start;min-width:160px}
+.vbtns{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:560px){.fbcard{padding:20px}.fbcard .btn[type=submit]{justify-self:stretch}}

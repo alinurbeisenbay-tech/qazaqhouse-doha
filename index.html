@@ -123,6 +123,39 @@
     </div>
   </section>
 
+  <section class="block" id="feedback">
+    <div class="wrap fbwrap">
+      <div class="head"><h2 class="sw" data-i18n="fbTitle"></h2><p class="muted" data-i18n="fbIntro"></p></div>
+      <div class="fbcard">
+        <form class="form" id="fbForm" novalidate>
+          <fieldset class="kinds"><legend data-i18n="fbKind"></legend>
+            <div class="kopts">
+              <label class="kind"><input type="radio" name="kind" value="Question" checked><span data-i18n="fbQuestion"></span></label>
+              <label class="kind"><input type="radio" name="kind" value="Suggestion"><span data-i18n="fbSuggestion"></span></label>
+              <label class="kind"><input type="radio" name="kind" value="Review"><span data-i18n="fbReview"></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="stars" id="fbStars" hidden><legend data-i18n="fbRating"></legend><div class="sopts" id="fbStarOpts"></div></fieldset>
+          <label><span id="fbMsgLabel"></span><textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+          <div class="two">
+            <label><span data-i18n="fbName"></span><input name="name" autocomplete="name" maxlength="120"></label>
+            <label><span id="fbContactLabel"></span><input name="contact" autocomplete="tel" maxlength="120" data-i18n-ph="fbContactPh"></label>
+          </div>
+          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="err" id="fbErr" role="alert"></p>
+          <button class="btn" type="submit" id="fbBtn" data-i18n="fbSend"></button>
+          <p class="note" id="fbHelp"></p>
+        </form>
+        <div class="done" id="fbDone" hidden>
+          <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3 data-i18n="fbOkTitle"></h3>
+          <p id="fbOkText"></p>
+          <div class="ctas"><button class="btn outline" type="button" id="fbAgain" data-i18n="fbAgain"></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="visit">
     <div class="wrap"><div class="visit" id="visitCard"></div></div>
   </section>
@@ -151,7 +184,7 @@
       </div>
       <label id="teamField"><span data-i18n="fTeam"></span><input name="team" maxlength="80"></label>
       <label id="peopleField"><span id="peopleLabel" data-i18n="fPeople"></span><input name="people" type="number" min="1" max="20" value="1"></label>
-      <fieldset id="planField" class="plan"><legend data-i18n="fPlan"></legend><div id="planOpts"></div></fieldset>
+      <fieldset id="planField" class="plan"><legend id="planLegend"></legend><div id="planOpts"></div></fieldset>
       <label id="attendeeField"><span data-i18n="fAttendee"></span><input name="attendee" maxlength="200"></label>
       <label><span id="noteLabel" data-i18n="fNote"></span><textarea name="note" rows="2" maxlength="500" data-i18n-ph="fNotePh"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>

@@ -32,7 +32,7 @@
   <!-- Sign in -->
   <section class="login" id="login">
     <h1>Registrations</h1>
-    <p class="muted">Enter the admin password to see who signed up.</p>
+    <p class="muted">Enter the admin password to see registrations and messages.</p>
     <form id="loginForm" class="form" autocomplete="on">
       <label><span>Admin password</span><input name="key" type="password" autocomplete="current-password" required></label>
       <p class="err" id="loginErr" role="alert"></p>
@@ -44,10 +44,16 @@
   <!-- Dashboard -->
   <section id="dash" hidden>
     <div class="adm-head">
-      <h1>Registrations</h1>
+      <h1 id="viewTitle">Registrations</h1>
       <p class="muted" id="updated"></p>
     </div>
 
+    <div class="views" role="tablist" aria-label="View">
+      <button class="vtab" role="tab" type="button" data-view="reg" aria-selected="true" id="tabReg">Registrations</button>
+      <button class="vtab" role="tab" type="button" data-view="msg" aria-selected="false" id="tabMsg">Messages</button>
+    </div>
+
+    <div id="regView">
     <div class="kpis" id="kpis"></div>
 
     <h2 class="adm-h2">By event and class</h2>
@@ -64,6 +70,22 @@
     </div>
     <p class="muted count" id="count"></p>
     <div class="list" id="list"></div>
+    </div>
+
+    <div id="msgView" hidden>
+      <div class="kpis" id="mkpis"></div>
+      <div class="filters">
+        <input type="search" id="mq" placeholder="Search message, name or contact" aria-label="Search messages">
+        <select id="mStatusF" aria-label="Status">
+          <option value="">All statuses</option><option>New</option><option>Answered</option><option>Archived</option>
+        </select>
+        <select id="mKindF" aria-label="Kind">
+          <option value="">All kinds</option><option value="Question">Questions</option><option value="Suggestion">Suggestions</option><option value="Review">Reviews</option>
+        </select>
+      </div>
+      <p class="muted count" id="mcount"></p>
+      <div class="list" id="mlist"></div>
+    </div>
   </section>
 </main>
 

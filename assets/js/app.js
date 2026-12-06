@@ -70,6 +70,38 @@ const UI = {
     waJob:n=>`Здравствуйте, Qazaq House! Хочу откликнуться на вакансию «${n}».`,waHello:(t,d)=>`Здравствуйте, Qazaq House! Хочу записаться: ${t}${d?", "+d:""}.`,waName:"Имя",waPhone:"Телефон",waEmail:"Email",waPeople:"Количество",waTeam:"Команда",waAttending:"Кто",waNote:"Комментарий",
     partnersTitle:"Наши партнёры",navJobs:"Вакансии",jobsTitle:"Присоединяйтесь к команде",jobsIntro:"Мы растём и ищем людей, которые любят казахскую культуру.",apply:"Откликнуться",hiring:"Мы ищем",fAbout:"О себе и вашем опыте",fAboutPh:"Ваш опыт и когда вы можете вести занятия",fPlan:"Занятий в неделю",okTextJob:n=>`Спасибо за отклик на вакансию «${n}»! Мы свяжемся с вами в WhatsApp.`,quoteTr:"«Если нет народа, который назовёт тебя своим, откуда взяться герою, который назовёт народ своим?»",title:"Qazaq House Doha — казахский культурный центр"}
 };
+/* Groups, time options, questions & feedback */
+Object.assign(UI.en,{chooseGroup:"Choose a group",groupsOf:"Groups",and:" & ",fSlot:"Choose a group",
+  fbTitle:"Questions and feedback",fbIntro:"Ask us anything, share an idea, or tell us how we’re doing. We read every message.",
+  fbKind:"What would you like to send?",fbQuestion:"Question",fbSuggestion:"Suggestion",fbReview:"Review",
+  fbRating:"Your rating (optional)",fbStar:n=>`${n} out of 5`,fbMsgQuestion:"Your question",fbMsgSuggestion:"Your suggestion",fbMsgReview:"Your review",
+  fbName:"Your name (optional)",fbContact:"WhatsApp or email",fbContactOpt:"WhatsApp or email (optional)",fbContactPh:"+974 5555 5555 or name@mail.com",
+  fbSend:"Send",fbHelpQuestion:"We’ll reply on WhatsApp or by email.",fbHelp:"Leave a contact if you’d like a reply.",
+  fbErrMsg:"Write your message first.",fbErrContact:"Add a WhatsApp number or email so we can answer.",
+  fbNetErr:"We couldn’t send your message. Check your connection and try again.",
+  fbOkTitle:"Thank you!",fbOkQuestion:"We’ve got your question and will reply soon.",fbOk:"We’ve got your message. Thank you for helping us grow.",
+  fbAgain:"Send another",fbCta:"Ask a question",waFb:k=>`Hello Qazaq House! ${k}:`});
+Object.assign(UI.kk,{chooseGroup:"Топты таңдаңыз",groupsOf:"Топтар",and:" және ",fSlot:"Топты таңдаңыз",
+  fbTitle:"Сұрақтар мен пікірлер",fbIntro:"Сұрағыңызды қойыңыз, ұсыныс айтыңыз немесе пікіріңізбен бөлісіңіз. Әр хатты оқимыз.",
+  fbKind:"Не жібергіңіз келеді?",fbQuestion:"Сұрақ",fbSuggestion:"Ұсыныс",fbReview:"Пікір",
+  fbRating:"Бағаңыз (міндетті емес)",fbStar:n=>`5-тен ${n}`,fbMsgQuestion:"Сұрағыңыз",fbMsgSuggestion:"Ұсынысыңыз",fbMsgReview:"Пікіріңіз",
+  fbName:"Атыңыз (міндетті емес)",fbContact:"WhatsApp немесе email",fbContactOpt:"WhatsApp немесе email (міндетті емес)",fbContactPh:"+974 5555 5555 немесе name@mail.com",
+  fbSend:"Жіберу",fbHelpQuestion:"WhatsApp немесе email арқылы жауап береміз.",fbHelp:"Жауап алғыңыз келсе, байланыс қалдырыңыз.",
+  fbErrMsg:"Алдымен хабарламаңызды жазыңыз.",fbErrContact:"Жауап беру үшін WhatsApp нөмірін немесе email қалдырыңыз.",
+  fbNetErr:"Хабарлама жіберілмеді. Интернетті тексеріп, қайталап көріңіз.",
+  fbOkTitle:"Рақмет!",fbOkQuestion:"Сұрағыңызды алдық, жақын арада жауап береміз.",fbOk:"Хабарламаңызды алдық. Дамуымызға көмектескеніңізге рақмет.",
+  fbAgain:"Тағы жіберу",fbCta:"Сұрақ қою",waFb:k=>`Сәлеметсіз бе, Qazaq House! ${k}:`});
+Object.assign(UI.ru,{chooseGroup:"Выберите группу",groupsOf:"Группы",and:" и ",fSlot:"Выберите группу",
+  fbTitle:"Вопросы и отзывы",fbIntro:"Задайте вопрос, предложите идею или оставьте отзыв. Мы читаем каждое сообщение.",
+  fbKind:"Что вы хотите отправить?",fbQuestion:"Вопрос",fbSuggestion:"Предложение",fbReview:"Отзыв",
+  fbRating:"Ваша оценка (необязательно)",fbStar:n=>`${n} из 5`,fbMsgQuestion:"Ваш вопрос",fbMsgSuggestion:"Ваше предложение",fbMsgReview:"Ваш отзыв",
+  fbName:"Ваше имя (необязательно)",fbContact:"WhatsApp или email",fbContactOpt:"WhatsApp или email (необязательно)",fbContactPh:"+974 5555 5555 или name@mail.com",
+  fbSend:"Отправить",fbHelpQuestion:"Ответим в WhatsApp или по email.",fbHelp:"Оставьте контакт, если хотите получить ответ.",
+  fbErrMsg:"Сначала напишите сообщение.",fbErrContact:"Укажите WhatsApp или email, чтобы мы могли ответить.",
+  fbNetErr:"Не удалось отправить сообщение. Проверьте интернет и попробуйте снова.",
+  fbOkTitle:"Спасибо!",fbOkQuestion:"Мы получили ваш вопрос и скоро ответим.",fbOk:"Мы получили ваше сообщение. Спасибо, что помогаете нам становиться лучше.",
+  fbAgain:"Отправить ещё",fbCta:"Задать вопрос",waFb:k=>`Здравствуйте, Qazaq House! ${k}:`});
+
 const ICONS={
   culture:'<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="18" cy="33" rx="10" ry="11"/><circle cx="18" cy="33" r="2.5"/><path d="M24 25 L40 7"/><path d="M37 5 l5 5"/></svg>',
   community:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="19" r="4"/><circle cx="37" cy="19" r="4"/><path d="M14 40c0-6 4.5-11 10-11s10 5 10 11"/><path d="M4 38c0-5 3-8.5 7-8.5 2 0 3.6.8 4.8 2"/><path d="M44 38c0-5-3-8.5-7-8.5-2 0-3.6.8-4.8 2"/></svg>',
@@ -119,6 +151,12 @@ function range(a,b){
   const x=t12(a);if(!b)return x.n+" "+x.ap;const y=t12(b);
   return x.ap===y.ap?`${x.n}–${y.n} ${y.ap}`:`${x.n} ${x.ap}–${y.n} ${y.ap}`;
 }
+const inLang=(l,f)=>{const o=LANG;LANG=l;try{return f();}finally{LANG=o;}};
+const gname=g=>g?(typeof g.name==="object"?(g.name.en||""):(g.name||"")):"";
+/* Sessions grouped by time: [{days:[d…], start, end}] */
+function byTime(ss){const out=[];ss.forEach(x=>{const k=out.find(o=>o.start===x.start&&o.end===x.end);k?k.days.push(x.day):out.push({days:[x.day],start:x.start,end:x.end});});return out;}
+const slotText=(sl,short)=>byTime(sl.sessions).map(o=>o.days.map(d=>(short?DSHORT:DAYS)[LANG][d]).join(t("and"))+" "+range(o.start,o.end)).join(", ");
+const slotPlan=(c,sl)=>plans(c)[sl&&sl.plan!=null?sl.plan:0];
 const plans=c=>c.prices&&c.prices.length?c.prices:[{amount:c.price,per:c.per}];
 const planText=x=>(L(x.label)?L(x.label)+": ":"")+price(x.amount,x.per);
 function price(p,per){
@@ -160,7 +198,7 @@ function applyStatic(){
 }
 function render(){
   applyStatic();
-  renderUpcoming();renderCourses();renderClubs();renderEvents();renderJobs();
+  renderUpcoming();renderCourses();renderClubs();renderEvents();renderJobs();renderFb();
   $("#tagline").innerHTML=esc(L(SITE.tagline)).replace("&lt;b&gt;","<b>").replace("&lt;/b&gt;","</b>");
   $("#mv").innerHTML=SITE.about.map(([a,b])=>`<div class="mv-item"><h3>${esc(L(a))}</h3><p>${esc(L(b))}</p></div>`).join("");
   $("#dirs").innerHTML=SITE.directions.map(d=>`<div class="dir">${ICONS[d.icon]||""}<h3>${esc(L(d.title))}</h3><p>${esc(L(d.text))}</p></div>`).join("");
@@ -171,7 +209,7 @@ function render(){
   const maps=SITE.mapsUrl||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(SITE.address||"Qazaq House Doha");
   const ig=String(SITE.instagram||"").replace(/^@/,"");
   $("#visitCard").innerHTML=`<div><h2 style="margin-bottom:14px">${esc(t("visitTitle"))}</h2><p style="color:var(--hero-muted);margin-bottom:24px;max-width:36ch">${esc(t("visitText"))}</p>
-    <a class="btn gold" href="${esc(maps)}" target="_blank" rel="noopener">${esc(t("maps"))}</a></div>
+    <div class="vbtns"><a class="btn gold" href="${esc(maps)}" target="_blank" rel="noopener">${esc(t("maps"))}</a><a class="btn line" href="#feedback">${esc(t("fbCta"))}</a></div></div>
     <dl><div><dt>${esc(t("address"))}</dt><dd>${esc(SITE.address||t("defaultAddress"))}</dd></div>
     ${SITE.hours?`<div><dt>${esc(t("hours"))}</dt><dd>${esc(L(SITE.hours))}</dd></div>`:""}
     ${wa()?`<div><dt>WhatsApp</dt><dd><a href="https://wa.me/${wa()}" target="_blank" rel="noopener">+${wa()}</a></dd></div>`:""}
@@ -266,6 +304,9 @@ function renderCourses(){
   $("#courseTabs").innerHTML=SITE.courses.map((c,i)=>`<button class="tab" role="tab" aria-selected="${i===ci}" aria-controls="coursePanel" data-tab="${i}">${esc(L(c.title))}</button>`).join("");
   const c=SITE.courses[ci];if(!c){$("#coursePanel").innerHTML="";return;}
   const hasG=c.groups&&c.groups.length;const gi=hasG?Math.min(groupIdx,c.groups.length-1):0;
+  const g=hasG?c.groups[gi]:null;
+  const slotCard=sl=>{const x=slotPlan(c,sl);return `<div class="slot"><div class="slot-h">${L(x.label)?`<b>${esc(L(x.label))}</b>`:""}<span>${esc(price(x.amount,x.per))}</span></div>${byTime(sl.sessions).map(o=>`<div class="srow"><span class="dn">${esc(o.days.map(d=>DAYS[LANG][d]).join(t("and")))}</span><div class="pills"><span class="pill">${esc(range(o.start,o.end))}</span></div></div>`).join("")}</div>`;};
+  const chooser=t(c.chooser==="group"?"chooseGroup":"chooseYear");
   const sched=list=>[1,2,3,4,5,6,0].map(d=>{const ss=list.filter(s=>s.day===d).sort((a,b)=>a.start.localeCompare(b.start));
     return ss.length?`<div class="srow${d===td?" today":""}"><span class="dn">${esc(DAYS[LANG][d])}${d===td?`<small>${esc(t("today"))}</small>`:""}</span><div class="pills">${ss.map(s=>`<span class="pill">${esc(range(s.start,s.end))}</span>`).join("")}</div></div>`:"";}).join("");
   $("#coursePanel").innerHTML=`<div class="cpanel" role="tabpanel"><div class="cinfo"><h3>${esc(L(c.title))}</h3>
@@ -274,18 +315,19 @@ function renderCourses(){
     <div class="prices">${plans(c).map(x=>`<div class="pr">${L(x.label)?`<span>${esc(L(x.label))}</span>`:""}<b>${esc(price(x.amount,x.per))}</b></div>`).join("")}</div>
     ${L(c.priceNote)?`<p class="pnote">${esc(L(c.priceNote))}</p>`:""}
     <div class="row"><button class="btn" data-course="${ci}">${esc(t("register"))}</button></div></div>
-    <div class="sched">${hasG?`<h4 class="sh">${esc(t("chooseYear"))}</h4><div class="ychips" role="group" aria-label="${esc(t("chooseYear"))}">${c.groups.map((g,i)=>`<button class="ychip" aria-pressed="${i===gi}" data-group="${i}">${esc(L(g.name))}</button>`).join("")}</div><h4 class="sh">${esc(t("schedule"))} · ${esc(L(c.groups[gi].name))}</h4>${sched(c.groups[gi].sessions)}`:`<h4 class="sh">${esc(t("schedule"))}</h4>${sched(c.sessions)}`}</div></div>`;
+    <div class="sched">${hasG?`<h4 class="sh">${esc(chooser)}</h4><div class="ychips" role="group" aria-label="${esc(chooser)}">${c.groups.map((x,i)=>`<button class="ychip" aria-pressed="${i===gi}" data-group="${i}">${esc(L(x.name))}</button>`).join("")}</div>${g.slots?`<h4 class="sh">${esc(t("groupsOf"))} · ${esc(L(g.name))}</h4><div class="slots">${g.slots.map(slotCard).join("")}</div>`:`<h4 class="sh">${esc(t("schedule"))} · ${esc(L(g.name))}</h4>${L(g.note)?`<p class="gnote">${esc(L(g.note))}</p>`:""}${sched(g.sessions)}`}`:`<h4 class="sh">${esc(t("schedule"))}</h4>${sched(c.sessions)}`}</div></div>`;
 }
 
 /* ====== Registration ====== */
 let current=null;
 const regTitle=()=>L(current.item.title)+(current.group?" · "+L(current.group.name):"");
+const regTitleWa=()=>regTitle()+(curSlot()?" ("+slotText(curSlot(),true)+")":"");
 function whenText(){
   const it=current.item;
   if(current.type==="course"){
-    const ss=(current.group?current.group.sessions:it.sessions)||[];
-    const s=[...new Set(ss.map(x=>DSHORT[LANG][x.day]+" "+range(x.start,x.end)))].join(", ");
-    return [L(it.audience),s].filter(Boolean).join(" · ");
+    const g=current.group,sl=curSlot();
+    const s=sl?slotText(sl,true):[...new Set(((g?g.sessions:it.sessions)||[]).map(x=>DSHORT[LANG][x.day]+" "+range(x.start,x.end)))].join(", ");
+    return [L(it.audience),g&&L(g.note),s].filter(Boolean).join(" · ");
   }
   if(current.type==="vacancy")return t("hiring");
   if(current.type==="club"&&!it.date)return [t("freq")[it.freq],t("datesTba")].join(" · ");
@@ -297,9 +339,7 @@ function openReg(item,type){
   $("#mTitle").textContent=regTitle();$("#mWhen").textContent=whenText();
   $("#mDesc").textContent=L(item.description)||"";$("#mDesc").hidden=!L(item.description)||type==="course"||type==="vacancy";
   $("#peopleField").hidden=type==="course"||type==="vacancy";$("#attendeeField").hidden=type!=="course";$("#teamField").hidden=!item.team;
-  const ps=type==="course"?plans(item):[];
-  $("#planField").hidden=ps.length<2;
-  $("#planOpts").innerHTML=ps.length<2?"":ps.map((x,i)=>`<label class="opt"><input type="radio" name="plan" value="${i}"${i?"":" checked"}><span>${esc(planText(x))}</span></label>`).join("");
+  $("#planOpts").innerHTML="";fillPlans();
   $("#noteLabel").textContent=t(type==="vacancy"?"fAbout":"fNote");
   f.elements.note.placeholder=t(type==="vacancy"?"fAboutPh":"fNotePh");
   $("#peopleLabel").textContent=t(item.team?"fPlayers":"fPeople");
@@ -307,24 +347,37 @@ function openReg(item,type){
   $("#modal").classList.add("open");document.body.style.overflow="hidden";
   setTimeout(()=>f.elements.name.focus(),60);
 }
+const curSlot=()=>{const g=current&&current.group;if(!g||!g.slots)return null;const r=$("#regForm").querySelector("input[name=slot]:checked");return g.slots[r?Number(r.value):0]||g.slots[0];};
+function fillPlans(){
+  const it=current.item,g=current.group,checked=($("#regForm").querySelector("input[name=slot]:checked,input[name=plan]:checked")||{}).value||"0";
+  if(current.type==="course"&&g&&g.slots){
+    $("#planLegend").textContent=t("fSlot");$("#planField").hidden=false;
+    $("#planOpts").innerHTML=g.slots.map((sl,i)=>`<label class="opt"><input type="radio" name="slot" value="${i}"${String(i)===checked?" checked":""}><span>${esc(slotText(sl,true))}<small>${esc(planText(slotPlan(it,sl)))}</small></span></label>`).join("");
+    return;
+  }
+  const ps=current.type==="course"?plans(it):[];
+  $("#planLegend").textContent=t("fPlan");$("#planField").hidden=ps.length<2;
+  $("#planOpts").innerHTML=ps.length<2?"":ps.map((x,i)=>`<label class="opt"><input type="radio" name="plan" value="${i}"${String(i)===checked?" checked":""}><span>${esc(planText(x))}</span></label>`).join("");
+}
+$("#planOpts").addEventListener("change",()=>{if(current)$("#mWhen").textContent=whenText();});
 function closeReg(){$("#modal").classList.remove("open");document.body.style.overflow="";}
 const online=()=>/^https:\/\//.test(SITE.registrationUrl||"");
 function setBusy(b){const btn=$("#submitBtn");btn.disabled=b;btn.textContent=b?t("fSending"):t(online()?"fSubmit":"fWa");$("#fHelp").textContent=t(online()?"fHelp":"fHelpWa");}
 function payload(){
   const f=$("#regForm").elements,it=current.item;
   return {type:current.type,item:it.title.en||L(it.title),
-    group:current.group?L(current.group.name):"",date:it.date||"",time:it.start?range(it.start,it.end):"",
+    group:current.group?gname(current.group)+(curSlot()?" · "+inLang("en",()=>slotText(curSlot(),true)):""):"",date:it.date||"",time:it.start?range(it.start,it.end):"",
     name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),
     people:current.type==="course"||current.type==="vacancy"?"":f.people.value,team:it.team?f.team.value.trim():"",
     attendee:current.type==="course"?f.attendee.value.trim():"",plan:planChoice(),note:f.note.value.trim(),lang:LANG,website:f.website.value};
 }
 function planChoice(){
-  if(current.type!=="course")return "";const ps=plans(current.item);
-  const r=$("#regForm").querySelector("input[name=plan]:checked");const x=ps[r?Number(r.value):0];
+  if(current.type!=="course")return "";const ps=plans(current.item),sl=curSlot();
+  const r=$("#regForm").querySelector("input[name=plan]:checked");const x=sl?slotPlan(current.item,sl):ps[r?Number(r.value):0];
   return x&&x.amount!=null?planText(x):"";
 }
 function waMessage(){
-  const p=payload(),lines=[current.type==="vacancy"?t("waJob")(regTitle()):t("waHello")(regTitle(),p.date?fmt(p.date):"")];
+  const p=payload(),lines=[current.type==="vacancy"?t("waJob")(regTitle()):t("waHello")(regTitleWa(),p.date?fmt(p.date):"")];
   lines.push(`${t("waName")}: ${p.name}`,`${t("waPhone")}: ${p.phone}`);
   if(p.email)lines.push(`${t("waEmail")}: ${p.email}`);
   if(p.team)lines.push(`${t("waTeam")}: ${p.team}`);
@@ -352,12 +405,50 @@ $("#regForm").addEventListener("submit",async e=>{
   }finally{setBusy(false);}
 });
 
+/* ====== Questions & feedback ====== */
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
+const fbKind=()=>($("#fbForm").querySelector("input[name=kind]:checked")||{}).value||"Question";
+const fbRating=()=>($("#fbForm").querySelector("input[name=rating]:checked")||{}).value||"";
+function renderFb(){
+  const k=fbKind();
+  $("#fbStarOpts").innerHTML=[1,2,3,4,5].map(n=>`<label class="star${Number(fbRating())>=n?" on":""}" title="${esc(t("fbStar")(n))}"><input type="radio" name="rating" value="${n}"${String(n)===fbRating()?" checked":""} aria-label="${esc(t("fbStar")(n))}">${STAR}</label>`).join("");
+  $("#fbStars").hidden=k!=="Review";
+  $("#fbMsgLabel").textContent=t("fbMsg"+k);
+  $("#fbContactLabel").textContent=t(k==="Question"?"fbContact":"fbContactOpt");
+  $("#fbHelp").textContent=t(k==="Question"?"fbHelpQuestion":"fbHelp");
+}
+$("#fbForm").addEventListener("change",e=>{
+  if(e.target.name==="rating")$("#fbStarOpts").querySelectorAll(".star").forEach((el,i)=>el.classList.toggle("on",i<Number(fbRating())));
+  if(e.target.name==="kind")renderFb();
+});
+$("#fbForm").addEventListener("input",()=>{$("#fbErr").textContent="";});
+$("#fbForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target.elements,k=fbKind(),msg=f.message.value.trim(),contact=f.contact.value.trim();
+  const isEmail=/@/.test(contact),okContact=isEmail?/^\S+@\S+\.\S+$/.test(contact):contact.replace(/\D/g,"").length>=7;
+  if(!msg){$("#fbErr").textContent=t("fbErrMsg");f.message.focus();return;}
+  if((k==="Question"&&!contact)||(contact&&!okContact)){$("#fbErr").textContent=t("fbErrContact");f.contact.focus();return;}
+  if(!online()){
+    window.open(`https://wa.me/${wa()}?text=${encodeURIComponent([t("waFb")(t("fb"+k)),msg,f.name.value.trim()].filter(Boolean).join("\n"))}`,"_blank","noopener");return;
+  }
+  const btn=$("#fbBtn");btn.disabled=true;btn.textContent=t("fSending");
+  try{
+    await fetch(SITE.registrationUrl,{method:"POST",mode:"no-cors",body:new URLSearchParams({
+      type:"feedback",item:k,rating:k==="Review"?fbRating():"",note:msg,name:f.name.value.trim(),
+      phone:isEmail?"":contact,email:isEmail?contact:"",lang:LANG,website:f.website.value})});
+    $("#fbOkText").textContent=t(k==="Question"?"fbOkQuestion":"fbOk");
+    $("#fbForm").hidden=true;$("#fbDone").hidden=false;
+  }catch(err){$("#fbErr").textContent=t("fbNetErr");}
+  finally{btn.disabled=false;btn.textContent=t("fbSend");}
+});
+$("#fbAgain").addEventListener("click",()=>{const f=$("#fbForm");f.reset();f.hidden=false;$("#fbDone").hidden=true;renderFb();f.elements.message.focus();});
+
 /* ====== Events ====== */
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-job],[data-ev],[data-up],[data-club],[data-course],[data-close],[data-tab],[data-lang],[data-group],[data-more],[data-cat]");
   if(!b){if(e.target.id==="modal")closeReg();return;}
   if(b.dataset.lang){LANG=b.dataset.lang;try{localStorage.setItem("qh-lang",LANG);}catch(err){}
-    render();if(current&&$("#modal").classList.contains("open")){$("#mTitle").textContent=regTitle();$("#mWhen").textContent=whenText();setBusy(false);}return;}
+    render();if(current&&$("#modal").classList.contains("open")){$("#mTitle").textContent=regTitle();if(!$("#regForm").hidden)fillPlans();$("#mWhen").textContent=whenText();setBusy(false);}renderFb();return;}
   if(b.hasAttribute("data-close"))return closeReg();
   if(b.dataset.cat){CAT=b.dataset.cat;SHOWALL=false;renderEvents();return;}
   if(b.hasAttribute("data-more")){SHOWALL=!SHOWALL;renderEvents();if(!SHOWALL)$("#events").scrollIntoView();return;}

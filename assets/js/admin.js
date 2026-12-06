@@ -4,12 +4,13 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const URL_ = SITE.registrationUrl || "";
-const ST_COLOR = {New:"#D6B276", Confirmed:"#15803D", Cancelled:"#9CA3AF"};
+const ST_COLOR = {New:"#D6B276", Confirmed:"#15803D", Cancelled:"#9CA3AF", Answered:"#15803D", Archived:"#9CA3AF"};
+const KIND_N = {Question:"Question", Suggestion:"Suggestion", Review:"Review"};
 const TYPE_N = {event:"Event", course:"Class", club:"Club", vacancy:"Job"};
 const TYPE_ORDER = {event:0, club:1, course:2, vacancy:3};
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
-let KEY = "", ROWS = [], GROUP = "", busy = false;
+let KEY = "", ALL = [], ROWS = [], MSGS = [], GROUP = "", VIEW = "reg", busy = false;
 
 const store = {
   get(){ try { return sessionStorage.getItem("qh-admin") || ""; } catch(e) { return ""; } },
@@ -33,7 +34,7 @@ $("#loginForm").addEventListener("submit", async e => {
   KEY = e.target.elements.key.value;
   await load(true);
 });
-$("#logoutBtn").addEventListener("click", () => { KEY = ""; store.set(""); ROWS = []; $("#loginForm").reset(); showLogin(); });
+$("#logoutBtn").addEventListener("click", () => { KEY = ""; store.set(""); ALL = ROWS = MSGS = []; $("#loginForm").reset(); showLogin(); });
 $("#refreshBtn").addEventListener("click", () => load());
 
 async function load(fromLogin){
@@ -51,7 +52,9 @@ async function load(fromLogin){
       return;
     }
     store.set(KEY);
-    ROWS = res.rows.reverse();                 // newest first
+    ALL = res.rows.reverse();                  // newest first
+    ROWS = ALL.filter(r => r.type !== "feedback");
+    MSGS = ALL.filter(r => r.type === "feedback");
     $("#login").hidden = true; $("#dash").hidden = false; $("#actions").hidden = false;
     $("#updated").textContent = "Updated " + new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
     render();
@@ -73,6 +76,12 @@ function waLink(r){
   const digits = String(r.phone || "").replace(/\D/g, "");
   if (digits.length < 7) return "";
   const what = r.item + (r.group ? " (" + r.group + ")" : "") + (r.date ? ", " + fmtDate(r.date) : "");
+  if (r.type === "feedback") {
+    const hi = r.lang === "kk" ? `Сәлеметсіз бе${r.name ? ", " + r.name : ""}! Qazaq House-тан жазып отырмыз.`
+      : r.lang === "ru" ? `Здравствуйте${r.name ? ", " + r.name : ""}! Это Qazaq House, отвечаем на ваше сообщение.`
+      : `Hello${r.name ? " " + r.name : ""}! This is Qazaq House, replying to your message.`;
+    return `https://wa.me/${digits}?text=${encodeURIComponent(hi)}`;
+  }
   const msg = r.lang === "kk" ? `Сәлеметсіз бе, ${r.name}! Qazaq House-тан жазып отырмыз: «${what}» бойынша тіркелуіңіз туралы.`
     : r.lang === "ru" ? `Здравствуйте, ${r.name}! Пишем из Qazaq House по вашей записи: «${what}».`
     : `Hello ${r.name}! This is Qazaq House, about your registration for ${what}.`;
@@ -81,6 +90,17 @@ function waLink(r){
 
 /* ---------- Render ---------- */
 function render(){
+  const fresh = MSGS.filter(r => r.status === "New").length;
+  $("#tabReg").textContent = "Registrations (" + ROWS.filter(active).length + ")";
+  $("#tabMsg").textContent = "Messages" + (fresh ? " (" + fresh + " new)" : MSGS.length ? " (" + MSGS.length + ")" : "");
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === VIEW)));
+  $("#regView").hidden = VIEW !== "reg"; $("#msgView").hidden = VIEW !== "msg";
+  $("#viewTitle").textContent = VIEW === "msg" ? "Messages" : "Registrations";
+  if (VIEW === "msg") return renderMsgs();
+  renderRegs();
+}
+
+function renderRegs(){
   // KPIs
   const act = ROWS.filter(active), weekAgo = Date.now() - 7 * 864e5;
   const kpis = [
@@ -142,6 +162,44 @@ function renderList(){
   }).join("") || `<div class="empty">Nothing matches these filters.</div>`;
 }
 
+/* ---------- Messages (questions, suggestions, reviews) ---------- */
+const stars = n => { n = Number(n) || 0; return n ? "★".repeat(n) + "☆".repeat(5 - n) : ""; };
+function mFiltered(){
+  const q = $("#mq").value.trim().toLowerCase(), st = $("#mStatusF").value, k = $("#mKindF").value;
+  return MSGS.filter(r => (!st || r.status === st) && (!k || r.item === k) &&
+    (!q || [r.name, r.phone, r.email, r.note].join(" ").toLowerCase().includes(q)));
+}
+function renderMsgs(){
+  const rated = MSGS.filter(r => Number(r.rating) > 0);
+  const avg = rated.length ? (rated.reduce((a, r) => a + Number(r.rating), 0) / rated.length).toFixed(1) : "–";
+  const kp = [
+    [MSGS.filter(r => r.status === "New").length, "new, not yet answered"],
+    [MSGS.filter(r => r.item === "Question" && r.status === "New").length, "open questions"],
+    [MSGS.filter(r => r.item === "Suggestion").length, "suggestions"],
+    [avg, "average rating" + (rated.length ? " (" + rated.length + " review" + (rated.length === 1 ? "" : "s") + ")" : "")]
+  ];
+  $("#mkpis").innerHTML = kp.map(([n, l]) => `<div class="kpi"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+  const rows = mFiltered();
+  $("#mcount").textContent = rows.length + " of " + MSGS.length + " message" + (MSGS.length === 1 ? "" : "s");
+  $("#mlist").innerHTML = rows.map(r => {
+    const wa = waLink(r);
+    return `<article class="reg msg" style="--st:${ST_COLOR[r.status] || "var(--line)"}">
+      <div class="what"><span class="ty k-${esc(r.item)}">${esc(KIND_N[r.item] || r.item || "Message")}</span>
+        ${Number(r.rating) ? `<span class="stars" aria-label="${esc(r.rating)} out of 5">${stars(r.rating)}</span>` : ""}
+        <div class="note">${esc(r.note)}</div></div>
+      <div class="who"><b>${esc(r.name || "Anonymous")}</b>
+        ${r.phone ? (wa ? `<a href="${esc(wa)}" target="_blank" rel="noopener">${esc(r.phone)}</a>` : `<small>${esc(r.phone)}</small>`) : ""}
+        ${r.email ? `<small><a href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Qazaq House")}">${esc(r.email)}</a></small>` : ""}
+        ${!r.phone && !r.email ? `<small>No contact left</small>` : ""}
+        <small>Received ${esc(fmtWhen(r.received))}${r.lang ? " · " + esc(r.lang.toUpperCase()) : ""}</small></div>
+      <select data-id="${esc(r.id)}" aria-label="Status for message from ${esc(r.name || "anonymous")}">
+        ${["New","Answered","Archived"].map(s => `<option${s === r.status ? " selected" : ""}>${s}</option>`).join("")}
+      </select></article>`;
+  }).join("") || `<div class="empty">${MSGS.length ? "Nothing matches these filters." : "No messages yet. Questions, suggestions and reviews from the website will appear here."}</div>`;
+}
+["#mq", "#mStatusF", "#mKindF"].forEach(s => $(s).addEventListener("input", renderMsgs));
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => { VIEW = b.dataset.view; render(); }));
+
 /* ---------- Interactions ---------- */
 $("#groups").addEventListener("click", e => {
   const b = e.target.closest("[data-g]"); if (!b) return;
@@ -151,9 +209,9 @@ $("#groups").addEventListener("click", e => {
 });
 ["#q", "#statusF", "#typeF"].forEach(s => $(s).addEventListener("input", renderList));
 
-$("#list").addEventListener("change", async e => {
+async function onStatus(e){
   const sel = e.target.closest("select[data-id]"); if (!sel) return;
-  const r = ROWS.find(x => x.id === sel.dataset.id); if (!r) return;
+  const r = ALL.find(x => x.id === sel.dataset.id); if (!r) return;
   const prev = r.status; r.status = sel.value; sel.disabled = true;
   try {
     const res = await api({action:"status", id:r.id, status:r.status});
@@ -161,16 +219,20 @@ $("#list").addEventListener("change", async e => {
   } catch (err) {
     r.status = prev; alert("Couldn’t save the status. Please try again.");
   } finally { render(); }
-});
+}
+$("#list").addEventListener("change", onStatus);
+$("#mlist").addEventListener("change", onStatus);
 
 $("#csvBtn").addEventListener("click", () => {
   const cols = [["received","Received"],["status","Status"],["type","Type"],["item","Event / class"],["group","Group"],["plan","Plan"],["date","Date"],["time","Time"],
     ["name","Name"],["phone","WhatsApp"],["email","Email"],["people","People"],["team","Team"],["attendee","Attending"],["note","Note"],["lang","Language"]];
   const q = v => { const s = String(v == null ? "" : v); return /[",\n;]/.test(s) || /^[=+\-@]/.test(s) ? `"${(/^[=+\-@]/.test(s) ? "'" : "") + s.replace(/"/g, '""')}"` : s; };
-  const csv = [cols.map(c => c[1]).join(",")].concat(filtered().map(r => cols.map(c => q(c[0] === "received" ? fmtWhen(r.received) : r[c[0]])).join(","))).join("\r\n");
+  const mcols = [["received","Received"],["status","Status"],["item","Kind"],["rating","Rating"],["note","Message"],["name","Name"],["phone","WhatsApp"],["email","Email"],["lang","Language"]];
+  const msg = VIEW === "msg", use = msg ? mcols : cols;
+  const csv = [use.map(c => c[1]).join(",")].concat((msg ? mFiltered() : filtered()).map(r => use.map(c => q(c[0] === "received" ? fmtWhen(r.received) : r[c[0]])).join(","))).join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + csv], {type:"text/csv;charset=utf-8"}));
-  a.download = "qazaq-house-registrations-" + new Date().toISOString().slice(0, 10) + ".csv";
+  a.download = "qazaq-house-" + (msg ? "messages-" : "registrations-") + new Date().toISOString().slice(0, 10) + ".csv";
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 

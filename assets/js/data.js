@@ -115,9 +115,14 @@ const SITE = {
 
   /* ---------------------------------------------------------------
      CLASSES. sessions: day (Sunday=0 … Saturday=6), start, end.
-     Use groups:[{name, sessions}] when a class has several groups.
+     groups: [{name, note, sessions}] when a class has several groups
+       (the site shows a button per group).
+     A group can also hold several time options:
+       {name, slots:[{sessions, plan}]}  plan = which price applies
+       (0 = first price in prices, 1 = second…). Parents pick one
+       time option when they register.
+     chooser: "year" or "group" (label above the group buttons).
      prices: [{amount, per, label}]  per: month | term | lesson | course
-       With more than one price, the sign-up form asks which one.
      priceNote: discounts and other conditions, shown under the price.
      --------------------------------------------------------------- */
   courses: [
@@ -129,13 +134,25 @@ const SITE = {
        ru:"Уроки арабского каждое воскресенье вечером: чтение, письмо и разговорная речь в дружной группе."},
      sessions:[{day:0,start:"18:00",end:"20:00"}]},
 
-    {id:"kazakh", prices:[{amount:300, per:"month", label:{en:"Twice a week", kk:"Аптасына екі рет", ru:"Два раза в неделю"}}],
+    {id:"kazakh", chooser:"group",
+     prices:[{amount:300, per:"month", label:{en:"Twice a week", kk:"Аптасына екі рет", ru:"Два раза в неделю"}}],
      title:{en:"Kazakh language", kk:"Қазақ тілі", ru:"Казахский язык"},
      audience:{en:"Children", kk:"Балалар", ru:"Дети"},
-     description:{en:"Speaking, reading and writing in Kazakh, taught through games, songs and stories. Group lessons on Friday and Saturday mornings, plus small groups during the week.",
-       kk:"Ойын, ән және ертегі арқылы қазақша сөйлеуге, оқуға және жазуға үйретеміз. Жұма мен сенбі күндері таңертең топтық сабақтар, апта ішінде шағын топтар.",
-       ru:"Учим говорить, читать и писать по-казахски через игры, песни и сказки. Групповые занятия в пятницу и субботу утром, а также мини-группы в течение недели."},
-     sessions:[{day:5,start:"09:00",end:"11:00"},{day:6,start:"09:00",end:"11:00"},{day:0,start:"17:00",end:"18:00"},{day:3,start:"16:00",end:"17:00"}]},
+     description:{en:"Speaking, reading and writing in Kazakh, taught through games, songs and stories. Three groups, each meeting twice a week. Choose a group to see its times.",
+       kk:"Ойын, ән және ертегі арқылы қазақша сөйлеуге, оқуға және жазуға үйретеміз. Үш топ, әрқайсысы аптасына екі рет. Уақытын көру үшін топты таңдаңыз.",
+       ru:"Учим говорить, читать и писать по-казахски через игры, песни и сказки. Три группы, каждая занимается два раза в неделю. Выберите группу, чтобы увидеть время."},
+     sessions:[],
+     groups:[
+       {name:{en:"Group 1", kk:"1-топ", ru:"Группа 1"},
+        note:{en:"For children who can read", kk:"Оқи алатын балаларға", ru:"Для детей, которые умеют читать"},
+        sessions:[{day:0,start:"17:00",end:"18:00"},{day:3,start:"16:00",end:"17:00"}]},
+       {name:{en:"Group 2", kk:"2-топ", ru:"Группа 2"},
+        note:{en:"For children who can read", kk:"Оқи алатын балаларға", ru:"Для детей, которые умеют читать"},
+        sessions:[{day:5,start:"09:00",end:"10:00"},{day:6,start:"09:00",end:"10:00"}]},
+       {name:{en:"Group 3", kk:"3-топ", ru:"Группа 3"},
+        note:{en:"For younger children who can’t read yet", kk:"Әлі оқи алмайтын кішкентай балаларға", ru:"Для младших детей, которые ещё не умеют читать"},
+        sessions:[{day:5,start:"10:00",end:"11:00"},{day:6,start:"10:00",end:"11:00"}]}
+     ]},
 
     {id:"math",
      prices:[
@@ -147,19 +164,31 @@ const SITE = {
        ru:"Двое и более детей из одной семьи: скидка 100 QAR на второго ребёнка, если оба занимаются два раза в неделю."},
      title:{en:"Maths", kk:"Математика", ru:"Математика"},
      audience:{en:"School children, Year 2 to Year 9", kk:"Мектеп оқушылары, Year 2 – Year 9", ru:"Школьники, Year 2 – Year 9"},
-     description:{en:"Maths lessons in small groups by school year. Choose your child’s year to see the lesson times.",
-       kk:"Оқу жылы бойынша шағын топтарда математика сабақтары. Сабақ уақытын көру үшін балаңыздың оқу жылын таңдаңыз.",
-       ru:"Занятия математикой в мини-группах по годам обучения. Выберите год обучения ребёнка, чтобы увидеть время занятий."},
+     description:{en:"Maths lessons in small groups by school year. Choose your child’s year to see the groups and times.",
+       kk:"Оқу жылы бойынша шағын топтарда математика сабақтары. Топтар мен уақытты көру үшін балаңыздың оқу жылын таңдаңыз.",
+       ru:"Занятия математикой в мини-группах по годам обучения. Выберите год обучения ребёнка, чтобы увидеть группы и время."},
      sessions:[],
+     chooser:"year",
      groups:[
-       {name:"Year 2",sessions:[{day:3,start:"16:00",end:"17:00"}]},
-       {name:"Year 3",sessions:[{day:1,start:"18:00",end:"19:00"},{day:3,start:"18:00",end:"19:00"},{day:4,start:"15:00",end:"16:00"},{day:4,start:"16:00",end:"17:00"},{day:6,start:"11:00",end:"12:00"},{day:6,start:"18:00",end:"19:00"}]},
-       {name:"Year 4",sessions:[{day:2,start:"18:00",end:"19:00"}]},
-       {name:"Year 5",sessions:[{day:1,start:"17:00",end:"18:00"},{day:2,start:"15:30",end:"17:30"},{day:3,start:"17:00",end:"18:00"},{day:5,start:"11:00",end:"12:00"}]},
-       {name:"Year 6",sessions:[{day:0,start:"15:00",end:"17:00"},{day:1,start:"16:00",end:"17:00"},{day:3,start:"15:00",end:"16:00"}]},
-       {name:"Year 7",sessions:[{day:5,start:"13:00",end:"14:00"}]},
-       {name:"Year 8",sessions:[{day:0,start:"18:00",end:"19:00"}]},
-       {name:"Year 9",sessions:[{day:5,start:"14:00",end:"15:00"},{day:6,start:"12:00",end:"13:00"}]}
+       {name:"Year 2", slots:[
+         {sessions:[{day:3,start:"16:00",end:"17:00"}], plan:1}]},
+       {name:"Year 3", slots:[
+         {sessions:[{day:1,start:"18:00",end:"19:00"},{day:3,start:"18:00",end:"19:00"}], plan:0},
+         {sessions:[{day:3,start:"16:00",end:"17:00"},{day:6,start:"11:00",end:"12:00"}], plan:0},
+         {sessions:[{day:4,start:"16:00",end:"17:00"}], plan:1}]},
+       {name:"Year 4", slots:[
+         {sessions:[{day:4,start:"17:00",end:"18:00"}], plan:1}]},
+       {name:"Year 5", slots:[
+         {sessions:[{day:1,start:"18:00",end:"19:00"},{day:3,start:"18:00",end:"19:00"}], plan:0},
+         {sessions:[{day:5,start:"11:00",end:"12:00"}], plan:1}]},
+       {name:"Year 6", slots:[
+         {sessions:[{day:5,start:"13:00",end:"14:00"}], plan:1}]},
+       {name:"Year 7", slots:[
+         {sessions:[{day:5,start:"13:00",end:"14:00"}], plan:1}]},
+       {name:"Year 8", slots:[
+         {sessions:[{day:0,start:"18:00",end:"19:00"}], plan:1}]},
+       {name:"Year 9", slots:[
+         {sessions:[{day:5,start:"14:00",end:"15:00"},{day:6,start:"12:00",end:"13:00"}], plan:0}]}
      ]}
   ],
 

@@ -32,6 +32,7 @@ The admin page shows:
 - every registration, with a WhatsApp link that opens a chat with that person in their language
 - a status you can set for each one (New, Confirmed or Cancelled), which is saved to the sheet
 - search, filters, and an Export CSV button
+- a **Messages** tab with the questions, suggestions and reviews people send from the "Questions and feedback" section (status: New, Answered or Archived; reviews show their star rating)
 
 ### One-time setup (~5 minutes)
 
@@ -47,6 +48,10 @@ Do this in the **Qazaq House Google account**, so the data belongs to the organi
 5. Paste that URL into `registrationUrl: "…"` in `assets/js/data.js`.
 
 Until `registrationUrl` is set, the form sends registrations through WhatsApp instead.
+
+### Changing the script later
+
+If you edit the code in Apps Script, click **Save**, then **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**. This keeps the same web-app URL, so the website doesn't need changing. Keep your password line as it is.
 
 > If you change `Code.gs` later (for example the password), go to **Deploy → Manage deployments → Edit → Version: New version → Deploy**. That keeps the same URL.
 
