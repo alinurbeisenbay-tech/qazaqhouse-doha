@@ -4,7 +4,7 @@
 /* ====== Interface text ====== */
 const UI = {
   en:{home:"Qazaq House, home",mainNav:"Main",navEvents:"Events",navCourses:"Classes",navClubs:"Clubs",navAbout:"About",navPhotos:"Photos",navVisit:"Contact",
-    heroTitle:"A Kazakh home in Doha",heroLede:"Arabic, Kazakh and Maths classes, speaking and reading clubs, quiz nights and community evenings for families in Qatar.",
+    heroTitle:"A Kazakh home in Doha",heroLede:"Arabic, Kazakh and Maths classes, speaking and reading clubs, quizzes and community evenings for families in Qatar.",
     ctaEvents:"See upcoming events",ctaCourses:"Class timetable",register:"Register",join:"Join the club",
     upTitle:"Coming up",upIntro:"Our next events. Register online in under a minute, and we’ll confirm your place on WhatsApp.",
     coursesTitle:"Classes",coursesIntro:"Weekly classes at Qazaq House. Choose a subject to see its timetable and sign up.",
@@ -209,7 +209,7 @@ function soonText(n){
 /* Clubs */
 function renderClubs(){
   $("#clubGrid").innerHTML=SITE.clubs.map((c,i)=>{
-    const next=clubDates(c,3)[0];
+    const now=new Date(),next=clubDates(c,3).find(d=>!c.start||new Date(d+"T"+c.start)>now);
     return `<article class="club" style="--c:${c.color||"var(--gold)"}"><span class="freq">${esc(t("freq")[c.freq]||"")}</span>
       <h3>${esc(L(c.title))}</h3><p>${esc(L(c.description))}</p>
       <div class="nx">${next?`<small>${esc(t("nextSession"))}</small><b>${esc(fmt(next))}${c.start?", "+esc(range(c.start,c.end)):""}</b>`

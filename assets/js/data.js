@@ -94,19 +94,19 @@ const SITE = {
      freq (the label on the card): weekly | biweekly | twice | monthly
      --------------------------------------------------------------- */
   clubs: [
-    {id:"shanyraq", freq:"monthly", rule:{nth:[1], weekday:0}, start:"", end:"", price:null, color:"#12449A",
+    {id:"shanyraq", freq:"monthly", rule:{nth:[1], weekday:0}, start:"09:00", end:"", price:null, color:"#12449A",
      title:{en:"Shanyraq Speaking Club", kk:"«Шаңырақ» сөйлесу клубы", ru:"Разговорный клуб «Шанырак»"},
      description:{en:"Our monthly Kazakh speaking club. Practice the language and meet the community. All levels welcome.",
        kk:"Ай сайынғы қазақ тілінде сөйлесу клубы. Тілді жаттықтырып, қауымдастықпен танысыңыз. Кез келген деңгейге ашық.",
        ru:"Ежемесячный разговорный клуб на казахском языке. Практикуйте язык и знакомьтесь с общиной. Подходит для любого уровня."}},
 
-    {id:"reading", freq:"monthly", rule:{nth:[3], weekday:0}, start:"", end:"", price:null, color:"#DB2777",
+    {id:"reading", freq:"monthly", rule:{nth:[3], weekday:0}, start:"09:00", end:"", price:null, color:"#DB2777",
      title:{en:"Women’s Reading Club", kk:"Әйелдер кітап клубы", ru:"Женский книжный клуб"},
      description:{en:"A monthly reading circle for women. We pick one book and talk it over tea.",
        kk:"Әйелдерге арналған ай сайынғы кітап үйірмесі. Бір кітапты шай үстінде талқылаймыз.",
        ru:"Ежемесячный книжный круг для женщин. Выбираем одну книгу и обсуждаем её за чаем."}},
 
-    {id:"quiz-latte", freq:"biweekly", every:{weeks:2, from:"2026-12-14"}, start:"", end:"", price:null, color:"#B45309",
+    {id:"quiz-latte", freq:"biweekly", every:{weeks:2, from:"2026-12-14"}, start:"09:00", end:"", price:null, color:"#B45309",
      title:{en:"Quiz Latte", kk:"Quiz Latte", ru:"Quiz Latte"},
      description:{en:"A team quiz over coffee, every other Monday. Bring friends or join a team on the spot.",
        kk:"Екі апта сайын дүйсенбі күні кофе үстінде командалық квиз. Достарыңызбен келіңіз немесе орнында командаға қосылыңыз.",
