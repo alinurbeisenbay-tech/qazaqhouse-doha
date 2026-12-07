@@ -4,7 +4,7 @@
   --bg:#FFFFFF; --soft:#F3F6FB; --ink:#0D1E3D; --muted:#4F5F78; --line:#DCE3EE;
   --hero:#EEF4FC; --hero-ink:#0D1E3D; --hero-muted:#4F5F78; --deep:#12449A; --deep-muted:#C9D6EE;
   --btn:#12449A; --btn-ink:#FFFFFF;
-  --display:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --head:#9C7633;
+  --display:"Comfortaa","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --head:#9C7633;
   --body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light; box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
