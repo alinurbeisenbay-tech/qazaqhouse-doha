@@ -462,4 +462,11 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeReg();});
 LANG=pickLang();
+// Phone menu button
+(()=>{const top=document.querySelector("header.top"),btn=$("#menuBtn");
+  const set=o=>{top.classList.toggle("open",o);btn.setAttribute("aria-expanded",o);};
+  btn.addEventListener("click",()=>set(!top.classList.contains("open")));
+  $("#mainNav").addEventListener("click",e=>{if(e.target.closest("a"))set(false);});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false);});
+})();
 render();
