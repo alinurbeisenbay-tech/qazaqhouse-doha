@@ -1,0 +1,279 @@
+"use strict";
+/* Qazaq Fest registration page (fest/index.html).
+   Event text, prices and the fair note come from data.js (SITE.events, id "qazaq-fest").
+   Registrations go to the same Google Sheet as the rest of the site:
+     Name = adults' names, WhatsApp = adults' numbers, People = adults + children,
+     Attending = children "name (age)", Plan = family size and total, Note = fair goods + comment. */
+
+const EV = SITE.events.find(e => e.id === "qazaq-fest");
+const PR = EV.prices || {adult: 0, child: 0};
+
+const T = {
+  kk: {
+    toSite: "Qazaq House сайтына өту", kicker: "Тіркелу ашық", program: "Бағдарламада", fairTitle: "Жәрмеңке",
+    prices: (a, c) => `Ересектерге ${a} QAR · балаларға ${c} QAR`,
+    goReg: "Тіркелу", regTitle: "Тіркелу", regIntro: "Бір минут қана. Орныңызды WhatsApp арқылы растаймыз.",
+    who: "Кіммен келесіз?", solo: "Жалғыз өзім", family: "Отбасымен",
+    adultN: n => `${n}-ересек`, you: "Сіз", name: "Аты-жөні", phone: "WhatsApp нөмірі", phoneOpt: "WhatsApp нөмірі (міндетті емес)",
+    remove: "Өшіру", addAdult: "+ Ересек қосу",
+    kids: "Балалар", kidsHelp: "Әр баланың атын және жасын жазыңыз. Баласыз келсеңіз, бос қалдырыңыз.",
+    kidName: "Баланың аты", kidAge: "Жасы", under1: "1 жасқа дейін", addKid: "+ Бала қосу",
+    sellQ: "Жәрмеңкеде бірдеңе сатқым келеді", sellWhat: "Не сатасыз?", sellPh: "Мысалы: бауырсақ, торт, қолдан жасалған әшекейлер",
+    comment: "Ескертпе (міндетті емес)",
+    total: (a, c, sum) => `Барлығы: ${a} ересек${c ? ` + ${c} бала` : ""} = ${sum} QAR`,
+    submit: "Тіркелу", sending: "Жіберіліп жатыр…", help: "Орныңызды WhatsApp арқылы растаймыз.",
+    errMode: "Жалғыз келесіз бе, әлде отбасымен бе? Таңдаңыз.", errName: "Әр ересектің аты-жөнін жазыңыз.",
+    errPhone: "WhatsApp нөмірін толық жазыңыз.", errKid: "Әр баланың атын және жасын жазыңыз.", errSell: "Жәрмеңкеде не сататыныңызды жазыңыз.",
+    netErr: "Өтінішіңізді жібере алмадық. Интернетті тексеріп, қайталап көріңіз немесе WhatsApp арқылы жіберіңіз.",
+    okTitle: "Сіз тіркелдіңіз!", okText: "Рақмет! Qazaq Fest-те күтеміз. Растау үшін WhatsApp арқылы жазамыз.",
+    again: "Тағы біреуді тіркеу", askWa: "Сұрақ бар ма? WhatsApp-қа жазыңыз",
+    waHello: "Сәлеметсіз бе, Qazaq House! Qazaq Fest-ке тіркелгім келеді.", waKids: "Балалар", waSell: "Жәрмеңке", waNote: "Ескертпе"
+  },
+  ru: {
+    toSite: "На сайт Qazaq House", kicker: "Открыта регистрация", program: "В программе", fairTitle: "Ярмарка",
+    prices: (a, c) => `Взрослые ${a} QAR · дети ${c} QAR`,
+    goReg: "Зарегистрироваться", regTitle: "Регистрация", regIntro: "Это займёт минуту. Мы подтвердим ваше место в WhatsApp.",
+    who: "Как вы придёте?", solo: "Один / одна", family: "С семьёй",
+    adultN: n => `Взрослый ${n}`, you: "Вы", name: "Имя и фамилия", phone: "Номер WhatsApp", phoneOpt: "Номер WhatsApp (необязательно)",
+    remove: "Удалить", addAdult: "+ Добавить взрослого",
+    kids: "Дети", kidsHelp: "Укажите имя и возраст каждого ребёнка. Если придёте без детей, оставьте пустым.",
+    kidName: "Имя ребёнка", kidAge: "Возраст", under1: "до 1 года", addKid: "+ Добавить ребёнка",
+    sellQ: "Хочу продавать на ярмарке", sellWhat: "Что будете продавать?", sellPh: "Например: баурсаки, торт, украшения ручной работы",
+    comment: "Комментарий (необязательно)",
+    total: (a, c, sum) => `Итого: ${a} взр.${c ? ` + ${c} дет.` : ""} = ${sum} QAR`,
+    submit: "Отправить заявку", sending: "Отправляем…", help: "Мы подтвердим ваше место в WhatsApp.",
+    errMode: "Выберите: придёте один или с семьёй.", errName: "Укажите имя и фамилию каждого взрослого.",
+    errPhone: "Укажите номер WhatsApp полностью.", errKid: "Укажите имя и возраст каждого ребёнка.", errSell: "Напишите, что будете продавать на ярмарке.",
+    netErr: "Не удалось отправить заявку. Проверьте интернет и попробуйте снова или отправьте её в WhatsApp.",
+    okTitle: "Вы зарегистрированы!", okText: "Спасибо! Ждём вас на Qazaq Fest. Напишем в WhatsApp для подтверждения.",
+    again: "Зарегистрировать ещё кого-то", askWa: "Есть вопрос? Напишите в WhatsApp",
+    waHello: "Здравствуйте, Qazaq House! Хочу зарегистрироваться на Qazaq Fest.", waKids: "Дети", waSell: "Ярмарка", waNote: "Комментарий"
+  },
+  en: {
+    toSite: "Go to the Qazaq House website", kicker: "Registration is open", program: "Programme", fairTitle: "Fair",
+    prices: (a, c) => `Adults ${a} QAR · kids ${c} QAR`,
+    goReg: "Register", regTitle: "Register", regIntro: "It takes a minute. We’ll confirm your place on WhatsApp.",
+    who: "Who’s coming?", solo: "Just me", family: "My family",
+    adultN: n => `Adult ${n}`, you: "You", name: "Full name", phone: "WhatsApp number", phoneOpt: "WhatsApp number (optional)",
+    remove: "Remove", addAdult: "+ Add an adult",
+    kids: "Children", kidsHelp: "Add each child’s name and age. Coming without children? Leave this empty.",
+    kidName: "Child’s name", kidAge: "Age", under1: "Under 1", addKid: "+ Add a child",
+    sellQ: "I’d like to sell at the fair", sellWhat: "What will you sell?", sellPh: "For example: baursaks, cakes, handmade jewellery",
+    comment: "Comment (optional)",
+    total: (a, c, sum) => `Total: ${a} adult${a === 1 ? "" : "s"}${c ? ` + ${c} child${c === 1 ? "" : "ren"}` : ""} = ${sum} QAR`,
+    submit: "Register", sending: "Sending…", help: "We’ll confirm your place on WhatsApp.",
+    errMode: "Choose whether you’re coming alone or with family.", errName: "Add the full name of each adult.",
+    errPhone: "Add a full WhatsApp number.", errKid: "Add each child’s name and age.", errSell: "Tell us what you’d like to sell at the fair.",
+    netErr: "We couldn’t send your registration. Check your connection and try again, or send it on WhatsApp.",
+    okTitle: "You’re registered!", okText: "Thank you! See you at Qazaq Fest. We’ll message you on WhatsApp to confirm.",
+    again: "Register someone else", askWa: "Questions? Message us on WhatsApp",
+    waHello: "Hello Qazaq House! I’d like to register for Qazaq Fest.", waKids: "Children", waSell: "Fair", waNote: "Comment"
+  }
+};
+const DAYS = {en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+  kk:["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"],
+  ru:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"]};
+const MONTHS = {en:["January","February","March","April","May","June","July","August","September","October","November","December"],
+  kk:["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"],
+  ru:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"]};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits = s => String(s || "").replace(/\D/g, "");
+let LANG = "kk";
+const t = k => T[LANG][k] != null ? T[LANG][k] : T.en[k];
+const L = v => v && typeof v === "object" ? (v[LANG] || v.en || "") : (v || "");
+
+function pickLang(){
+  const q = new URLSearchParams(location.search).get("lang");
+  if (T[q]) return q;
+  try { const s = localStorage.getItem("qh-lang"); if (T[s]) return s; } catch (e) {}
+  const n = (navigator.languages && navigator.languages[0] || navigator.language || "").toLowerCase();
+  return n.startsWith("ru") ? "ru" : "kk";
+}
+
+function when(){
+  const [y, m, d] = EV.date.split("-").map(Number), dt = new Date(y, m - 1, d), day = DAYS[LANG][dt.getDay()];
+  const date = LANG === "en" ? `${day}, ${d} ${MONTHS.en[m - 1]}` : `${d} ${MONTHS[LANG][m - 1]}, ${day}`;
+  return EV.start ? `${date} · ${EV.start}` : date;
+}
+
+/* ---------- People rows ---------- */
+const mode = () => ($("#festForm").querySelector("input[name=mode]:checked") || {}).value || "";
+
+function adultRow(){
+  const el = document.createElement("div");
+  el.className = "person";
+  el.innerHTML = `<div class="person-h"><b class="pn"></b><button class="rm" type="button"></button></div>
+    <div class="two">
+      <label><span class="l-name"></span><input name="aname" autocomplete="off" maxlength="120"></label>
+      <label><span class="l-phone"></span><input name="aphone" type="tel" inputmode="tel" autocomplete="off" placeholder="+974 5555 5555" maxlength="30"></label>
+    </div>`;
+  return el;
+}
+function kidRow(){
+  const el = document.createElement("div");
+  el.className = "kid";
+  const ages = [`<option value="" class="o-age"></option>`, `<option value="<1" class="o-u1"></option>`]
+    .concat(Array.from({length: 17}, (_, i) => `<option value="${i + 1}">${i + 1}</option>`)).join("");
+  el.innerHTML = `<label><span class="l-kid"></span><input name="kname" autocomplete="off" maxlength="80"></label>
+    <label><span class="l-age"></span><select name="kage">${ages}</select></label>
+    <button class="rm x" type="button">×</button>`;
+  return el;
+}
+
+function labelRows(){
+  const solo = mode() === "solo";
+  const adults = [...document.querySelectorAll("#adults .person")];
+  adults.forEach((el, i) => {
+    el.querySelector(".pn").textContent = solo ? t("you") : t("adultN")(i + 1);
+    el.querySelector(".l-name").textContent = t("name");
+    el.querySelector(".l-phone").textContent = i < 2 ? t("phone") : t("phoneOpt");
+    const rm = el.querySelector(".rm");
+    rm.textContent = t("remove"); rm.hidden = solo || i === 0;
+  });
+  document.querySelectorAll("#kids .kid").forEach(el => {
+    el.querySelector(".l-kid").textContent = t("kidName");
+    el.querySelector(".l-age").textContent = t("kidAge");
+    el.querySelector(".o-age").textContent = "—";
+    el.querySelector(".o-u1").textContent = t("under1");
+    el.querySelector(".rm").setAttribute("aria-label", t("remove"));
+  });
+  $("#addAdult").hidden = solo || adults.length >= 6;
+  $("#kidsBox").hidden = solo;
+}
+
+function setMode(m){
+  $("#details").hidden = !m;
+  const box = $("#adults"), want = m === "family" ? 2 : 1;
+  if (m === "solo") { while (box.children.length > 1) box.lastChild.remove(); }
+  while (box.children.length < want) box.appendChild(adultRow());
+  if (m === "family" && !$("#kids").children.length) $("#kids").appendChild(kidRow());
+  labelRows(); total();
+}
+
+/* ---------- Reading the form ---------- */
+function read(){
+  const solo = mode() === "solo";
+  const adults = [...document.querySelectorAll("#adults .person")].map(el => ({
+    name: el.querySelector("[name=aname]").value.trim(), phone: el.querySelector("[name=aphone]").value.trim()}));
+  const kids = solo ? [] : [...document.querySelectorAll("#kids .kid")].map(el => ({
+    name: el.querySelector("[name=kname]").value.trim(), age: el.querySelector("[name=kage]").value}))
+    .filter(k => k.name || k.age);
+  const f = $("#festForm").elements;
+  const sell = f.sell.checked, goods = f.goods.value.trim();
+  return {solo, adults, kids, sell, goods, note: f.note.value.trim()};
+}
+const sum = d => d.adults.length * PR.adult + d.kids.length * PR.child;
+
+function total(){
+  const d = read();
+  $("#total").textContent = mode() ? t("total")(d.adults.length, d.kids.length, sum(d)) : "";
+}
+
+function check(d){
+  if (!mode()) return "errMode";
+  if (d.adults.some(a => !a.name)) return "errName";
+  if (d.adults.some((a, i) => (i < 2 || a.phone) && digits(a.phone).length < 7)) return "errPhone";
+  if (d.kids.some(k => !k.name || !k.age)) return "errKid";
+  if (d.sell && !d.goods) return "errSell";
+  return "";
+}
+
+/* One row in the Google Sheet, in the same columns as the other registrations */
+function payload(d){
+  const kidsTxt = d.kids.map(k => `${k.name} (${k.age})`).join(", ");
+  const plan = (d.solo ? "Individual" : "Family") + ": " + d.adults.length + " adult" + (d.adults.length === 1 ? "" : "s") +
+    (d.kids.length ? " + " + d.kids.length + " kid" + (d.kids.length === 1 ? "" : "s") : "") + " = " + sum(d) + " QAR";
+  return {
+    type: "event", item: EV.title.en, date: EV.date, time: EV.start || "", group: "",
+    name: d.adults.map(a => a.name).join(", "),
+    phone: d.adults.map(a => a.phone).filter(Boolean).join(", "),
+    email: "", people: String(d.adults.length + d.kids.length), team: "",
+    attendee: kidsTxt, plan,
+    note: [d.sell ? "Fair: " + d.goods : "", d.note].filter(Boolean).join("\n"),
+    lang: LANG, website: $("#festForm").elements.website.value
+  };
+}
+
+function summary(d){
+  const lines = d.adults.map(a => a.name + (a.phone ? " · " + a.phone : ""));
+  if (d.kids.length) lines.push(t("waKids") + ": " + d.kids.map(k => `${k.name} (${k.age === "<1" ? t("under1") : k.age})`).join(", "));
+  if (d.sell) lines.push(t("waSell") + ": " + d.goods);
+  if (d.note) lines.push(t("waNote") + ": " + d.note);
+  lines.push(t("total")(d.adults.length, d.kids.length, sum(d)));
+  return lines;
+}
+const waUs = text => `https://wa.me/${digits(SITE.whatsapp)}` + (text ? `?text=${encodeURIComponent(text)}` : "");
+
+/* ---------- Page text ---------- */
+function render(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = t(el.dataset.i18n); if (typeof v === "string") el.textContent = v; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+  const [head, ...rest] = L(EV.title).split(": ");
+  $("#evTitle").textContent = head; $("#evSub").textContent = rest.join(": ");
+  $(".fest-poster img").alt = L(EV.title);
+  $("#evWhen").textContent = when();
+  $("#evWhere").textContent = L(EV.venue); if (EV.mapsUrl) $("#evWhere").href = EV.mapsUrl;
+  $("#evPrice").textContent = t("prices")(PR.adult, PR.child);
+  $("#evProgram").innerHTML = (EV.program || []).map(p => `<li>${esc(L(p))}</li>`).join("");
+  $("#evFair").textContent = L(EV.fair); $("#sellHint").textContent = L(EV.fair);
+  $("#waUs").href = waUs(); $("#waUs").hidden = !digits(SITE.whatsapp);
+  document.title = `${head} · ${when()}`;
+  labelRows(); total();
+  if (!$("#fDone").hidden && lastSent) $("#okSummary").innerHTML = summary(lastSent).map(esc).join("<br>");
+}
+
+/* ---------- Events ---------- */
+let lastSent = null, busy = false;
+const form = $("#festForm");
+
+form.addEventListener("change", e => {
+  if (e.target.name === "mode") setMode(e.target.value);
+  if (e.target.name === "sell") { $("#sellWhat").hidden = !e.target.checked; if (e.target.checked) form.elements.goods.focus(); }
+  total();
+});
+form.addEventListener("input", () => { $("#fErr").textContent = ""; total(); });
+$("#addAdult").addEventListener("click", () => { const r = adultRow(); $("#adults").appendChild(r); labelRows(); total(); r.querySelector("input").focus(); });
+$("#addKid").addEventListener("click", () => { const r = kidRow(); $("#kids").appendChild(r); labelRows(); total(); r.querySelector("input").focus(); });
+form.addEventListener("click", e => {
+  const rm = e.target.closest(".rm"); if (!rm) return;
+  rm.closest(".person,.kid").remove(); labelRows(); total();
+});
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (busy) return;
+  const d = read(), err = check(d);
+  if (err) { $("#fErr").textContent = t(err); return; }
+  const btn = $("#fSubmit"); busy = true; btn.disabled = true; btn.textContent = t("sending");
+  try {
+    await fetch(SITE.registrationUrl, {method: "POST", mode: "no-cors", body: new URLSearchParams(payload(d))});
+    lastSent = d;
+    $("#okSummary").innerHTML = summary(d).map(esc).join("<br>");
+    form.hidden = true; $("#fDone").hidden = false;
+    $("#reg").scrollIntoView({block: "start"});
+  } catch (x) {
+    const msg = [t("waHello")].concat(summary(d)).join("\n");
+    $("#fErr").innerHTML = `${esc(t("netErr"))} <a href="${esc(waUs(msg))}" target="_blank" rel="noopener">WhatsApp</a>`;
+  } finally {
+    busy = false; btn.disabled = false; btn.textContent = t("submit");
+  }
+});
+
+$("#again").addEventListener("click", () => {
+  form.reset(); $("#adults").innerHTML = ""; $("#kids").innerHTML = ""; $("#sellWhat").hidden = true;
+  setMode(""); $("#fDone").hidden = true; form.hidden = false; $("#reg").scrollIntoView({block: "start"});
+});
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-lang]"); if (!b) return;
+  LANG = b.dataset.lang; try { localStorage.setItem("qh-lang", LANG); } catch (x) {}
+  render();
+});
+
+LANG = pickLang();
+render();

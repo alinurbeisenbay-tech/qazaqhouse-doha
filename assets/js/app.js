@@ -168,6 +168,8 @@ function fmt(s){const d=parse(s);const day=DAYS[LANG][d.getDay()];
   if(LANG==="en")return day+", "+d.getDate()+" "+MON.en[d.getMonth()];
   return d.getDate()+" "+MONFULL[LANG][d.getMonth()]+", "+day.toLowerCase();}
 const wa=()=>String(SITE.whatsapp||"").replace(/\D/g,"");
+/* Event price: one price, or separate adult / child prices */
+const evPrice=e=>e.prices?{en:`Adults ${e.prices.adult} QAR · kids ${e.prices.child} QAR`,kk:`Ересектерге ${e.prices.adult} QAR · балаларға ${e.prices.child} QAR`,ru:`Взрослые ${e.prices.adult} QAR · дети ${e.prices.child} QAR`}[LANG]:e.price!=null?price(e.price):"";
 
 /* ====== Dates ====== */
 function nthWeekday(y,m,nth,wd){const first=new Date(y,m,1);const off=(wd-first.getDay()+7)%7;const d=new Date(y,m,1+off+(nth-1)*7);return d.getMonth()===m?d:null;}
@@ -235,9 +237,9 @@ function renderUpcoming(){
       <div class="body"><span class="ucat">${esc(CATN[LANG][c])}</span><h3>${esc(L(e.title))}</h3>
         <div class="meta"><span>${ICONS.cal}${esc(fmt(e.date))}${e.start?", "+esc(range(e.start,e.end)):" · "+esc(t("timeTba"))}</span>
         ${L(e.venue)?`<span>${ICONS.pin}${esc(L(e.venue))}</span>`:""}
-        ${e.price!=null?`<span>${ICONS.tag}${esc(price(e.price))}</span>`:""}</div>
+        ${evPrice(e)?`<span>${ICONS.tag}${esc(evPrice(e))}</span>`:""}</div>
         ${L(e.description)?`<p class="desc">${esc(L(e.description))}</p>`:""}
-        <div class="act"><button class="btn" data-up="${i}">${esc(t("register"))}</button></div></div></article>`;}).join("");
+        <div class="act">${e.page?`<a class="btn" href="${esc(e.page)}">${esc(t("register"))}</a>`:`<button class="btn" data-up="${i}">${esc(t("register"))}</button>`}</div></div></article>`;}).join("");
 }
 function soonText(n){
   const m={en:["Today","Tomorrow",n=>`In ${n} days`],kk:["Бүгін","Ертең",n=>`${n} күннен кейін`],ru:["Сегодня","Завтра",n=>`Через ${n} дн.`]}[LANG];
@@ -283,7 +285,7 @@ function renderEvents(){
   const hiddenN=SHOWALL?0:pool.filter(e=>e.date>lim).length;
   if(!SHOWALL)pool=pool.filter(e=>e.date<=lim);
   EVENTS=pool;
-  const meta=e=>[e.start?range(e.start,e.end):"",L(e.venue),e.price!=null?price(e.price):""].filter(Boolean).join(" · ");
+  const meta=e=>[e.start?range(e.start,e.end):"",L(e.venue),evPrice(e)].filter(Boolean).join(" · ");
   let lastM="",html="";const yr=new Date().getFullYear();
   pool.forEach((e,j)=>{const d=parse(e.date);const m=d.getFullYear()+"-"+d.getMonth();
     if(m!==lastM){html+=`<div class="mhead">${esc(MHEAD[LANG][d.getMonth()])}${d.getFullYear()!==yr?" "+d.getFullYear():""}</div>`;lastM=m;}
@@ -334,6 +336,7 @@ function whenText(){
   return [fmt(it.date)+(it.start?", "+range(it.start,it.end):""),L(it.venue),it.price!=null?price(it.price):""].filter(Boolean).join(" · ");
 }
 function openReg(item,type){
+  if(item.page){location.href=item.page;return;}
   current={item,type,group:type==="course"&&item.groups&&item.groups.length?item.groups[Math.min(groupIdx,item.groups.length-1)]:null};
   const f=$("#regForm");f.reset();f.hidden=false;$("#done").hidden=true;
   $("#mTitle").textContent=regTitle();$("#mWhen").textContent=whenText();

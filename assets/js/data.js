@@ -76,11 +76,25 @@ const SITE = {
        kk:"Командаңызды жинап, Virtuocity-де Counter-Strike 2 ойнаңыз. Команданы тіркеңіз немесе жалғыз жазылыңыз, біз команда тауып береміз.",
        ru:"Соберите команду и сыграйте в Counter-Strike 2 в Virtuocity. Зарегистрируйте команду или запишитесь один — мы найдём вам команду."}},
 
-    {cat:"culture", date:"2026-12-19", price:null,
-     title:{en:"Independence Day celebration", kk:"Тәуелсіздік күні мерекесі", ru:"Празднование Дня Независимости"},
-     description:{en:"Let’s celebrate 35 years of Kazakhstan’s independence together. Time and place will be announced on Instagram. Register now to save your spot.",
-       kk:"Қазақстан Тәуелсіздігінің 35 жылдығын бірге тойлайық. Уақыты мен орны Instagram-да жарияланады. Орныңызды қазір брондаңыз.",
-       ru:"Отметим вместе 35 лет Независимости Казахстана. Время и место объявим в Instagram. Запишитесь сейчас, чтобы забронировать место."}}
+    /* Qazaq Fest has its own registration page: fest/ (families, children, fair sellers).
+       prices: {adult, child} in QAR. page: the card's Register button opens this link. */
+    {id:"qazaq-fest", page:"fest/", cat:"culture", date:"2026-12-19", start:"10:00", price:null,
+     prices:{adult:50, child:20},
+     poster:"assets/img/posters/qazaq-fest.webp",
+     mapsUrl:"https://www.google.com/maps/search/?api=1&query=Crescent+Park+Lusail+Qatar",
+     title:{en:"Qazaq Fest: Independence Day picnic", kk:"Qazaq Fest: Тәуелсіздік күніне арналған пикник", ru:"Qazaq Fest: пикник ко Дню Независимости"},
+     venue:{en:"Crescent Park – South", kk:"Crescent Park – South", ru:"Crescent Park – South"},
+     description:{en:"A family picnic for Kazakhstan’s Independence Day. Games for adults and kids, an art session, a fair and plov.",
+       kk:"Қазақстанның Тәуелсіздік күніне арналған отбасылық пикник. Ересектер мен балаларға арналған ойындар, арт-сессия, жәрмеңке және палау.",
+       ru:"Семейный пикник ко Дню Независимости Казахстана. Игры для взрослых и детей, арт-сессия, ярмарка и плов."},
+     program:[
+       {en:"Games for adults and kids", kk:"Ересектер мен балаларға арналған ойындар", ru:"Игры для взрослых и детей"},
+       {en:"Art session", kk:"Арт-сессия", ru:"Арт-сессия"},
+       {en:"Fair", kk:"Жәрмеңке", ru:"Ярмарка"},
+       {en:"Food: plov is on us", kk:"Тағамдар: палау біздің тараптан", ru:"Еда: плов от нас"}],
+     fair:{en:"At the fair you can sell what you bring: desserts, snacks, Kazakh jewellery and other national items. No main dishes, please: we already have plov.",
+       kk:"Жәрмеңкеде өзіңіз әкелген дүниені сата аласыз: тәттілер, тіскебасарлар, қазақтың әшекейлері және басқа да ұлттық бұйымдар. Негізгі тағам әкелудің қажеті жоқ: палау дайын болады.",
+       ru:"На ярмарке можно продавать то, что вы привезёте: десерты, закуски, казахские украшения и другие национальные атрибуты. Основные блюда не нужны: плов уже будет."}}
   ],
 
   /* ---------------------------------------------------------------

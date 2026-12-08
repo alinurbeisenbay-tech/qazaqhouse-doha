@@ -61,3 +61,4 @@
 .ty.k-Suggestion{background:#EDE9FE;color:#5B21B6}
 .ty.k-Review{background:var(--gold-soft);color:var(--gold-ink)}
 @media (max-width:760px){.reg.msg{grid-template-columns:1fr}}
+.reg .who > a{display:block;width:fit-content}

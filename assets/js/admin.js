@@ -72,8 +72,10 @@ const fmtDate = s => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s || "")) return s || "";
 const fmtWhen = iso => { const d = new Date(iso); if (isNaN(d)) return iso || ""; return d.getDate() + " " + MON[d.getMonth()] + ", " + d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); };
 const people = r => Math.max(1, Number(r.people) || 1);
 const active = r => r.status !== "Cancelled";
-function waLink(r){
-  const digits = String(r.phone || "").replace(/\D/g, "");
+// A family registration can hold several numbers: "+974 5555 1111, +974 5555 2222"
+const phones = r => String(r.phone || "").split(/\s*[,;]\s*/).filter(Boolean);
+function waLink(r, phone){
+  const digits = String(phone == null ? phones(r)[0] || "" : phone).replace(/\D/g, "");
   if (digits.length < 7) return "";
   const what = r.item + (r.group ? " (" + r.group + ")" : "") + (r.date ? ", " + fmtDate(r.date) : "");
   if (r.type === "feedback") {
@@ -141,14 +143,14 @@ function renderList(){
   const rows = filtered();
   $("#count").textContent = rows.length + " of " + ROWS.length + " registration" + (ROWS.length === 1 ? "" : "s") + (GROUP ? " · filtered by event" : "");
   $("#list").innerHTML = rows.map(r => {
-    const wa = waLink(r);
+    const nums = phones(r);
     const dets = [
       r.plan && r.plan, r.people && r.type !== "course" && r.type !== "vacancy" && Number(r.people) > 1 && r.people + " people",
-      r.team && "Team: " + r.team, r.attendee && "Attending: " + r.attendee, r.lang && r.lang.toUpperCase()
+      r.team && "Team: " + r.team, r.attendee && (r.type === "event" ? "Kids: " : "Attending: ") + r.attendee, r.lang && r.lang.toUpperCase()
     ].filter(Boolean);
     return `<article class="reg" style="--st:${ST_COLOR[r.status] || "var(--line)"}">
       <div class="who"><b>${esc(r.name)}</b>
-        ${wa ? `<a href="${esc(wa)}" target="_blank" rel="noopener">${esc(r.phone)}</a>` : `<small>${esc(r.phone)}</small>`}
+        ${nums.map(n => { const wa = waLink(r, n); return wa ? `<a href="${esc(wa)}" target="_blank" rel="noopener">${esc(n)}</a>` : `<small>${esc(n)}</small>`; }).join(" ")}
         ${r.email ? `<small><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></small>` : ""}
         <small>Received ${esc(fmtWhen(r.received))}</small></div>
       <div class="what"><span class="ty">${esc(TYPE_N[r.type] || r.type)}</span>
