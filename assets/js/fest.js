@@ -7,20 +7,23 @@
 
 const EV = SITE.events.find(e => e.id === "qazaq-fest");
 const PR = EV.prices || {adult: 0, child: 0};
+const FREE = PR.freeUnder || 0;              // children younger than this are free
+const ageNum = a => a === "<1" ? 0 : Number(a);
+const isFree = k => FREE > 0 && k.age !== "" && ageNum(k.age) < FREE;
 
 const T = {
   kk: {
     toSite: "Qazaq House сайтына өту", kicker: "Тіркелу ашық", program: "Бағдарламада", fairTitle: "Жәрмеңке",
-    prices: (a, c) => `Ересектерге ${a} QAR · балаларға ${c} QAR`,
+    prices: (a, c, f) => `Ересектерге ${a} QAR · балаларға ${c} QAR` + (f ? ` · ${f} жасқа дейін тегін` : ""),
     goReg: "Тіркелу", regTitle: "Тіркелу", regIntro: "Бір минут қана. Орныңызды WhatsApp арқылы растаймыз.",
     who: "Кіммен келесіз?", solo: "Жалғыз өзім", family: "Отбасымен",
     adultN: n => `${n}-ересек`, you: "Сіз", name: "Аты-жөні", phone: "WhatsApp нөмірі", phoneOpt: "WhatsApp нөмірі (міндетті емес)",
     remove: "Өшіру", addAdult: "+ Ересек қосу",
-    kids: "Балалар", kidsHelp: "Әр баланың атын және жасын жазыңыз. Баласыз келсеңіз, бос қалдырыңыз.",
+    kids: "Балалар", kidsHelp: f => `Әр баланың атын және жасын жазыңыз.${f ? ` ${f} жасқа дейінгі балалар тегін.` : ""} Баласыз келсеңіз, бос қалдырыңыз.`,
     kidName: "Баланың аты", kidAge: "Жасы", under1: "1 жасқа дейін", addKid: "+ Бала қосу",
     sellQ: "Жәрмеңкеде бірдеңе сатқым келеді", sellWhat: "Не сатасыз?", sellPh: "Мысалы: бауырсақ, торт, қолдан жасалған әшекейлер",
     comment: "Ескертпе (міндетті емес)",
-    total: (a, c, sum) => `Барлығы: ${a} ересек${c ? ` + ${c} бала` : ""} = ${sum} QAR`,
+    total: (a, c, fr, sum) => `Барлығы: ${a} ересек${c ? ` + ${c} бала` : ""}${fr ? ` (${fr} тегін)` : ""} = ${sum} QAR`,
     submit: "Тіркелу", sending: "Жіберіліп жатыр…", help: "Орныңызды WhatsApp арқылы растаймыз.",
     errMode: "Жалғыз келесіз бе, әлде отбасымен бе? Таңдаңыз.", errName: "Әр ересектің аты-жөнін жазыңыз.",
     errPhone: "WhatsApp нөмірін толық жазыңыз.", errKid: "Әр баланың атын және жасын жазыңыз.", errSell: "Жәрмеңкеде не сататыныңызды жазыңыз.",
@@ -31,16 +34,16 @@ const T = {
   },
   ru: {
     toSite: "На сайт Qazaq House", kicker: "Открыта регистрация", program: "В программе", fairTitle: "Ярмарка",
-    prices: (a, c) => `Взрослые ${a} QAR · дети ${c} QAR`,
+    prices: (a, c, f) => `Взрослые ${a} QAR · дети ${c} QAR` + (f ? ` · до ${f} лет бесплатно` : ""),
     goReg: "Зарегистрироваться", regTitle: "Регистрация", regIntro: "Это займёт минуту. Мы подтвердим ваше место в WhatsApp.",
     who: "Как вы придёте?", solo: "Один / одна", family: "С семьёй",
     adultN: n => `Взрослый ${n}`, you: "Вы", name: "Имя и фамилия", phone: "Номер WhatsApp", phoneOpt: "Номер WhatsApp (необязательно)",
     remove: "Удалить", addAdult: "+ Добавить взрослого",
-    kids: "Дети", kidsHelp: "Укажите имя и возраст каждого ребёнка. Если придёте без детей, оставьте пустым.",
+    kids: "Дети", kidsHelp: f => `Укажите имя и возраст каждого ребёнка.${f ? ` Дети до ${f} лет — бесплатно.` : ""} Если придёте без детей, оставьте пустым.`,
     kidName: "Имя ребёнка", kidAge: "Возраст", under1: "до 1 года", addKid: "+ Добавить ребёнка",
     sellQ: "Хочу продавать на ярмарке", sellWhat: "Что будете продавать?", sellPh: "Например: баурсаки, торт, украшения ручной работы",
     comment: "Комментарий (необязательно)",
-    total: (a, c, sum) => `Итого: ${a} взр.${c ? ` + ${c} дет.` : ""} = ${sum} QAR`,
+    total: (a, c, fr, sum) => `Итого: ${a} взр.${c ? ` + ${c} дет.` : ""}${fr ? ` (${fr} бесплатно)` : ""} = ${sum} QAR`,
     submit: "Отправить заявку", sending: "Отправляем…", help: "Мы подтвердим ваше место в WhatsApp.",
     errMode: "Выберите: придёте один или с семьёй.", errName: "Укажите имя и фамилию каждого взрослого.",
     errPhone: "Укажите номер WhatsApp полностью.", errKid: "Укажите имя и возраст каждого ребёнка.", errSell: "Напишите, что будете продавать на ярмарке.",
@@ -51,16 +54,16 @@ const T = {
   },
   en: {
     toSite: "Go to the Qazaq House website", kicker: "Registration is open", program: "Programme", fairTitle: "Fair",
-    prices: (a, c) => `Adults ${a} QAR · kids ${c} QAR`,
+    prices: (a, c, f) => `Adults ${a} QAR · kids ${c} QAR` + (f ? ` · under ${f} free` : ""),
     goReg: "Register", regTitle: "Register", regIntro: "It takes a minute. We’ll confirm your place on WhatsApp.",
     who: "Who’s coming?", solo: "Just me", family: "My family",
     adultN: n => `Adult ${n}`, you: "You", name: "Full name", phone: "WhatsApp number", phoneOpt: "WhatsApp number (optional)",
     remove: "Remove", addAdult: "+ Add an adult",
-    kids: "Children", kidsHelp: "Add each child’s name and age. Coming without children? Leave this empty.",
+    kids: "Children", kidsHelp: f => `Add each child’s name and age.${f ? ` Children under ${f} are free.` : ""} Coming without children? Leave this empty.`,
     kidName: "Child’s name", kidAge: "Age", under1: "Under 1", addKid: "+ Add a child",
     sellQ: "I’d like to sell at the fair", sellWhat: "What will you sell?", sellPh: "For example: baursaks, cakes, handmade jewellery",
     comment: "Comment (optional)",
-    total: (a, c, sum) => `Total: ${a} adult${a === 1 ? "" : "s"}${c ? ` + ${c} child${c === 1 ? "" : "ren"}` : ""} = ${sum} QAR`,
+    total: (a, c, fr, sum) => `Total: ${a} adult${a === 1 ? "" : "s"}${c ? ` + ${c} child${c === 1 ? "" : "ren"}` : ""}${fr ? ` (${fr} free)` : ""} = ${sum} QAR`,
     submit: "Register", sending: "Sending…", help: "We’ll confirm your place on WhatsApp.",
     errMode: "Choose whether you’re coming alone or with family.", errName: "Add the full name of each adult.",
     errPhone: "Add a full WhatsApp number.", errKid: "Add each child’s name and age.", errSell: "Tell us what you’d like to sell at the fair.",
@@ -164,11 +167,12 @@ function read(){
   const sell = f.sell.checked, goods = f.goods.value.trim();
   return {solo, adults, kids, sell, goods, note: f.note.value.trim()};
 }
-const sum = d => d.adults.length * PR.adult + d.kids.length * PR.child;
+const freeKids = d => d.kids.filter(isFree).length;
+const sum = d => d.adults.length * PR.adult + (d.kids.length - freeKids(d)) * PR.child;
 
 function total(){
   const d = read();
-  $("#total").textContent = mode() ? t("total")(d.adults.length, d.kids.length, sum(d)) : "";
+  $("#total").textContent = mode() ? t("total")(d.adults.length, d.kids.length, freeKids(d), sum(d)) : "";
 }
 
 function check(d){
@@ -184,7 +188,8 @@ function check(d){
 function payload(d){
   const kidsTxt = d.kids.map(k => `${k.name} (${k.age})`).join(", ");
   const plan = (d.solo ? "Individual" : "Family") + ": " + d.adults.length + " adult" + (d.adults.length === 1 ? "" : "s") +
-    (d.kids.length ? " + " + d.kids.length + " kid" + (d.kids.length === 1 ? "" : "s") : "") + " = " + sum(d) + " QAR";
+    (d.kids.length ? " + " + d.kids.length + " kid" + (d.kids.length === 1 ? "" : "s") : "") +
+    (freeKids(d) ? " (" + freeKids(d) + " under " + FREE + ", free)" : "") + " = " + sum(d) + " QAR";
   return {
     type: "event", item: EV.title.en, date: EV.date, time: EV.start || "", group: "",
     name: d.adults.map(a => a.name).join(", "),
@@ -201,7 +206,7 @@ function summary(d){
   if (d.kids.length) lines.push(t("waKids") + ": " + d.kids.map(k => `${k.name} (${k.age === "<1" ? t("under1") : k.age})`).join(", "));
   if (d.sell) lines.push(t("waSell") + ": " + d.goods);
   if (d.note) lines.push(t("waNote") + ": " + d.note);
-  lines.push(t("total")(d.adults.length, d.kids.length, sum(d)));
+  lines.push(t("total")(d.adults.length, d.kids.length, freeKids(d), sum(d)));
   return lines;
 }
 const waUs = text => `https://wa.me/${digits(SITE.whatsapp)}` + (text ? `?text=${encodeURIComponent(text)}` : "");
@@ -218,7 +223,8 @@ function render(){
   $(".fest-poster img").alt = L(EV.title);
   $("#evWhen").textContent = when();
   $("#evWhere").textContent = L(EV.venue); if (EV.mapsUrl) $("#evWhere").href = EV.mapsUrl;
-  $("#evPrice").textContent = t("prices")(PR.adult, PR.child);
+  $("#evPrice").textContent = t("prices")(PR.adult, PR.child, FREE);
+  $("#kidsHelp").textContent = t("kidsHelp")(FREE);
   $("#evProgram").innerHTML = (EV.program || []).map(p => `<li>${esc(L(p))}</li>`).join("");
   $("#evFair").textContent = L(EV.fair); $("#sellHint").textContent = L(EV.fair);
   $("#waUs").href = waUs(); $("#waUs").hidden = !digits(SITE.whatsapp);

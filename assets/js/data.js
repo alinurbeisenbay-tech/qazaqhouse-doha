@@ -77,9 +77,10 @@ const SITE = {
        ru:"Соберите команду и сыграйте в Counter-Strike 2 в Virtuocity. Зарегистрируйте команду или запишитесь один — мы найдём вам команду."}},
 
     /* Qazaq Fest has its own registration page: fest/ (families, children, fair sellers).
-       prices: {adult, child} in QAR. page: the card's Register button opens this link. */
+       prices: {adult, child} in QAR; freeUnder: children younger than this age are free.
+       page: the card's Register button opens this link. */
     {id:"qazaq-fest", page:"fest/", cat:"culture", date:"2026-12-19", start:"10:00", price:null,
-     prices:{adult:50, child:20},
+     prices:{adult:50, child:20, freeUnder:5},
      poster:"assets/img/posters/qazaq-fest.webp",
      mapsUrl:"https://www.google.com/maps/search/?api=1&query=Crescent+Park+Lusail+Qatar",
      title:{en:"Qazaq Fest: Independence Day picnic", kk:"Qazaq Fest: Тәуелсіздік күніне арналған пикник", ru:"Qazaq Fest: пикник ко Дню Независимости"},

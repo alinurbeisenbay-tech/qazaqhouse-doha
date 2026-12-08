@@ -169,7 +169,7 @@ function fmt(s){const d=parse(s);const day=DAYS[LANG][d.getDay()];
   return d.getDate()+" "+MONFULL[LANG][d.getMonth()]+", "+day.toLowerCase();}
 const wa=()=>String(SITE.whatsapp||"").replace(/\D/g,"");
 /* Event price: one price, or separate adult / child prices */
-const evPrice=e=>e.prices?{en:`Adults ${e.prices.adult} QAR · kids ${e.prices.child} QAR`,kk:`Ересектерге ${e.prices.adult} QAR · балаларға ${e.prices.child} QAR`,ru:`Взрослые ${e.prices.adult} QAR · дети ${e.prices.child} QAR`}[LANG]:e.price!=null?price(e.price):"";
+const evPrice=e=>e.prices?{en:`Adults ${e.prices.adult} QAR · kids ${e.prices.child} QAR`,kk:`Ересектерге ${e.prices.adult} QAR · балаларға ${e.prices.child} QAR`,ru:`Взрослые ${e.prices.adult} QAR · дети ${e.prices.child} QAR`}[LANG]+(e.prices.freeUnder?{en:` · under ${e.prices.freeUnder} free`,kk:` · ${e.prices.freeUnder} жасқа дейін тегін`,ru:` · до ${e.prices.freeUnder} лет бесплатно`}[LANG]:""):e.price!=null?price(e.price):"";
 
 /* ====== Dates ====== */
 function nthWeekday(y,m,nth,wd){const first=new Date(y,m,1);const off=(wd-first.getDay()+7)%7;const d=new Date(y,m,1+off+(nth-1)*7);return d.getMonth()===m?d:null;}
