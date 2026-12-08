@@ -73,9 +73,10 @@ const fmtWhen = iso => { const d = new Date(iso); if (isNaN(d)) return iso || ""
 const people = r => Math.max(1, Number(r.people) || 1);
 const active = r => r.status !== "Cancelled";
 // A family registration can hold several numbers: "+974 5555 1111, +974 5555 2222"
-const phones = r => String(r.phone || "").split(/\s*[,;]\s*/).filter(Boolean);
+const phones = r => [...new Set(String(r.phone || "").split(/\s*[,;]\s*/).filter(Boolean))];
 function waLink(r, phone){
-  const digits = String(phone == null ? phones(r)[0] || "" : phone).replace(/\D/g, "");
+  let digits = String(phone == null ? phones(r)[0] || "" : phone).replace(/\D/g, "");
+  if (digits.length === 8) digits = "974" + digits;          // Qatar number typed without +974
   if (digits.length < 7) return "";
   const what = r.item + (r.group ? " (" + r.group + ")" : "") + (r.date ? ", " + fmtDate(r.date) : "");
   if (r.type === "feedback") {

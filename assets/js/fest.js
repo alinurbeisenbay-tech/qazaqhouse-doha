@@ -22,12 +22,12 @@ const T = {
     remove: "Өшіру", addAdult: "+ Ересек қосу",
     kids: "Балалар", kidsHelp: f => `Әр баланың атын және жасын жазыңыз.${f ? ` ${f} жасқа дейінгі балалар тегін.` : ""} Баласыз келсеңіз, бос қалдырыңыз.`,
     kidName: "Баланың аты", kidAge: "Жасы", under1: "1 жасқа дейін", addKid: "+ Бала қосу",
-    sellQ: "Жәрмеңкеде бірдеңе сатқым келеді", sellWhat: "Не сатасыз?", sellPh: "Мысалы: бауырсақ, торт, қолдан жасалған әшекейлер",
+    sellQ: "Жәрмеңкеге сатуға бірдеңе әкелесіз бе?", sellYes: "Иә, әкелемін", sellNo: "Жоқ", sellWhat: "Не әкелесіз?", sellPh: "Мысалы: бауырсақ, торт, қолдан жасалған әшекейлер",
     comment: "Ескертпе (міндетті емес)",
     total: (a, c, fr, sum) => `Барлығы: ${a} ересек${c ? ` + ${c} бала` : ""}${fr ? ` (${fr} тегін)` : ""} = ${sum} QAR`,
     submit: "Тіркелу", sending: "Жіберіліп жатыр…", help: "Орныңызды WhatsApp арқылы растаймыз.",
     errMode: "Жалғыз келесіз бе, әлде отбасымен бе? Таңдаңыз.", errName: "Әр ересектің аты-жөнін жазыңыз.",
-    errPhone: "WhatsApp нөмірін толық жазыңыз.", errKid: "Әр баланың атын және жасын жазыңыз.", errSell: "Жәрмеңкеде не сататыныңызды жазыңыз.",
+    errPhone: "WhatsApp нөмірін толық жазыңыз.", errKid: "Әр баланың атын және жасын жазыңыз.", errSell: "Жәрмеңкеге не әкелетініңізді жазыңыз.", errSellQ: "Жәрмеңке сұрағына жауап беріңіз: иә немесе жоқ.",
     netErr: "Өтінішіңізді жібере алмадық. Интернетті тексеріп, қайталап көріңіз немесе WhatsApp арқылы жіберіңіз.",
     okTitle: "Сіз тіркелдіңіз!", okText: "Рақмет! Енді төмендегідей төлем жасаңыз. Qazaq Fest-те күтеміз!",
     again: "Тағы біреуді тіркеу", askWa: "Сұрақ бар ма? WhatsApp-қа жазыңыз",
@@ -48,12 +48,12 @@ const T = {
     remove: "Удалить", addAdult: "+ Добавить взрослого",
     kids: "Дети", kidsHelp: f => `Укажите имя и возраст каждого ребёнка.${f ? ` Дети до ${f} лет — бесплатно.` : ""} Если придёте без детей, оставьте пустым.`,
     kidName: "Имя ребёнка", kidAge: "Возраст", under1: "до 1 года", addKid: "+ Добавить ребёнка",
-    sellQ: "Хочу продавать на ярмарке", sellWhat: "Что будете продавать?", sellPh: "Например: баурсаки, торт, украшения ручной работы",
+    sellQ: "Привезёте что-нибудь на продажу для ярмарки?", sellYes: "Да, привезу", sellNo: "Нет", sellWhat: "Что привезёте?", sellPh: "Например: баурсаки, торт, украшения ручной работы",
     comment: "Комментарий (необязательно)",
     total: (a, c, fr, sum) => `Итого: ${a} взр.${c ? ` + ${c} дет.` : ""}${fr ? ` (${fr} бесплатно)` : ""} = ${sum} QAR`,
     submit: "Отправить заявку", sending: "Отправляем…", help: "Мы подтвердим ваше место в WhatsApp.",
     errMode: "Выберите: придёте один или с семьёй.", errName: "Укажите имя и фамилию каждого взрослого.",
-    errPhone: "Укажите номер WhatsApp полностью.", errKid: "Укажите имя и возраст каждого ребёнка.", errSell: "Напишите, что будете продавать на ярмарке.",
+    errPhone: "Укажите номер WhatsApp полностью.", errKid: "Укажите имя и возраст каждого ребёнка.", errSell: "Напишите, что привезёте для ярмарки.", errSellQ: "Ответьте на вопрос про ярмарку: да или нет.",
     netErr: "Не удалось отправить заявку. Проверьте интернет и попробуйте снова или отправьте её в WhatsApp.",
     okTitle: "Вы зарегистрированы!", okText: "Спасибо! Теперь оплатите, как описано ниже. Ждём вас на Qazaq Fest!",
     again: "Зарегистрировать ещё кого-то", askWa: "Есть вопрос? Напишите в WhatsApp",
@@ -74,12 +74,12 @@ const T = {
     remove: "Remove", addAdult: "+ Add an adult",
     kids: "Children", kidsHelp: f => `Add each child’s name and age.${f ? ` Children under ${f} are free.` : ""} Coming without children? Leave this empty.`,
     kidName: "Child’s name", kidAge: "Age", under1: "Under 1", addKid: "+ Add a child",
-    sellQ: "I’d like to sell at the fair", sellWhat: "What will you sell?", sellPh: "For example: baursaks, cakes, handmade jewellery",
+    sellQ: "Will you bring anything to sell at the fair?", sellYes: "Yes, I’ll bring something", sellNo: "No", sellWhat: "What will you bring?", sellPh: "For example: baursaks, cakes, handmade jewellery",
     comment: "Comment (optional)",
     total: (a, c, fr, sum) => `Total: ${a} adult${a === 1 ? "" : "s"}${c ? ` + ${c} child${c === 1 ? "" : "ren"}` : ""}${fr ? ` (${fr} free)` : ""} = ${sum} QAR`,
     submit: "Register", sending: "Sending…", help: "We’ll confirm your place on WhatsApp.",
     errMode: "Choose whether you’re coming alone or with family.", errName: "Add the full name of each adult.",
-    errPhone: "Add a full WhatsApp number.", errKid: "Add each child’s name and age.", errSell: "Tell us what you’d like to sell at the fair.",
+    errPhone: "Add a full WhatsApp number.", errKid: "Add each child’s name and age.", errSell: "Tell us what you’ll bring for the fair.", errSellQ: "Answer the fair question: yes or no.",
     netErr: "We couldn’t send your registration. Check your connection and try again, or send it on WhatsApp.",
     okTitle: "You’re registered!", okText: "Thank you! Now please pay as shown below. See you at Qazaq Fest!",
     again: "Register someone else", askWa: "Questions? Message us on WhatsApp",
@@ -102,6 +102,8 @@ const MONTHS = {en:["January","February","March","April","May","June","July","Au
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const digits = s => String(s || "").replace(/\D/g, "");
+/* A Qatar number typed without the country code (8 digits) gets +974 */
+const normPhone = s => { s = String(s || "").trim(); const d = digits(s); if (!/^(\+|00)/.test(s) && d.length === 8) return "+974" + d; if (/^974\d{8}$/.test(d) && !/^(\+|00)/.test(s)) return "+" + d; return s; };
 let LANG = "kk";
 const t = k => T[LANG][k] != null ? T[LANG][k] : T.en[k];
 const L = v => v && typeof v === "object" ? (v[LANG] || v.en || "") : (v || "");
@@ -178,13 +180,14 @@ function setMode(m){
 function read(){
   const solo = mode() === "solo";
   const adults = [...document.querySelectorAll("#adults .person")].map(el => ({
-    name: el.querySelector("[name=aname]").value.trim(), phone: el.querySelector("[name=aphone]").value.trim()}));
+    name: el.querySelector("[name=aname]").value.trim(), phone: normPhone(el.querySelector("[name=aphone]").value)}));
   const kids = solo ? [] : [...document.querySelectorAll("#kids .kid")].map(el => ({
     name: el.querySelector("[name=kname]").value.trim(), age: el.querySelector("[name=kage]").value}))
     .filter(k => k.name || k.age);
   const f = $("#festForm").elements;
-  const sell = f.sell.checked, goods = f.goods.value.trim();
-  return {solo, adults, kids, sell, goods, note: f.note.value.trim()};
+  const sellAns = (form.querySelector("input[name=sell]:checked") || {}).value || "";
+  const sell = sellAns === "yes", goods = sell ? f.goods.value.trim() : "";
+  return {solo, adults, kids, sellAns, sell, goods, note: f.note.value.trim()};
 }
 const freeKids = d => d.kids.filter(isFree).length;
 const sum = d => d.adults.length * PR.adult + (d.kids.length - freeKids(d)) * PR.child;
@@ -199,6 +202,7 @@ function check(d){
   if (d.adults.some(a => !a.name)) return "errName";
   if (d.adults.some((a, i) => (i < 2 || a.phone) && digits(a.phone).length < 7)) return "errPhone";
   if (d.kids.some(k => !k.name || !k.age)) return "errKid";
+  if (!d.sellAns) return "errSellQ";
   if (d.sell && !d.goods) return "errSell";
   return "";
 }
@@ -212,7 +216,7 @@ function payload(d){
   return {
     type: "event", item: EV.title.en, date: EV.date, time: EV.start || "", group: "",
     name: d.adults.map(a => a.name).join(", "),
-    phone: d.adults.map(a => a.phone).filter(Boolean).join(", "),
+    phone: [...new Set(d.adults.map(a => a.phone).filter(Boolean))].join(", "),
     email: "", people: String(d.adults.length + d.kids.length), team: "",
     attendee: kidsTxt, plan,
     note: [d.sell ? "Fair: " + d.goods : "", d.note].filter(Boolean).join("\n"),
@@ -270,7 +274,7 @@ const form = $("#festForm");
 
 form.addEventListener("change", e => {
   if (e.target.name === "mode") setMode(e.target.value);
-  if (e.target.name === "sell") { $("#sellWhat").hidden = !e.target.checked; if (e.target.checked) form.elements.goods.focus(); }
+  if (e.target.name === "sell") { const y = e.target.value === "yes"; $("#sellWhat").hidden = !y; if (y) form.elements.goods.focus(); }
   total();
 });
 form.addEventListener("input", () => { $("#fErr").textContent = ""; total(); });

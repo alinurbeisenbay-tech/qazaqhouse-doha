@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261208c">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261208d">
 </head>
 <body class="fest">
 <header class="top">
@@ -79,10 +79,15 @@
             <button class="add" type="button" id="addKid" data-i18n="addKid"></button>
           </fieldset>
 
-          <div class="sell-box">
-            <label class="opt check"><input type="checkbox" name="sell" id="sell"><span><b data-i18n="sellQ"></b><small id="sellHint"></small></span></label>
+          <fieldset class="plan sell-box">
+            <legend data-i18n="sellQ"></legend>
+            <p class="note" id="sellHint"></p>
+            <div class="seg">
+              <label class="opt"><input type="radio" name="sell" value="yes"><span data-i18n="sellYes"></span></label>
+              <label class="opt"><input type="radio" name="sell" value="no"><span data-i18n="sellNo"></span></label>
+            </div>
             <label id="sellWhat" hidden><span data-i18n="sellWhat"></span><textarea name="goods" rows="2" maxlength="300" data-i18n-ph="sellPh"></textarea></label>
-          </div>
+          </fieldset>
 
           <label><span data-i18n="comment"></span><textarea name="note" rows="2" maxlength="500"></textarea></label>
 
@@ -116,7 +121,7 @@
 
 <footer class="fest-foot"><div class="wrap"><a href="../">Qazaq House Doha</a> · <a id="waUs" target="_blank" rel="noopener" data-i18n="askWa"></a></div></footer>
 
-<script src="../assets/js/data.js?v=20261208c"></script>
-<script src="../assets/js/fest.js?v=20261208c"></script>
+<script src="../assets/js/data.js?v=20261208d"></script>
+<script src="../assets/js/fest.js?v=20261208d"></script>
 </body>
 </html>
