@@ -78,9 +78,11 @@ const SITE = {
 
     /* Qazaq Fest has its own registration page: fest/ (families, children, fair sellers).
        prices: {adult, child} in QAR; freeUnder: children younger than this age are free.
-       page: the card's Register button opens this link. */
+       page: the card's Register button opens this link.
+       payment: shown after someone registers, with the exact amount to pay. */
     {id:"qazaq-fest", page:"fest/", cat:"culture", date:"2026-12-19", start:"10:00", price:null,
      prices:{adult:50, child:20, freeUnder:5},
+     payment:{method:"Fawran", crAlias:"219730", remittanceType:"Goods & Services", purpose:"Online Orders/ Purchases"},
      poster:"assets/img/posters/qazaq-fest.webp",
      mapsUrl:"https://www.google.com/maps/search/?api=1&query=Crescent+Park+Lusail+Qatar",
      title:{en:"Qazaq Fest: Independence Day picnic", kk:"Qazaq Fest: Тәуелсіздік күніне арналған пикник", ru:"Qazaq Fest: пикник ко Дню Независимости"},

@@ -433,3 +433,8 @@ select{width:100%;min-height:48px;padding:12px 10px;border:1px solid var(--line)
   .fest-card{padding:18px;margin:0 -8px}
   .kid{grid-template-columns:minmax(0,1fr) 96px 40px;gap:8px}
 }
+.pay{width:100%;text-align:left;background:var(--gold-soft);border-radius:16px;padding:16px 18px;display:grid;gap:10px}
+.pay h4{margin:0;font-family:var(--display);font-size:1.15rem;color:var(--navy)}
+.pay ol{margin:0;padding-left:22px;display:grid;gap:6px;color:var(--ink)}
+.pay b{word-break:break-word}
+.pay .btn.wa{justify-self:stretch;background:#128C4B;border-color:#128C4B}

@@ -7,6 +7,7 @@
 
 const EV = SITE.events.find(e => e.id === "qazaq-fest");
 const PR = EV.prices || {adult: 0, child: 0};
+const PAY = EV.payment || null;
 const FREE = PR.freeUnder || 0;              // children younger than this are free
 const ageNum = a => a === "<1" ? 0 : Number(a);
 const isFree = k => FREE > 0 && k.age !== "" && ageNum(k.age) < FREE;
@@ -28,8 +29,14 @@ const T = {
     errMode: "Жалғыз келесіз бе, әлде отбасымен бе? Таңдаңыз.", errName: "Әр ересектің аты-жөнін жазыңыз.",
     errPhone: "WhatsApp нөмірін толық жазыңыз.", errKid: "Әр баланың атын және жасын жазыңыз.", errSell: "Жәрмеңкеде не сататыныңызды жазыңыз.",
     netErr: "Өтінішіңізді жібере алмадық. Интернетті тексеріп, қайталап көріңіз немесе WhatsApp арқылы жіберіңіз.",
-    okTitle: "Сіз тіркелдіңіз!", okText: "Рақмет! Qazaq Fest-те күтеміз. Растау үшін WhatsApp арқылы жазамыз.",
+    okTitle: "Сіз тіркелдіңіз!", okText: "Рақмет! Енді төмендегідей төлем жасаңыз. Qazaq Fest-те күтеміз!",
     again: "Тағы біреуді тіркеу", askWa: "Сұрақ бар ма? WhatsApp-қа жазыңыз",
+    payFact: m => `Төлем: ${m} арқылы, тіркелгеннен кейін`,
+    payTitle: (sum, m) => `Төлеу керек: ${sum} QAR (${m})`,
+    paySteps: (p, sum) => [`Банк қосымшасында ${p.method} ашып, <b>Corporate Commercial Registration Alias</b> таңдаңыз.`,
+      `CR нөмірі: <b>${p.crAlias}</b>`, `Remittance Type: <b>${p.remittanceType}</b>, Purpose: <b>${p.purpose}</b>`,
+      `Сомасы: <b>${sum} QAR</b>`, "Төлем скриншотын WhatsApp-қа жіберіңіз. Төлемді көргеннен кейін орныңызды растаймыз."],
+    paySend: "Скриншотты WhatsApp-қа жіберу", payMsg: (n, s) => `Сәлеметсіз бе! Qazaq Fest төлемі: ${n}, ${s} QAR. Скриншотты жіберемін.`,
     waHello: "Сәлеметсіз бе, Qazaq House! Qazaq Fest-ке тіркелгім келеді.", waKids: "Балалар", waSell: "Жәрмеңке", waNote: "Ескертпе"
   },
   ru: {
@@ -48,8 +55,14 @@ const T = {
     errMode: "Выберите: придёте один или с семьёй.", errName: "Укажите имя и фамилию каждого взрослого.",
     errPhone: "Укажите номер WhatsApp полностью.", errKid: "Укажите имя и возраст каждого ребёнка.", errSell: "Напишите, что будете продавать на ярмарке.",
     netErr: "Не удалось отправить заявку. Проверьте интернет и попробуйте снова или отправьте её в WhatsApp.",
-    okTitle: "Вы зарегистрированы!", okText: "Спасибо! Ждём вас на Qazaq Fest. Напишем в WhatsApp для подтверждения.",
+    okTitle: "Вы зарегистрированы!", okText: "Спасибо! Теперь оплатите, как описано ниже. Ждём вас на Qazaq Fest!",
     again: "Зарегистрировать ещё кого-то", askWa: "Есть вопрос? Напишите в WhatsApp",
+    payFact: m => `Оплата: через ${m}, после регистрации`,
+    payTitle: (sum, m) => `К оплате: ${sum} QAR (${m})`,
+    paySteps: (p, sum) => [`В банковском приложении откройте ${p.method} и выберите <b>Corporate Commercial Registration Alias</b>.`,
+      `Номер CR: <b>${p.crAlias}</b>`, `Remittance Type: <b>${p.remittanceType}</b>, Purpose: <b>${p.purpose}</b>`,
+      `Сумма: <b>${sum} QAR</b>`, "Отправьте скриншот оплаты в WhatsApp. Подтвердим ваше место, когда увидим оплату."],
+    paySend: "Отправить скриншот в WhatsApp", payMsg: (n, s) => `Здравствуйте! Оплата Qazaq Fest: ${n}, ${s} QAR. Отправляю скриншот.`,
     waHello: "Здравствуйте, Qazaq House! Хочу зарегистрироваться на Qazaq Fest.", waKids: "Дети", waSell: "Ярмарка", waNote: "Комментарий"
   },
   en: {
@@ -68,8 +81,14 @@ const T = {
     errMode: "Choose whether you’re coming alone or with family.", errName: "Add the full name of each adult.",
     errPhone: "Add a full WhatsApp number.", errKid: "Add each child’s name and age.", errSell: "Tell us what you’d like to sell at the fair.",
     netErr: "We couldn’t send your registration. Check your connection and try again, or send it on WhatsApp.",
-    okTitle: "You’re registered!", okText: "Thank you! See you at Qazaq Fest. We’ll message you on WhatsApp to confirm.",
+    okTitle: "You’re registered!", okText: "Thank you! Now please pay as shown below. See you at Qazaq Fest!",
     again: "Register someone else", askWa: "Questions? Message us on WhatsApp",
+    payFact: m => `Payment: by ${m}, after you register`,
+    payTitle: (sum, m) => `To pay: ${sum} QAR (${m})`,
+    paySteps: (p, sum) => [`In your bank app, open ${p.method} and choose <b>Corporate Commercial Registration Alias</b>.`,
+      `CR number: <b>${p.crAlias}</b>`, `Remittance Type: <b>${p.remittanceType}</b>, Purpose: <b>${p.purpose}</b>`,
+      `Amount: <b>${sum} QAR</b>`, "Send a screenshot of the payment on WhatsApp. We’ll confirm your place once we see it."],
+    paySend: "Send the screenshot on WhatsApp", payMsg: (n, s) => `Hello! Qazaq Fest payment: ${n}, ${s} QAR. Sending the screenshot.`,
     waHello: "Hello Qazaq House! I’d like to register for Qazaq Fest.", waKids: "Children", waSell: "Fair", waNote: "Comment"
   }
 };
@@ -209,6 +228,17 @@ function summary(d){
   lines.push(t("total")(d.adults.length, d.kids.length, freeKids(d), sum(d)));
   return lines;
 }
+/* Thank-you screen: what they registered, then how to pay the exact amount */
+function showDone(d){
+  $("#okSummary").innerHTML = summary(d).map(esc).join("<br>");
+  $("#payBox").hidden = !PAY;
+  if (!PAY) return;
+  const s = sum(d), p = {}; Object.keys(PAY).forEach(k => p[k] = esc(PAY[k]));
+  $("#payTitle").textContent = t("payTitle")(s, PAY.method);
+  $("#paySteps").innerHTML = t("paySteps")(p, s).map(x => `<li>${x}</li>`).join("");
+  $("#payWa").href = waUs(t("payMsg")(d.adults.map(a => a.name).join(", "), s));
+  $("#payWa").hidden = !digits(SITE.whatsapp);
+}
 const waUs = text => `https://wa.me/${digits(SITE.whatsapp)}` + (text ? `?text=${encodeURIComponent(text)}` : "");
 
 /* ---------- Page text ---------- */
@@ -224,13 +254,14 @@ function render(){
   $("#evWhen").textContent = when();
   $("#evWhere").textContent = L(EV.venue); if (EV.mapsUrl) $("#evWhere").href = EV.mapsUrl;
   $("#evPrice").textContent = t("prices")(PR.adult, PR.child, FREE);
+  $("#payFact").hidden = !PAY; if (PAY) $("#evPay").textContent = t("payFact")(PAY.method);
   $("#kidsHelp").textContent = t("kidsHelp")(FREE);
   $("#evProgram").innerHTML = (EV.program || []).map(p => `<li>${esc(L(p))}</li>`).join("");
   $("#evFair").textContent = L(EV.fair); $("#sellHint").textContent = L(EV.fair);
   $("#waUs").href = waUs(); $("#waUs").hidden = !digits(SITE.whatsapp);
   document.title = `${head} · ${when()}`;
   labelRows(); total();
-  if (!$("#fDone").hidden && lastSent) $("#okSummary").innerHTML = summary(lastSent).map(esc).join("<br>");
+  if (!$("#fDone").hidden && lastSent) showDone(lastSent);
 }
 
 /* ---------- Events ---------- */
@@ -259,7 +290,7 @@ form.addEventListener("submit", async e => {
   try {
     await fetch(SITE.registrationUrl, {method: "POST", mode: "no-cors", body: new URLSearchParams(payload(d))});
     lastSent = d;
-    $("#okSummary").innerHTML = summary(d).map(esc).join("<br>");
+    showDone(d);
     form.hidden = true; $("#fDone").hidden = false;
     $("#reg").scrollIntoView({block: "start"});
   } catch (x) {
