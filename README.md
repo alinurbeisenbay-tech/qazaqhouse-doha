@@ -25,7 +25,7 @@ All content is in **`assets/js/data.js`**: events, clubs, classes, contacts and 
 
 Every sign-up from the website (events, classes, clubs and job applications) is saved in **one Google Sheet**. You see and manage them on the private admin page:
 
-**https://alinurbeisenbay-tech.github.io/qazaqhouse-doha/admin.html**
+**https://qazaqhouse.com/admin.html**
 
 The admin page shows:
 - totals, plus the number of sign-ups and people for each event and class
