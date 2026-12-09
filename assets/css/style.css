@@ -439,3 +439,5 @@ select{width:100%;min-height:48px;padding:12px 10px;border:1px solid var(--line)
 .pay b{word-break:break-word}
 .pay .btn.wa{justify-self:stretch;background:#128C4B;border-color:#128C4B}
 .sell-box{background:var(--gold-soft);border-radius:16px!important;padding:14px!important}.sell-box legend{float:left;width:100%;font-weight:800;font-size:1rem;color:var(--ink);margin-bottom:2px}.sell-box .opt{background:var(--bg)}
+.waitlist .fest-kicker{background:#FDE8E6;color:#A12C1F}
+.waitlist #regTitle+.note{background:#FDE8E6;color:#7A2016;border-radius:12px;padding:10px 14px;font-weight:600;margin-top:8px}

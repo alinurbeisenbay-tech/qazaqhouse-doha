@@ -7,13 +7,18 @@
 
 const EV = SITE.events.find(e => e.id === "qazaq-fest");
 const PR = EV.prices || {adult: 0, child: 0};
-const PAY = EV.payment || null;
+const WAIT = !!EV.waitlist;                   // fully booked: waiting list, no payment steps
+const PAY = WAIT ? null : (EV.payment || null);
 const FREE = PR.freeUnder || 0;              // children younger than this are free
 const ageNum = a => a === "<1" ? 0 : Number(a);
 const isFree = k => FREE > 0 && k.age !== "" && ageNum(k.age) < FREE;
 
 const T = {
   kk: {
+    wl_kicker: "Орындар толды · күту тізімі", wl_goReg: "Күту тізіміне жазылу", wl_regTitle: "Күту тізімі",
+    wl_regIntro: "Орындар толды. Қазір күту тізіміне жазып жатырмыз. Орын босаса, WhatsApp арқылы хабарлаймыз.",
+    wl_submit: "Күту тізіміне жазылу", wl_help: "Әзірге төлемеңіз. Орын босаса, өзіміз жазамыз.",
+    wl_okTitle: "Сіз күту тізіміндесіз!", wl_okText: "Рақмет! Орын босаса, WhatsApp арқылы хабарлаймыз. Әзірге ештеңе төлеудің қажеті жоқ.",
     toSite: "Qazaq House сайтына өту", kicker: "Тіркелу ашық", program: "Бағдарламада", fairTitle: "Жәрмеңке",
     prices: (a, c, f) => `Ересектерге ${a} QAR · балаларға ${c} QAR` + (f ? ` · ${f} жасқа дейін тегін` : ""),
     goReg: "Тіркелу", regTitle: "Тіркелу", regIntro: "Бір минут қана. Орныңызды WhatsApp арқылы растаймыз.",
@@ -40,6 +45,10 @@ const T = {
     waHello: "Сәлеметсіз бе, Qazaq House! Qazaq Fest-ке тіркелгім келеді.", waKids: "Балалар", waSell: "Жәрмеңке", waNote: "Ескертпе"
   },
   ru: {
+    wl_kicker: "Мест нет · лист ожидания", wl_goReg: "Записаться в лист ожидания", wl_regTitle: "Лист ожидания",
+    wl_regIntro: "Все места заняты. Сейчас мы записываем в лист ожидания. Если место освободится, напишем вам в WhatsApp.",
+    wl_submit: "Записаться в лист ожидания", wl_help: "Пока ничего не оплачивайте. Если место освободится, мы сами напишем.",
+    wl_okTitle: "Вы в листе ожидания!", wl_okText: "Спасибо! Если место освободится, напишем вам в WhatsApp. Пока ничего оплачивать не нужно.",
     toSite: "На сайт Qazaq House", kicker: "Открыта регистрация", program: "В программе", fairTitle: "Ярмарка",
     prices: (a, c, f) => `Взрослые ${a} QAR · дети ${c} QAR` + (f ? ` · до ${f} лет бесплатно` : ""),
     goReg: "Зарегистрироваться", regTitle: "Регистрация", regIntro: "Это займёт минуту. Мы подтвердим ваше место в WhatsApp.",
@@ -66,6 +75,10 @@ const T = {
     waHello: "Здравствуйте, Qazaq House! Хочу зарегистрироваться на Qazaq Fest.", waKids: "Дети", waSell: "Ярмарка", waNote: "Комментарий"
   },
   en: {
+    wl_kicker: "Fully booked · waiting list", wl_goReg: "Join the waiting list", wl_regTitle: "Waiting list",
+    wl_regIntro: "We’re fully booked. We’re now taking names for a waiting list. If a place opens up, we’ll message you on WhatsApp.",
+    wl_submit: "Join the waiting list", wl_help: "Please don’t pay yet. We’ll contact you if a place opens up.",
+    wl_okTitle: "You’re on the waiting list!", wl_okText: "Thank you! If a place opens up, we’ll message you on WhatsApp. No need to pay anything for now.",
     toSite: "Go to the Qazaq House website", kicker: "Registration is open", program: "Programme", fairTitle: "Fair",
     prices: (a, c, f) => `Adults ${a} QAR · kids ${c} QAR` + (f ? ` · under ${f} free` : ""),
     goReg: "Register", regTitle: "Register", regIntro: "It takes a minute. We’ll confirm your place on WhatsApp.",
@@ -105,7 +118,7 @@ const digits = s => String(s || "").replace(/\D/g, "");
 /* A Qatar number typed without the country code (8 digits) gets +974 */
 const normPhone = s => { s = String(s || "").trim(); const d = digits(s); if (!/^(\+|00)/.test(s) && d.length === 8) return "+974" + d; if (/^974\d{8}$/.test(d) && !/^(\+|00)/.test(s)) return "+" + d; return s; };
 let LANG = "kk";
-const t = k => T[LANG][k] != null ? T[LANG][k] : T.en[k];
+const t = k => { if (WAIT && T[LANG]["wl_" + k] != null) return T[LANG]["wl_" + k]; return T[LANG][k] != null ? T[LANG][k] : T.en[k]; };
 const L = v => v && typeof v === "object" ? (v[LANG] || v.en || "") : (v || "");
 
 function pickLang(){
@@ -214,7 +227,7 @@ function payload(d){
     (d.kids.length ? " + " + d.kids.length + " kid" + (d.kids.length === 1 ? "" : "s") : "") +
     (freeKids(d) ? " (" + freeKids(d) + " under " + FREE + ", free)" : "") + " = " + sum(d) + " QAR";
   return {
-    type: "event", item: EV.title.en, date: EV.date, time: EV.start || "", group: "",
+    type: "event", item: EV.title.en, date: EV.date, time: EV.start || "", group: WAIT ? "Waiting list" : "",
     name: d.adults.map(a => a.name).join(", "),
     phone: [...new Set(d.adults.map(a => a.phone).filter(Boolean))].join(", "),
     email: "", people: String(d.adults.length + d.kids.length), team: "",
@@ -247,6 +260,7 @@ const waUs = text => `https://wa.me/${digits(SITE.whatsapp)}` + (text ? `?text=$
 
 /* ---------- Page text ---------- */
 function render(){
+  document.body.classList.toggle("waitlist", WAIT);
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach(el => { const v = t(el.dataset.i18n); if (typeof v === "string") el.textContent = v; });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
