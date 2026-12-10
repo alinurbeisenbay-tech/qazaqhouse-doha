@@ -399,7 +399,7 @@ $("#regForm").addEventListener("submit",async e=>{
   if(!online()){window.open(waLink(),"_blank","noopener");return;}
   setBusy(true);
   try{
-    await fetch(SITE.registrationUrl,{method:"POST",mode:"no-cors",body:new URLSearchParams(payload())});
+    if(!(await saveToSheet(payload())))throw new Error("not saved");
     $("#okText").textContent=t(current.type==="vacancy"?"okTextJob":"okText")(regTitle());
     $("#okWa").href=waLink();$("#okWa").hidden=!wa();
     $("#regForm").hidden=true;$("#done").hidden=false;
@@ -407,6 +407,24 @@ $("#regForm").addEventListener("submit",async e=>{
     $("#mErr").innerHTML=`${esc(t("fNetErr"))} <a href="${esc(waLink())}" target="_blank" rel="noopener">WhatsApp</a>`;
   }finally{setBusy(false);}
 });
+
+/* Send to the Google Sheet and wait for Google's "saved" reply (tries 3 times).
+   Returns true only when the row is really saved, so nobody sees "done" for a lost registration. */
+async function saveToSheet(data){
+  const body = new URLSearchParams(data);
+  for (let i = 0; i < 3; i++) {
+    try {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+      const r = await fetch(SITE.registrationUrl, {method: "POST", body, signal: ctl.signal});
+      clearTimeout(timer);
+      const j = await r.json();
+      if (j && j.ok) return true;
+      if (j && j.error === "missing") return false;
+    } catch (e) { /* network problem or Google error: try again */ }
+    await new Promise(res => setTimeout(res, 2000 * (i + 1)));
+  }
+  return false;
+}
 
 /* ====== Questions & feedback ====== */
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
@@ -436,9 +454,9 @@ $("#fbForm").addEventListener("submit",async e=>{
   }
   const btn=$("#fbBtn");btn.disabled=true;btn.textContent=t("fSending");
   try{
-    await fetch(SITE.registrationUrl,{method:"POST",mode:"no-cors",body:new URLSearchParams({
+    if(!(await saveToSheet({
       type:"feedback",item:k,rating:k==="Review"?fbRating():"",note:msg,name:f.name.value.trim(),
-      phone:isEmail?"":contact,email:isEmail?contact:"",lang:LANG,website:f.website.value})});
+      phone:isEmail?"":contact,email:isEmail?contact:"",lang:LANG,website:f.website.value})))throw new Error("not saved");
     $("#fbOkText").textContent=t(k==="Question"?"fbOkQuestion":"fbOk");
     $("#fbForm").hidden=true;$("#fbDone").hidden=false;
   }catch(err){$("#fbErr").textContent=t("fbNetErr");}

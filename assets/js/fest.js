@@ -33,7 +33,7 @@ const T = {
     submit: "Тіркелу", sending: "Жіберіліп жатыр…", help: "Орныңызды WhatsApp арқылы растаймыз.",
     errMode: "Жалғыз келесіз бе, әлде отбасымен бе? Таңдаңыз.", errName: "Әр ересектің аты-жөнін жазыңыз.",
     errPhone: "WhatsApp нөмірін толық жазыңыз.", errKid: "Әр баланың атын және жасын жазыңыз.", errSell: "Жәрмеңкеге не әкелетініңізді жазыңыз.", errSellQ: "Жәрмеңке сұрағына жауап беріңіз: иә немесе жоқ.",
-    netErr: "Өтінішіңізді жібере алмадық. Интернетті тексеріп, қайталап көріңіз немесе WhatsApp арқылы жіберіңіз.",
+    netErr: "Өтінішіңіз бізге жетпеді. Төмендегі батырманы басып, WhatsApp арқылы жіберіңіз: барлық мәлімет дайын тұр.", waSendBtn: "WhatsApp арқылы жіберу",
     okTitle: "Сіз тіркелдіңіз!", okText: "Рақмет! Енді төмендегідей төлем жасаңыз. Qazaq Fest-те күтеміз!",
     again: "Тағы біреуді тіркеу", askWa: "Сұрақ бар ма? WhatsApp-қа жазыңыз",
     payFact: m => `Төлем: ${m} арқылы, тіркелгеннен кейін`,
@@ -63,7 +63,7 @@ const T = {
     submit: "Отправить заявку", sending: "Отправляем…", help: "Мы подтвердим ваше место в WhatsApp.",
     errMode: "Выберите: придёте один или с семьёй.", errName: "Укажите имя и фамилию каждого взрослого.",
     errPhone: "Укажите номер WhatsApp полностью.", errKid: "Укажите имя и возраст каждого ребёнка.", errSell: "Напишите, что привезёте для ярмарки.", errSellQ: "Ответьте на вопрос про ярмарку: да или нет.",
-    netErr: "Не удалось отправить заявку. Проверьте интернет и попробуйте снова или отправьте её в WhatsApp.",
+    netErr: "Заявка до нас не дошла. Нажмите кнопку ниже и отправьте её в WhatsApp: все данные уже заполнены.", waSendBtn: "Отправить в WhatsApp",
     okTitle: "Вы зарегистрированы!", okText: "Спасибо! Теперь оплатите, как описано ниже. Ждём вас на Qazaq Fest!",
     again: "Зарегистрировать ещё кого-то", askWa: "Есть вопрос? Напишите в WhatsApp",
     payFact: m => `Оплата: через ${m}, после регистрации`,
@@ -93,7 +93,7 @@ const T = {
     submit: "Register", sending: "Sending…", help: "We’ll confirm your place on WhatsApp.",
     errMode: "Choose whether you’re coming alone or with family.", errName: "Add the full name of each adult.",
     errPhone: "Add a full WhatsApp number.", errKid: "Add each child’s name and age.", errSell: "Tell us what you’ll bring for the fair.", errSellQ: "Answer the fair question: yes or no.",
-    netErr: "We couldn’t send your registration. Check your connection and try again, or send it on WhatsApp.",
+    netErr: "Your registration didn’t reach us. Tap the button below to send it on WhatsApp: all your details are already filled in.", waSendBtn: "Send on WhatsApp",
     okTitle: "You’re registered!", okText: "Thank you! Now please pay as shown below. See you at Qazaq Fest!",
     again: "Register someone else", askWa: "Questions? Message us on WhatsApp",
     payFact: m => `Payment: by ${m}, after you register`,
@@ -282,6 +282,24 @@ function render(){
   if (!$("#fDone").hidden && lastSent) showDone(lastSent);
 }
 
+/* Send to the Google Sheet and wait for Google's "saved" reply (tries 3 times).
+   Returns true only when the row is really saved, so nobody sees "done" for a lost registration. */
+async function saveToSheet(data){
+  const body = new URLSearchParams(data);
+  for (let i = 0; i < 3; i++) {
+    try {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+      const r = await fetch(SITE.registrationUrl, {method: "POST", body, signal: ctl.signal});
+      clearTimeout(timer);
+      const j = await r.json();
+      if (j && j.ok) return true;
+      if (j && j.error === "missing") return false;
+    } catch (e) { /* network problem or Google error: try again */ }
+    await new Promise(res => setTimeout(res, 2000 * (i + 1)));
+  }
+  return false;
+}
+
 /* ---------- Events ---------- */
 let lastSent = null, busy = false;
 const form = $("#festForm");
@@ -306,14 +324,15 @@ form.addEventListener("submit", async e => {
   if (err) { $("#fErr").textContent = t(err); return; }
   const btn = $("#fSubmit"); busy = true; btn.disabled = true; btn.textContent = t("sending");
   try {
-    await fetch(SITE.registrationUrl, {method: "POST", mode: "no-cors", body: new URLSearchParams(payload(d))});
-    lastSent = d;
-    showDone(d);
-    form.hidden = true; $("#fDone").hidden = false;
-    $("#reg").scrollIntoView({block: "start"});
-  } catch (x) {
-    const msg = [t("waHello")].concat(summary(d)).join("\n");
-    $("#fErr").innerHTML = `${esc(t("netErr"))} <a href="${esc(waUs(msg))}" target="_blank" rel="noopener">WhatsApp</a>`;
+    if (await saveToSheet(payload(d))) {
+      lastSent = d;
+      showDone(d);
+      form.hidden = true; $("#fDone").hidden = false;
+      $("#reg").scrollIntoView({block: "start"});
+    } else {
+      const msg = [t("waHello")].concat(summary(d)).join("\n");
+      $("#fErr").innerHTML = `${esc(t("netErr"))}<a class="btn wa err-wa" href="${esc(waUs(msg))}" target="_blank" rel="noopener">${esc(t("waSendBtn"))}</a>`;
+    }
   } finally {
     busy = false; btn.disabled = false; btn.textContent = t("submit");
   }
