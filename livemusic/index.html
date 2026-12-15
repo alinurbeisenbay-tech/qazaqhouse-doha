@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Қазақ әндері кеші · 14 қаңтар · Тіркелу</title>
+<meta name="description" content="Қазақ әндері кеші: жанды музыка. 14 қаңтар, 17:00, 35 Luxury Towers, West Bay. 150 QAR. Онлайн тіркелу.">
+<!-- Link preview in WhatsApp / Telegram. The image needs a full web address. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kazakh Songs Night · 14 қаңтар, 17:00">
+<meta property="og:description" content="Жанды музыка: қазақ және орыс әндері. 35 Luxury Towers, West Bay. 150 QAR. Онлайн тіркеліңіз.">
+<meta property="og:image" content="https://qazaqhouse.com/assets/img/posters/songs-night-share.jpg">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="800">
+<meta property="og:url" content="https://qazaqhouse.com/livemusic/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261215b">
+</head>
+<body class="fest">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" data-i18n-aria="toSite">
+      <img class="logo-l" src="../assets/img/logo.png" alt="Qazaq House" width="582" height="281">
+    </a>
+    <div class="lang" role="group" aria-label="Language / Тіл / Язык">
+      <button data-lang="kk" lang="kk">Қаз</button><button data-lang="ru" lang="ru">Рус</button><button data-lang="en" lang="en">Eng</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap fest-main">
+  <div class="fest-poster"><img src="../assets/img/posters/songs-night.jpg" alt="" width="1024" height="1280"></div>
+
+  <div class="fest-side">
+    <section class="fest-info">
+      <p class="fest-kicker" data-i18n="kicker"></p>
+      <h1 id="evTitle"></h1>
+      <p class="fest-sub" id="evSub"></p>
+      <ul class="fest-facts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="evWhen"></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><a id="evWhere" target="_blank" rel="noopener"></a></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><span id="evPrice"></span></li>
+      </ul>
+      <p id="evDesc"></p>
+      <h2 class="fest-h" data-i18n="program"></h2>
+      <ul class="fest-prog" id="evProgram"></ul>
+      <a class="btn fest-jump" href="#reg" data-i18n="goReg"></a>
+    </section>
+
+    <section class="fest-card" id="reg" aria-labelledby="regTitle">
+      <h2 id="regTitle" data-i18n="regTitle"></h2>
+      <p class="note" data-i18n="regIntro"></p>
+
+      <form class="form" id="liveForm" novalidate>
+        <div class="people" id="people"></div>
+        <button class="add" type="button" id="addPerson" data-i18n="addPerson"></button>
+        <label><span data-i18n="comment"></span><textarea name="note" rows="2" maxlength="500"></textarea></label>
+        <div class="fest-total" id="total" aria-live="polite"></div>
+
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="err" id="fErr" role="alert"></p>
+        <button class="btn" type="submit" id="fSubmit" data-i18n="submit"></button>
+        <p class="note" data-i18n="help"></p>
+      </form>
+
+      <div class="done" id="fDone" hidden>
+        <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3 data-i18n="okTitle"></h3>
+        <p data-i18n="okText"></p>
+        <p class="fest-summary" id="okSummary"></p>
+        <div class="ctas">
+          <a class="btn" href="../" data-i18n="toSite"></a>
+          <button class="btn outline" type="button" id="again" data-i18n="again"></button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="fest-foot"><div class="wrap"><a href="../">Qazaq House Doha</a> · <a id="waUs" target="_blank" rel="noopener" data-i18n="askWa"></a></div></footer>
+
+<script src="../assets/js/data.js?v=20261215b"></script>
+<script src="../assets/js/livemusic.js?v=20261215b"></script>
+</body>
+</html>

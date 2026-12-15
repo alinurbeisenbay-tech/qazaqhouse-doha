@@ -443,3 +443,4 @@ select{width:100%;min-height:48px;padding:12px 10px;border:1px solid var(--line)
 .waitlist #regTitle+.note{background:#FDE8E6;color:#7A2016;border-radius:12px;padding:10px 14px;font-weight:600;margin-top:8px}
 .err-wa{display:flex;margin-top:10px;width:100%}
 .btn.wa{background:#128C4B;border-color:#128C4B;color:#fff}
+.fest-info #evDesc{margin:14px 0 0;color:var(--ink-2,#3a3a3a);line-height:1.55}

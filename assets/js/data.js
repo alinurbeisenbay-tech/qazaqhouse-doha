@@ -101,9 +101,15 @@ const SITE = {
        kk:"Жәрмеңкеде тәттілер, тіскебасарлар, қазақтың әшекейлері және басқа да ұлттық бұйымдарды сатуға болады. Сізге тек әкеліп беру керек: оларды сіз үшін біздің команданың адамы сатады. Негізгі тағам әкелудің қажеті жоқ: палау дайын болады.",
        ru:"На ярмарке можно продавать десерты, закуски, казахские украшения и другие национальные атрибуты. Вам нужно только привезти их: продавать за вас будет человек из нашей команды. Основные блюда не нужны: плов уже будет."}},
 
-    {id:"songs-night", cat:"culture", date:"2027-01-14", start:"17:00", price:150,
+    /* Kazakh Songs Night has its own registration page: livemusic/ (qazaqhouse.com/livemusic). */
+    {id:"songs-night", page:"livemusic/", cat:"culture", date:"2027-01-14", start:"17:00", price:150,
      poster:"assets/img/posters/songs-night.jpg",
+     subtitle:{en:"Beloved songs in Kazakh & Russian: timeless classics and modern hits", kk:"Қазақ және орыс тілдеріндегі сүйікті әндер: мәңгілік классика мен бүгінгі хиттер", ru:"Любимые песни на казахском и русском: вечная классика и современные хиты"},
+     highlights:{en:["Live music: songs, poetry and nostalgia","A special guest from Kazakhstan","Coffee break included","Plenty of snacks for everyone"],
+       kk:["Жанды музыка: әндер, поэзия, сағыныш","Қазақстаннан арнайы қонақ","Кофе-брейк бағасына кіреді","Бәріне жететін тіскебасарлар"],
+       ru:["Живая музыка: песни, поэзия, ностальгия","Специальный гость из Казахстана","Кофе-брейк включён","Угощений хватит всем"]},
      title:{en:"Kazakh Songs Night: an evening of live music", kk:"Қазақ әндері кеші: жанды музыка", ru:"Вечер казахских песен: живая музыка"},
+     mapsUrl:"https://www.google.com/maps/search/?api=1&query=35+Luxury+Towers+West+Bay+Doha",
      venue:{en:"35 Luxury Towers, West Bay, Doha", kk:"35 Luxury Towers, West Bay, Доха", ru:"35 Luxury Towers, West Bay, Доха"},
      description:{en:"Beloved songs in Kazakh and Russian, from timeless classics to modern hits, with poetry and nostalgia. A special guest from Kazakhstan. Coffee break included, with plenty of snacks for everyone.",
        kk:"Қазақ және орыс тілдеріндегі сүйікті әндер: мәңгілік классикадан бүгінгі хиттерге дейін, поэзия мен сағыныш. Қазақстаннан арнайы қонақ. Кофе-брейк бар, бәріне жететін тіскебасарлар.",
