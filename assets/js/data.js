@@ -99,7 +99,15 @@ const SITE = {
        {en:"Food: plov is on us", kk:"Тағамдар: палау біздің тараптан", ru:"Еда: плов от нас"}],
      fair:{en:"You can sell desserts, snacks, Kazakh jewellery and other national items at the fair. Just bring them: someone from our team will sell them for you. No main dishes, please: we already have plov.",
        kk:"Жәрмеңкеде тәттілер, тіскебасарлар, қазақтың әшекейлері және басқа да ұлттық бұйымдарды сатуға болады. Сізге тек әкеліп беру керек: оларды сіз үшін біздің команданың адамы сатады. Негізгі тағам әкелудің қажеті жоқ: палау дайын болады.",
-       ru:"На ярмарке можно продавать десерты, закуски, казахские украшения и другие национальные атрибуты. Вам нужно только привезти их: продавать за вас будет человек из нашей команды. Основные блюда не нужны: плов уже будет."}}
+       ru:"На ярмарке можно продавать десерты, закуски, казахские украшения и другие национальные атрибуты. Вам нужно только привезти их: продавать за вас будет человек из нашей команды. Основные блюда не нужны: плов уже будет."}},
+
+    {id:"songs-night", cat:"culture", date:"2027-01-14", start:"17:00", price:150,
+     poster:"assets/img/posters/songs-night.jpg",
+     title:{en:"Kazakh Songs Night: an evening of live music", kk:"Қазақ әндері кеші: жанды музыка", ru:"Вечер казахских песен: живая музыка"},
+     venue:{en:"35 Luxury Towers, West Bay, Doha", kk:"35 Luxury Towers, West Bay, Доха", ru:"35 Luxury Towers, West Bay, Доха"},
+     description:{en:"Beloved songs in Kazakh and Russian, from timeless classics to modern hits, with poetry and nostalgia. A special guest from Kazakhstan. Coffee break included, with plenty of snacks for everyone.",
+       kk:"Қазақ және орыс тілдеріндегі сүйікті әндер: мәңгілік классикадан бүгінгі хиттерге дейін, поэзия мен сағыныш. Қазақстаннан арнайы қонақ. Кофе-брейк бар, бәріне жететін тіскебасарлар.",
+       ru:"Любимые песни на казахском и русском: от вечной классики до современных хитов, поэзия и ностальгия. Специальный гость из Казахстана. Кофе-брейк включён, угощений хватит всем."}}
   ],
 
   /* ---------------------------------------------------------------
