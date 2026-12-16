@@ -444,3 +444,4 @@ select{width:100%;min-height:48px;padding:12px 10px;border:1px solid var(--line)
 .err-wa{display:flex;margin-top:10px;width:100%}
 .btn.wa{background:#128C4B;border-color:#128C4B;color:#fff}
 .fest-info #evDesc{margin:14px 0 0;color:var(--ink-2,#3a3a3a);line-height:1.55}
+.btn.closed{background:#ECE7DF;border-color:#ECE7DF;color:#6B6258;box-shadow:none}

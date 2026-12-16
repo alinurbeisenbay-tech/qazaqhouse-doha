@@ -7,6 +7,7 @@
 
 const EV = SITE.events.find(e => e.id === "qazaq-fest");
 const PR = EV.prices || {adult: 0, child: 0};
+const CLOSED = !!EV.closed;                  // registration closed: no form at all
 const WAIT = !!EV.waitlist;                   // fully booked: waiting list, no payment steps
 const PAY = WAIT ? null : (EV.payment || null);
 const FREE = PR.freeUnder || 0;              // children younger than this are free
@@ -15,6 +16,7 @@ const isFree = k => FREE > 0 && k.age !== "" && ageNum(k.age) < FREE;
 
 const T = {
   kk: {
+    cl_kicker: "Тіркелу жабылды", cl_regTitle: "Тіркелу жабылды", cl_regIntro: "Qazaq Fest-ке тіркелу аяқталды. Тіркелгендердің бәріне рақмет! Сұрағыңыз болса, WhatsApp-қа жазыңыз.",
     wl_kicker: "Орындар толды · күту тізімі", wl_goReg: "Күту тізіміне жазылу", wl_regTitle: "Күту тізімі",
     wl_regIntro: "Орындар толды. Қазір күту тізіміне жазып жатырмыз. Орын босаса, WhatsApp арқылы хабарлаймыз.",
     wl_submit: "Күту тізіміне жазылу", wl_help: "Әзірге төлемеңіз. Орын босаса, өзіміз жазамыз.",
@@ -45,6 +47,7 @@ const T = {
     waHello: "Сәлеметсіз бе, Qazaq House! Qazaq Fest-ке тіркелгім келеді.", waKids: "Балалар", waSell: "Жәрмеңке", waNote: "Ескертпе"
   },
   ru: {
+    cl_kicker: "Регистрация закрыта", cl_regTitle: "Регистрация закрыта", cl_regIntro: "Регистрация на Qazaq Fest завершена. Спасибо всем, кто зарегистрировался! Если есть вопрос, напишите нам в WhatsApp.",
     wl_kicker: "Мест нет · лист ожидания", wl_goReg: "Записаться в лист ожидания", wl_regTitle: "Лист ожидания",
     wl_regIntro: "Все места заняты. Сейчас мы записываем в лист ожидания. Если место освободится, напишем вам в WhatsApp.",
     wl_submit: "Записаться в лист ожидания", wl_help: "Пока ничего не оплачивайте. Если место освободится, мы сами напишем.",
@@ -75,6 +78,7 @@ const T = {
     waHello: "Здравствуйте, Qazaq House! Хочу зарегистрироваться на Qazaq Fest.", waKids: "Дети", waSell: "Ярмарка", waNote: "Комментарий"
   },
   en: {
+    cl_kicker: "Registration closed", cl_regTitle: "Registration closed", cl_regIntro: "Registration for Qazaq Fest has closed. Thank you to everyone who signed up! If you have a question, message us on WhatsApp.",
     wl_kicker: "Fully booked · waiting list", wl_goReg: "Join the waiting list", wl_regTitle: "Waiting list",
     wl_regIntro: "We’re fully booked. We’re now taking names for a waiting list. If a place opens up, we’ll message you on WhatsApp.",
     wl_submit: "Join the waiting list", wl_help: "Please don’t pay yet. We’ll contact you if a place opens up.",
@@ -118,7 +122,7 @@ const digits = s => String(s || "").replace(/\D/g, "");
 /* A Qatar number typed without the country code (8 digits) gets +974 */
 const normPhone = s => { s = String(s || "").trim(); const d = digits(s); if (!/^(\+|00)/.test(s) && d.length === 8) return "+974" + d; if (/^974\d{8}$/.test(d) && !/^(\+|00)/.test(s)) return "+" + d; return s; };
 let LANG = "kk";
-const t = k => { if (WAIT && T[LANG]["wl_" + k] != null) return T[LANG]["wl_" + k]; return T[LANG][k] != null ? T[LANG][k] : T.en[k]; };
+const t = k => { if (CLOSED && T[LANG]["cl_" + k] != null) return T[LANG]["cl_" + k]; if (WAIT && T[LANG]["wl_" + k] != null) return T[LANG]["wl_" + k]; return T[LANG][k] != null ? T[LANG][k] : T.en[k]; };
 const L = v => v && typeof v === "object" ? (v[LANG] || v.en || "") : (v || "");
 
 function pickLang(){
@@ -260,7 +264,8 @@ const waUs = text => `https://wa.me/${digits(SITE.whatsapp)}` + (text ? `?text=$
 
 /* ---------- Page text ---------- */
 function render(){
-  document.body.classList.toggle("waitlist", WAIT);
+  document.body.classList.toggle("waitlist", WAIT || CLOSED);
+  $("#festForm").hidden = CLOSED || !$("#fDone").hidden; $(".fest-jump").hidden = CLOSED;
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach(el => { const v = t(el.dataset.i18n); if (typeof v === "string") el.textContent = v; });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });

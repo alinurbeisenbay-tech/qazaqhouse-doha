@@ -80,9 +80,10 @@ const SITE = {
        prices: {adult, child} in QAR; freeUnder: children younger than this age are free.
        page: the card's Register button opens this link.
        payment: shown after someone registers, with the exact amount to pay.
+       closed: true = registration closed: the page shows the event but no form (remove it to reopen).
        waitlist: true = fully booked. The page takes names for a waiting list and hides the payment
        steps (the payment details below stay saved). Set it back to false to reopen normal registration. */
-    {id:"qazaq-fest", page:"fest/", waitlist:true, cat:"culture", date:"2026-12-19", start:"10:00", price:null,
+    {id:"qazaq-fest", page:"fest/", waitlist:true, closed:true, cat:"culture", date:"2026-12-19", start:"10:00", price:null,
      prices:{adult:50, child:20, freeUnder:5},
      payment:{method:"Fawran", crAlias:"219730", remittanceType:"Goods & Services", purpose:"Online Orders/ Purchases"},
      poster:"assets/img/posters/qazaq-fest.webp",

@@ -239,7 +239,7 @@ function renderUpcoming(){
         ${L(e.venue)?`<span>${ICONS.pin}${esc(L(e.venue))}</span>`:""}
         ${evPrice(e)?`<span>${ICONS.tag}${esc(evPrice(e))}</span>`:""}</div>
         ${L(e.description)?`<p class="desc">${esc(L(e.description))}</p>`:""}
-        <div class="act">${e.page?`<a class="btn" href="${esc(e.page)}">${esc(e.waitlist?{en:"Join the waiting list",kk:"Күту тізіміне жазылу",ru:"Лист ожидания"}[LANG]:t("register"))}</a>`:`<button class="btn" data-up="${i}">${esc(t("register"))}</button>`}</div></div></article>`;}).join("");
+        <div class="act">${e.closed?`<a class="btn closed" href="${esc(e.page||"#upcoming")}">${esc({en:"Registration closed",kk:"Тіркелу жабылды",ru:"Регистрация закрыта"}[LANG])}</a>`:e.page?`<a class="btn" href="${esc(e.page)}">${esc(e.waitlist?{en:"Join the waiting list",kk:"Күту тізіміне жазылу",ru:"Лист ожидания"}[LANG]:t("register"))}</a>`:`<button class="btn" data-up="${i}">${esc(t("register"))}</button>`}</div></div></article>`;}).join("");
 }
 function soonText(n){
   const m={en:["Today","Tomorrow",n=>`In ${n} days`],kk:["Бүгін","Ертең",n=>`${n} күннен кейін`],ru:["Сегодня","Завтра",n=>`Через ${n} дн.`]}[LANG];
