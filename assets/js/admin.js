@@ -17,9 +17,22 @@ const store = {
   set(v){ try { v ? sessionStorage.setItem("qh-admin", v) : sessionStorage.removeItem("qh-admin"); } catch(e) {} }
 };
 
-async function api(body){
-  const r = await fetch(URL_, {method:"POST", body: JSON.stringify(Object.assign({key: KEY}, body))});
-  return r.json();
+/* Ask the Google script. Sometimes Google gets stuck and never answers, so each try
+   gives up after 25 seconds and tries again (3 tries in all). onRetry(n) can update the button. */
+async function api(body, onRetry){
+  const data = JSON.stringify(Object.assign({key: KEY}, body));
+  let lastErr;
+  for (let i = 0; i < 3; i++) {
+    if (i && onRetry) onRetry(i + 1);
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+    try {
+      const r = await fetch(URL_, {method:"POST", body: data, signal: ctl.signal});
+      return await r.json();
+    } catch (e) { lastErr = e; }
+    finally { clearTimeout(timer); }
+    await new Promise(res => setTimeout(res, 1500));
+  }
+  throw lastErr;
 }
 
 /* ---------- Sign in ---------- */
@@ -43,7 +56,7 @@ async function load(fromLogin){
   const btn = fromLogin ? $("#loginBtn") : $("#refreshBtn"), old = btn.textContent;
   btn.disabled = true; btn.textContent = "Loading…";
   try {
-    const res = await api({action:"list"});
+    const res = await api({action:"list"}, n => { btn.textContent = `Google is slow, trying again (${n}/3)…`; });
     if (!res.ok) {
       store.set("");
       showLogin(res.error === "no-password"
@@ -59,7 +72,7 @@ async function load(fromLogin){
     $("#updated").textContent = "Updated " + new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
     render();
   } catch (err) {
-    if (fromLogin) showLogin("Couldn’t reach the registration backend. Check your internet connection and the web-app URL.");
+    if (fromLogin) showLogin("Google didn’t answer after 3 tries. Wait a minute and press Sign in again.");
     else $("#updated").textContent = "Couldn’t refresh. Check your connection.";
   } finally {
     busy = false; btn.disabled = false; btn.textContent = old;
