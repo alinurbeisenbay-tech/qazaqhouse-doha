@@ -20,6 +20,8 @@ const T = {
     errName: "Әр адамның аты-жөнін жазыңыз.", errPhone: "WhatsApp нөмірін толық жазыңыз.",
     netErr: "Өтінішіңіз бізге жетпеді. Төмендегі батырманы басып, WhatsApp арқылы жіберіңіз: барлық мәлімет дайын тұр.",
     waSendBtn: "WhatsApp арқылы жіберу",
+    slow: "Google баяу жауап беріп тұр, бетті жаппай күте тұрыңыз…",
+    stillTrying: "Әлі жіберіп жатырмыз. Күткіңіз келмесе, WhatsApp арқылы жіберіңіз: барлық мәлімет дайын тұр.",
     okTitle: "Сіз тіркелдіңіз!", okText: "Рақмет! Орныңызды растау үшін WhatsApp арқылы жазамыз. Кеште күтеміз!",
     again: "Тағы біреуді тіркеу", askWa: "Сұрақ бар ма? WhatsApp-қа жазыңыз",
     waHello: "Сәлеметсіз бе, Qazaq House! Қазақ әндері кешіне тіркелгім келеді.", waNote: "Ескертпе"
@@ -35,6 +37,8 @@ const T = {
     errName: "Напишите имя каждого человека.", errPhone: "Напишите номер WhatsApp полностью.",
     netErr: "Заявка до нас не дошла. Нажмите кнопку ниже и отправьте её в WhatsApp: все данные уже заполнены.",
     waSendBtn: "Отправить в WhatsApp",
+    slow: "Google отвечает медленно. Не закрывайте страницу, подождите…",
+    stillTrying: "Всё ещё отправляем. Если не хотите ждать, отправьте заявку в WhatsApp: все данные уже заполнены.",
     okTitle: "Вы зарегистрированы!", okText: "Спасибо! Напишем вам в WhatsApp, чтобы подтвердить место. Ждём вас на вечере!",
     again: "Зарегистрировать ещё кого-то", askWa: "Есть вопрос? Напишите в WhatsApp",
     waHello: "Здравствуйте, Qazaq House! Хочу зарегистрироваться на вечер казахских песен.", waNote: "Комментарий"
@@ -50,6 +54,8 @@ const T = {
     errName: "Please write each person’s name.", errPhone: "Please write the full WhatsApp number.",
     netErr: "Your registration didn’t reach us. Tap the button below to send it on WhatsApp: all your details are already filled in.",
     waSendBtn: "Send on WhatsApp",
+    slow: "Google is answering slowly. Please keep this page open…",
+    stillTrying: "Still sending. If you don’t want to wait, send it on WhatsApp instead: all your details are filled in.",
     okTitle: "You’re registered!", okText: "Thank you! We’ll message you on WhatsApp to confirm your place. See you at the evening!",
     again: "Register someone else", askWa: "Got a question? Message us on WhatsApp",
     waHello: "Hello Qazaq House! I’d like to register for Kazakh Songs Night.", waNote: "Comment"
@@ -137,11 +143,12 @@ function showDone(d){ $("#okSummary").innerHTML = summary(d).map(esc).join("<br>
 
 /* Send to the Google Sheet and wait for Google's "saved" reply (tries 3 times).
    Returns true only when the row is really saved, so nobody sees "done" for a lost registration. */
-async function saveToSheet(data){
+async function saveToSheet(data, onSlow){
   const body = new URLSearchParams(data);
   for (let i = 0; i < 3; i++) {
+    if (i && onSlow) onSlow(i + 1);                 // first try failed or timed out: tell the person
     try {
-      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
       const r = await fetch(SITE.registrationUrl, {method: "POST", body, signal: ctl.signal});
       clearTimeout(timer);
       const j = await r.json();
@@ -191,16 +198,21 @@ form.addEventListener("submit", async e => {
   const d = read(), err = check(d);
   if (err) { $("#fErr").textContent = t(err); return; }
   const btn = $("#fSubmit"); busy = true; btn.disabled = true; btn.textContent = t("sending");
+  const waBtn = () => `<a class="btn wa err-wa" href="${esc(waUs([t("waHello")].concat(summary(d)).join("\n")))}" target="_blank" rel="noopener">${esc(t("waSendBtn"))}</a>`;
+  const slowTimer = setTimeout(() => { $("#fErr").textContent = t("slow"); }, 7000);
   try {
-    if (await saveToSheet(payload(d))) {
+    const saved = await saveToSheet(payload(d), n => { $("#fErr").innerHTML = esc(t("stillTrying")) + waBtn(); btn.textContent = `${t("sending")} (${n}/3)`; });
+    clearTimeout(slowTimer);
+    if (saved) {
+      $("#fErr").textContent = "";
       lastSent = d; showDone(d);
       form.hidden = true; $("#fDone").hidden = false;
       $("#reg").scrollIntoView({block: "start"});
     } else {
-      const msg = [t("waHello")].concat(summary(d)).join("\n");
-      $("#fErr").innerHTML = `${esc(t("netErr"))}<a class="btn wa err-wa" href="${esc(waUs(msg))}" target="_blank" rel="noopener">${esc(t("waSendBtn"))}</a>`;
+      $("#fErr").innerHTML = esc(t("netErr")) + waBtn();
     }
   } finally {
+    clearTimeout(slowTimer);
     busy = false; btn.disabled = false; btn.textContent = t("submit");
   }
 });

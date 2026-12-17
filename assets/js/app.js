@@ -414,7 +414,7 @@ async function saveToSheet(data){
   const body = new URLSearchParams(data);
   for (let i = 0; i < 3; i++) {
     try {
-      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
       const r = await fetch(SITE.registrationUrl, {method: "POST", body, signal: ctl.signal});
       clearTimeout(timer);
       const j = await r.json();

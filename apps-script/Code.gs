@@ -45,15 +45,15 @@ function register(p) {
   const message = p.type === "feedback";                        // question, suggestion or review
   if (message ? !p.note : (!p.name || !p.phone)) return json({ ok: false, error: "missing" });
 
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
+  // appendRow adds the row in one safe step, so two people registering at the same moment
+  // never overwrite each other, and one slow request can't block everyone else (no lock).
+  {
     const sh = sheet();
     const row = KEYS.map(k =>
       k === "id" ? Utilities.getUuid().slice(0, 8) :
       k === "received" ? new Date() :
       k === "status" ? "New" : clean(p[k], k === "note" ? 2000 : 500));
-    sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setValues([row]);
+    sh.appendRow(row);
 
     if (NOTIFY_EMAIL) {
       MailApp.sendEmail(NOTIFY_EMAIL,
@@ -62,8 +62,6 @@ function register(p) {
         COLUMNS.map((c, i) => c + ": " + (row[i] || "—")).join("\n"));
     }
     return json({ ok: true });
-  } finally {
-    lock.releaseLock();
   }
 }
 
