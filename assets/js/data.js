@@ -140,7 +140,7 @@ const SITE = {
        kk:"Әйелдерге арналған ай сайынғы кітап үйірмесі. Бір кітапты шай үстінде талқылаймыз.",
        ru:"Ежемесячный книжный круг для женщин. Выбираем одну книгу и обсуждаем её за чаем."}},
 
-    {id:"quiz-latte", freq:"biweekly", dates:["2026-12-17"], start:"09:00", end:"", price:null, color:"#B45309",
+    {id:"quiz-latte", freq:"monthly", dates:["2027-01-18","2027-02-15","2027-03-29","2027-04-12","2027-05-10","2027-06-14","2027-09-13","2027-10-11","2027-11-15","2027-12-13"], start:"09:00", end:"", price:50, color:"#B45309",
      title:{en:"Quiz Latte", kk:"Quiz Latte", ru:"Quiz Latte"},
      description:{en:"A team quiz over coffee. Bring friends or join a team on the spot.",
        kk:"Кофе үстінде командалық квиз. Достарыңызбен келіңіз немесе орнында командаға қосылыңыз.",

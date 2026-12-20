@@ -252,7 +252,7 @@ function renderClubs(){
     const now=new Date(),next=clubDates(c,3).find(d=>!c.start||new Date(d+"T"+c.start)>now);
     return `<article class="club" style="--c:${c.color||"var(--gold)"}"><span class="freq">${esc(t("freq")[c.freq]||"")}</span>
       <h3>${esc(L(c.title))}</h3><p>${esc(L(c.description))}</p>
-      <div class="nx">${next?`<small>${esc(t("nextSession"))}</small><b>${esc(fmt(next))}${c.start?", "+esc(range(c.start,c.end)):""}</b>`
+      <div class="nx">${next?`<small>${esc(t("nextSession"))}</small><b>${esc(fmt(next))}${c.start?", "+esc(range(c.start,c.end)):""}${c.price!=null?" · "+esc(price(c.price)):""}</b>`
         :`<b>${esc(t("datesTba"))}</b><small>${esc(t("datesTbaJoin"))}</small>`}</div>
       <button class="btn" data-club="${i}">${esc(t(next?"register":"join"))}</button></article>`;}).join("");
 }
