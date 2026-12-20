@@ -182,9 +182,15 @@ function clubDates(c,months){
   (c.dates||[]).forEach(s=>{if(parse(s)>=today)out.push(s);});
   return [...new Set(out)].sort();
 }
+/* A club date with a topic (e.g. the book) gets it added to its title */
+function withTopic(c,d,extra){
+  const tp=c.topics&&c.topics[d],o=Object.assign({},c,{date:d},extra||{});
+  if(tp)o.title={kk:c.title.kk+": "+tp.kk,ru:c.title.ru+": "+tp.ru,en:c.title.en+": "+tp.en};
+  return o;
+}
 function allItems(){
   const today=todayD(),list=[];
-  SITE.clubs.forEach(c=>clubDates(c,3).forEach(d=>list.push(Object.assign({},c,{date:d,cat:"clubs",club:true}))));
+  SITE.clubs.forEach(c=>clubDates(c,3).forEach(d=>list.push(withTopic(c,d,{cat:"clubs",club:true}))));
   SITE.events.forEach(e=>{if(parse(e.date)>=today)list.push(Object.assign({},e));});
   return list.sort((a,b)=>(a.date+(a.start||"")).localeCompare(b.date+(b.start||"")));
 }
@@ -252,7 +258,7 @@ function renderClubs(){
     const now=new Date(),next=clubDates(c,3).find(d=>!c.start||new Date(d+"T"+c.start)>now);
     return `<article class="club" style="--c:${c.color||"var(--gold)"}"><span class="freq">${esc(t("freq")[c.freq]||"")}</span>
       <h3>${esc(L(c.title))}</h3><p>${esc(L(c.description))}</p>
-      <div class="nx">${next?`<small>${esc(t("nextSession"))}</small><b>${esc(fmt(next))}${c.start?", "+esc(range(c.start,c.end)):""}${c.price!=null?" · "+esc(price(c.price)):""}</b>`
+      <div class="nx">${next?`<small>${esc(t("nextSession"))}</small><b>${esc(fmt(next))}${c.start?", "+esc(range(c.start,c.end)):""}${c.price!=null?" · "+esc(price(c.price)):""}</b>${c.topics&&c.topics[next]?`<small class="topic">${esc(L(c.topics[next]))}</small>`:""}`
         :`<b>${esc(t("datesTba"))}</b><small>${esc(t("datesTbaJoin"))}</small>`}</div>
       <button class="btn" data-club="${i}">${esc(t(next?"register":"join"))}</button></article>`;}).join("");
 }
@@ -478,7 +484,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.job!=null)return openReg(SITE.vacancies[Number(b.dataset.job)],"vacancy");
   if(b.dataset.up!=null)return openReg(UP[Number(b.dataset.up)],"event");
   if(b.dataset.ev!=null){const it=EVENTS[Number(b.dataset.ev)];return openReg(it,it.club?"club":"event");}
-  if(b.dataset.club!=null){const c=SITE.clubs[Number(b.dataset.club)];const d=clubDates(c,3)[0];return openReg(Object.assign({},c,{date:d||""}),"club");}
+  if(b.dataset.club!=null){const c=SITE.clubs[Number(b.dataset.club)];const now=new Date(),d=clubDates(c,3).find(x=>!c.start||new Date(x+"T"+c.start)>now);return openReg(d?withTopic(c,d):Object.assign({},c,{date:""}),"club");}
   if(b.dataset.course!=null)return openReg(SITE.courses[Number(b.dataset.course)],"course");
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeReg();});

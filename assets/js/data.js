@@ -125,6 +125,8 @@ const SITE = {
        dates: ["2026-12-10","2026-12-24"]  → exact dates
        every: {weeks:2, from:"2026-12-14"}  → every 2 weeks from that date
      Leave all empty and the site says dates are announced on Instagram.
+     topics: {"2027-01-10":{kk,ru,en}}  → optional topic for one date
+       (e.g. the book), shown next to that date everywhere on the site.
      freq (the label on the card): weekly | biweekly | twice | monthly
      --------------------------------------------------------------- */
   clubs: [
@@ -134,13 +136,21 @@ const SITE = {
        kk:"Ай сайынғы қазақ тілінде сөйлесу клубы. Тілді жаттықтырып, қауымдастықпен танысыңыз. Кез келген деңгейге ашық.",
        ru:"Ежемесячный разговорный клуб на казахском языке. Практикуйте язык и знакомьтесь с общиной. Подходит для любого уровня."}},
 
-    {id:"reading", freq:"monthly", rule:{nth:[3], weekday:0}, start:"09:00", end:"", price:null, color:"#DB2777",
+    {id:"reading", freq:"monthly", dates:["2027-01-10","2027-02-04","2027-03-21","2027-04-18","2027-05-16","2027-06-13","2027-06-20"],
+     topics:{"2027-01-10":{kk:"«Бақытсыз Жамал» — Міржақып Дулатұлы",ru:"«Несчастная Жамал» — Миржакып Дулатов",en:"“Unhappy Zhamal” by Mirzhakyp Dulatuly"},
+       "2027-02-04":{kk:"«1984» — Джордж Оруэлл",ru:"«1984» — Джордж Оруэлл",en:"“1984” by George Orwell"},
+       "2027-03-21":{kk:"«Отбасы бақыты» — Лев Толстой",ru:"«Семейное счастие» — Лев Толстой",en:"“Family Happiness” by Leo Tolstoy"},
+       "2027-04-18":{kk:"«Ең бақытты күн» — Әбіш Кекілбайұлы",ru:"«Самый счастливый день» — Абиш Кекильбаев",en:"“The Happiest Day” by Abish Kekilbayuly"},
+       "2027-05-16":{kk:"«Біздің заманның қаһарманы» — Михаил Лермонтов",ru:"«Герой нашего времени» — Михаил Лермонтов",en:"“A Hero of Our Time” by Mikhail Lermontov"},
+       "2027-06-13":{kk:"«Ақ боз үй» — Смағұл Елубай",ru:"«Ак боз уй» — Смагул Елубай",en:"“Ak Boz Uy” (The White Yurt) by Smagul Yelubay"},
+       "2027-06-20":{kk:"Қорытынды: оқылған кітаптар бойынша сайыс",ru:"Итоги сезона: конкурс по прочитанным книгам",en:"Season finale: a contest on the books we read"}},
+     start:"09:00", end:"", price:null, color:"#DB2777",
      title:{en:"Women’s Reading Club", kk:"Әйелдер кітап клубы", ru:"Женский книжный клуб"},
      description:{en:"A monthly reading circle for women. We pick one book and talk it over tea.",
        kk:"Әйелдерге арналған ай сайынғы кітап үйірмесі. Бір кітапты шай үстінде талқылаймыз.",
        ru:"Ежемесячный книжный круг для женщин. Выбираем одну книгу и обсуждаем её за чаем."}},
 
-    {id:"quiz-latte", freq:"monthly", dates:["2027-01-18","2027-02-15","2027-03-29","2027-04-12","2027-05-10","2027-06-14","2027-09-13","2027-10-11","2027-11-15","2027-12-13"], start:"09:00", end:"", price:50, color:"#B45309",
+    {id:"quiz-latte", freq:"monthly", dates:["2027-01-18","2027-02-15","2027-03-15","2027-04-12","2027-05-10","2027-06-14","2027-09-13","2027-10-11","2027-11-15","2027-12-13"], start:"09:00", end:"", price:50, color:"#B45309",
      title:{en:"Quiz Latte", kk:"Quiz Latte", ru:"Quiz Latte"},
      description:{en:"A team quiz over coffee. Bring friends or join a team on the spot.",
        kk:"Кофе үстінде командалық квиз. Достарыңызбен келіңіз немесе орнында командаға қосылыңыз.",

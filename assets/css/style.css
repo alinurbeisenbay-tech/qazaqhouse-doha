@@ -301,6 +301,7 @@ footer.foot{background:var(--deep);color:#FFFFFF;padding:60px 0 40px;text-align:
 .club .nx{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:.93rem}
 .club .nx b{display:block;color:var(--ink)}
 .club .nx small{color:var(--muted)}
+.club .nx .topic{display:block;margin-top:4px;color:var(--ink);font-weight:600}
 .club .btn{margin-top:6px}
 
 /* ===== Registration ===== */
