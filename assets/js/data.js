@@ -127,6 +127,8 @@ const SITE = {
      Leave all empty and the site says dates are announced on Instagram.
      topics: {"2027-01-10":{kk,ru,en}}  → optional topic for one date
        (e.g. the book), shown next to that date everywhere on the site.
+     posters: {"2027-01-18":"assets/img/posters/file.jpg"}  → optional
+       poster for one date, shown on the club card and in the sign-up window.
      freq (the label on the card): weekly | biweekly | twice | monthly
      --------------------------------------------------------------- */
   clubs: [
@@ -150,11 +152,32 @@ const SITE = {
        kk:"Әйелдерге арналған ай сайынғы кітап үйірмесі. Бір кітапты шай үстінде талқылаймыз.",
        ru:"Ежемесячный книжный круг для женщин. Выбираем одну книгу и обсуждаем её за чаем."}},
 
-    {id:"quiz-latte", freq:"monthly", dates:["2027-01-18","2027-02-15","2027-03-15","2027-04-12","2027-05-10","2027-06-14","2027-09-13","2027-10-11","2027-11-15","2027-12-13"], start:"09:00", end:"", price:50, color:"#B45309",
+    {id:"quiz-latte", freq:"monthly", dates:["2027-01-18","2027-02-15","2027-03-15","2027-04-12","2027-05-10","2027-06-14","2027-09-13","2027-10-11","2027-11-15","2027-12-13"],
+     topics:{"2027-01-18":{kk:"Vol. 3",ru:"Vol. 3",en:"Vol. 3"},
+       "2027-02-15":{kk:"Vol. 4",ru:"Vol. 4",en:"Vol. 4"},
+       "2027-03-15":{kk:"Vol. 5",ru:"Vol. 5",en:"Vol. 5"},
+       "2027-04-12":{kk:"Vol. 6",ru:"Vol. 6",en:"Vol. 6"},
+       "2027-05-10":{kk:"Vol. 7",ru:"Vol. 7",en:"Vol. 7"},
+       "2027-06-14":{kk:"Vol. 8",ru:"Vol. 8",en:"Vol. 8"},
+       "2027-09-13":{kk:"Vol. 9",ru:"Vol. 9",en:"Vol. 9"},
+       "2027-10-11":{kk:"Vol. 10",ru:"Vol. 10",en:"Vol. 10"},
+       "2027-11-15":{kk:"Vol. 11",ru:"Vol. 11",en:"Vol. 11"},
+       "2027-12-13":{kk:"Vol. 12",ru:"Vol. 12",en:"Vol. 12"}},
+     posters:{"2027-01-18":"assets/img/posters/quiz-latte-vol3.jpg",
+       "2027-02-15":"assets/img/posters/quiz-latte-vol4.jpg",
+       "2027-03-15":"assets/img/posters/quiz-latte-vol5.jpg",
+       "2027-04-12":"assets/img/posters/quiz-latte-vol6.jpg",
+       "2027-05-10":"assets/img/posters/quiz-latte-vol7.jpg",
+       "2027-06-14":"assets/img/posters/quiz-latte-vol8.jpg",
+       "2027-09-13":"assets/img/posters/quiz-latte-vol9.jpg",
+       "2027-10-11":"assets/img/posters/quiz-latte-vol10.jpg",
+       "2027-11-15":"assets/img/posters/quiz-latte-vol11.jpg",
+       "2027-12-13":"assets/img/posters/quiz-latte-vol12.jpg"},
+     start:"09:00", end:"", price:50, color:"#B45309",
      title:{en:"Quiz Latte", kk:"Quiz Latte", ru:"Quiz Latte"},
-     description:{en:"A team quiz over coffee. Bring friends or join a team on the spot.",
-       kk:"Кофе үстінде командалық квиз. Достарыңызбен келіңіз немесе орнында командаға қосылыңыз.",
-       ru:"Командный квиз за чашкой кофе. Приходите с друзьями или присоединяйтесь к команде на месте."}}
+     description:{en:"A general-knowledge and logic quiz over coffee. Every answer is a piece of the puzzle. Questions are given in both Kazakh and Russian. Come with friends or join a team on the spot.",
+       kk:"Кофе үстіндегі танымдық-логикалық квиз. Әр жауап – пазлдың бір бөлшегі. Сұрақтар қазақша және орысша қатар беріледі. Достарыңызбен келіңіз немесе орнында командаға қосылыңыз.",
+       ru:"Познавательно-логический квиз за чашкой кофе. Каждый ответ – часть пазла. Вопросы звучат на казахском и русском параллельно. Приходите с друзьями или присоединяйтесь к команде на месте."}}
   ],
 
   /* ---------------------------------------------------------------

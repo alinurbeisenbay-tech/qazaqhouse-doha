@@ -186,6 +186,7 @@ function clubDates(c,months){
 function withTopic(c,d,extra){
   const tp=c.topics&&c.topics[d],o=Object.assign({},c,{date:d},extra||{});
   if(tp)o.title={kk:c.title.kk+": "+tp.kk,ru:c.title.ru+": "+tp.ru,en:c.title.en+": "+tp.en};
+  if(c.posters&&c.posters[d])o.poster=c.posters[d];
   return o;
 }
 function allItems(){
@@ -256,7 +257,8 @@ function soonText(n){
 function renderClubs(){
   $("#clubGrid").innerHTML=SITE.clubs.map((c,i)=>{
     const now=new Date(),next=clubDates(c,3).find(d=>!c.start||new Date(d+"T"+c.start)>now);
-    return `<article class="club" style="--c:${c.color||"var(--gold)"}"><span class="freq">${esc(t("freq")[c.freq]||"")}</span>
+    const pst=next&&c.posters&&c.posters[next];
+    return `<article class="club" style="--c:${c.color||"var(--gold)"}">${pst?`<button class="cpbtn" type="button" data-club="${i}"><img class="cposter" src="${esc(pst)}" alt="${esc(L(c.title))}" loading="lazy"></button>`:""}<span class="freq">${esc(t("freq")[c.freq]||"")}</span>
       <h3>${esc(L(c.title))}</h3><p>${esc(L(c.description))}</p>
       <div class="nx">${next?`<small>${esc(t("nextSession"))}</small><b>${esc(fmt(next))}${c.start?", "+esc(range(c.start,c.end)):""}${c.price!=null?" · "+esc(price(c.price)):""}</b>${c.topics&&c.topics[next]?`<small class="topic">${esc(L(c.topics[next]))}</small>`:""}`
         :`<b>${esc(t("datesTba"))}</b><small>${esc(t("datesTbaJoin"))}</small>`}</div>
@@ -345,7 +347,7 @@ function openReg(item,type){
   if(item.page){location.href=item.page;return;}
   current={item,type,group:type==="course"&&item.groups&&item.groups.length?item.groups[Math.min(groupIdx,item.groups.length-1)]:null};
   const f=$("#regForm");f.reset();f.hidden=false;$("#done").hidden=true;
-  $("#mTitle").textContent=regTitle();$("#mWhen").textContent=whenText();
+  $("#mTitle").textContent=regTitle();{const mp=$("#mPoster");if(item.poster&&type!=="event"){mp.src=item.poster;mp.alt=L(item.title);mp.hidden=false;}else{mp.hidden=true;mp.removeAttribute("src");}}$("#mWhen").textContent=whenText();
   $("#mDesc").textContent=L(item.description)||"";$("#mDesc").hidden=!L(item.description)||type==="course"||type==="vacancy";
   $("#peopleField").hidden=type==="course"||type==="vacancy";$("#attendeeField").hidden=type!=="course";$("#teamField").hidden=!item.team;
   $("#planOpts").innerHTML="";fillPlans();
